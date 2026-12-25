@@ -82,7 +82,7 @@ export function ResourceForm({ name }: { name: string }) {
       setValues(load(fields, res.data)); setStatus(res.data.status ?? 'draft'); setErrors({}); setDirty(false);
       client.setQueryData([name, res.data._id], res);
       client.invalidateQueries({ predicate: (q) => q.queryKey[1] !== res.data._id });
-      if (isNew) setTarget(`../${res.data._id}`);
+      if (isNew) setTarget(`/admin/${name}/${res.data._id}`);
     } catch (e) {
       fail(e);
       if (e instanceof ApiError && e.fields) {
@@ -99,7 +99,7 @@ export function ResourceForm({ name }: { name: string }) {
   return (
     <form className="form" onSubmit={(e) => { e.preventDefault(); save(); }}>
       <div className="top top-sticky">
-        <div><Link className="back" to=".." relative="path"><ArrowLeft size={16} aria-hidden="true" />{t('back')}</Link><h1>{heading}</h1></div>
+        <div><Link className="back" to={`/admin/${name}`}><ArrowLeft size={16} aria-hidden="true" />{t('back')}</Link><h1>{heading}</h1></div>
         <div className="top-actions">
           {r.publishable && <Status on={status === 'published' ? 'good' : 'off'}>{t(status as 'draft')}</Status>}
           {r.page && status === 'published' && slug && full(lang) && <a className="b" href={buildPath(r.page, lang, slug)} target="_blank" rel="noopener"><ExternalLink size={16} aria-hidden="true" />{t('view')}</a>}

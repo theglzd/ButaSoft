@@ -23,4 +23,7 @@ export function buildPath(page, lang, slug) {
   return '/' + [lang, seg, slug].filter(Boolean).join('/');
 }
 
+/** Built-in product drawings a project can use instead of an uploaded cover. */
+export const ILLUSTRATIONS = ['freight', 'clinic', 'orders', 'documents'];
+
 export const BUDGETS = ['unsure', 'under-10k', '10k-30k', '30k-75k', 'over-75k'];

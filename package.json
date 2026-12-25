@@ -1,10 +1,17 @@
 {
   "name": "butasoft",
   "version": "1.0.0",
+  "license": "UNLICENSED",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
-  "workspaces": ["shared", "server", "client"],
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
   "scripts": {
     "dev": "npm run dev -w server",
     "build": "npm run build -w client && npm run build -w server",
@@ -12,6 +19,7 @@
     "seed": "npm run seed -w server",
     "admin:create": "npm run admin:create -w server",
     "typecheck": "npm run typecheck -w client && npm run typecheck -w server",
-    "test": "npm run test -w server"
+    "test": "npm run test -w server",
+    "brand": "node scripts/brand-kit.mjs"
   }
 }

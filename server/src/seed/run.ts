@@ -1,4 +1,4 @@
-import { LANGS, type Lang } from '@butasoft/shared';
+import { ILLUSTRATIONS, LANGS, type Lang } from '@butasoft/shared';
 import type { Model } from 'mongoose';
 import * as M from '../models/index.js';
 import { prepare, resources } from '../services/resources.js';
@@ -46,7 +46,7 @@ export async function seed(log: (line: string) => void = () => {}) {
       await insert('projects', {
         title: pick(p.copy, (c) => c[0]), summary: pick(p.copy, (c) => c[1]), description: pick(p.copy, (c) => c[2]), challenge: pick(p.copy, (c) => c[3]), solution: pick(p.copy, (c) => c[4]),
         category: cats.find((c: any) => c.name.en === projectCategories[p.category]!.en)?._id, services: p.services.map((i) => all[i]?._id).filter(Boolean),
-        technologies: p.tech, featured: p.featured, isDemo: true, status: 'published', order,
+        technologies: p.tech, featured: p.featured, isDemo: true, illustration: ILLUSTRATIONS[order] ?? '', status: 'published', order,
       });
   }
 

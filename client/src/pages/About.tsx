@@ -3,6 +3,7 @@ import { Head } from '@/app/head';
 import { useSite } from '@/app/site';
 import { Cover } from '@/components/Cover';
 import { Mark } from '@/components/Mark';
+import { TileBoard } from '@/components/TileBoard';
 import { Closing } from '@/sections/Closing';
 import { paths, useLoaded } from '@/services/api';
 import type { PageContent, TeamMember } from '@/services/types';
@@ -16,11 +17,11 @@ export default function About() {
   return (
     <>
       <Head page="about" title={page?.title ?? ''} description={page?.description} image={page?.ogImage} crumbs={[{ name: t('common.home'), path: to('home') }, { name: page?.title ?? '' }]} />
-      <header className="wrap about-head"><h1>{t('about.title')}</h1><p className="lead">{t('about.lead')}</p></header>
+      <header className="wrap about-head"><div><h1>{t('about.title')}</h1><p className="lead">{t('about.lead')}</p></div><TileBoard seed="butasoft" size={6} /></header>
       <section className="flip about-philosophy">
         <div className="wrap"><div className="about-mark" ref={reveal} data-reveal="weave"><Mark /></div><div><h2>{t('about.philosophy.title')}</h2><p>{t('about.philosophy.text')}</p></div></div>
       </section>
-      <section className="wrap about-aims">
+      <section className="wrap section about-aims">
         <div><h2>{t('about.mission.title')}</h2><p>{t('about.mission.text')}</p></div>
         <div><h2>{t('about.vision.title')}</h2><p>{t('about.vision.text')}</p></div>
       </section>

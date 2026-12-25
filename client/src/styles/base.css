@@ -4,7 +4,8 @@ html { font-family: var(--text); font-size: 100%; line-height: 1.6; background: 
 body { font-size: var(--t-body); min-height: 100svh; overflow-x: clip; }
 .flip { background: var(--ground); color: var(--fg); }
 h1, h2, h3, h4 { font-family: var(--display); font-weight: 500; line-height: 1.08; letter-spacing: -.028em; text-wrap: balance; }
-h1 { font-size: var(--t-1); }
+h1 { font-size: var(--t-1); overflow-wrap: break-word; min-width: 0; }
+@media (max-width: 560px) { h1 { hyphens: auto; } }
 h2 { font-size: var(--t-2); }
 h3 { font-size: var(--t-3); line-height: 1.2; letter-spacing: -.018em; }
 p { text-wrap: pretty; }

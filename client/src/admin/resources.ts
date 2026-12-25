@@ -1,4 +1,4 @@
-import { PAGE_KEYS, type PageKey } from '@butasoft/shared';
+import { ILLUSTRATIONS, PAGE_KEYS, type PageKey } from '@butasoft/shared';
 import type { StringKey } from './strings';
 
 export type FieldType = 'text' | 'area' | 'long' | 'rich' | 'lines' | 'plain' | 'url' | 'number' | 'bool' | 'tags' | 'select' | 'ref' | 'refs' | 'media' | 'medias' | 'datetime';
@@ -16,7 +16,7 @@ export const adminResources: Record<string, AdminResource> = {
   projects: {
     key: 'projects', permission: 'projects', titleField: 'title', titleLoc: true, publishable: true, page: 'projects', complete: ['title', 'summary', 'description'], sorts, categoryFrom: 'project-categories', defaults: { isDemo: false, order: 0 },
     main: [L('title', 'text', 'title'), slug, L('summary', 'area', 'summary'), L('description', 'long', 'description'), L('challenge', 'long', 'challenge'), L('solution', 'long', 'solution'), L('results', 'long', 'results'), F('resultsVerified', 'bool', 'resultsVerified', { hint: 'resultsHint' }), F('gallery', 'medias', 'gallery'), ...seo],
-    side: [F('cover', 'media', 'cover', { hint: 'coverHint' }), F('category', 'ref', 'category', { from: 'project-categories' }), F('services', 'refs', 'services', { from: 'services' }), F('technologies', 'tags', 'technologies', { hint: 'tagsHint' }), F('client', 'plain', 'client'), F('year', 'number', 'year'), F('url', 'url', 'url'), order, F('featured', 'bool', 'featured'), F('isDemo', 'bool', 'isDemo', { hint: 'isDemoHint' })],
+    side: [F('cover', 'media', 'cover', { hint: 'coverHint' }), F('illustration', 'select', 'illustration', { hint: 'illustrationHint', options: [{ value: '', label: 'il_none' }, ...ILLUSTRATIONS.map((value) => ({ value, label: `il_${value}` as StringKey }))] }), F('category', 'ref', 'category', { from: 'project-categories' }), F('services', 'refs', 'services', { from: 'services' }), F('technologies', 'tags', 'technologies', { hint: 'tagsHint' }), F('client', 'plain', 'client'), F('year', 'number', 'year'), F('url', 'url', 'url'), order, F('featured', 'bool', 'featured'), F('isDemo', 'bool', 'isDemo', { hint: 'isDemoHint' })],
   },
   services: {
     key: 'services', permission: 'services', titleField: 'title', titleLoc: true, publishable: true, page: 'services', complete: ['title', 'summary', 'intro'], sorts, defaults: { order: 0 },

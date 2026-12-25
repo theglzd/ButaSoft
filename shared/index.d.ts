@@ -10,3 +10,6 @@ export const DETAIL_PAGES: PageKey[];
 export function isLang(v: unknown): v is Lang;
 export function buildPath(page: PageKey, lang: Lang, slug?: string): string;
 export const BUDGETS: string[];
+
+export type Illustration = 'freight' | 'clinic' | 'orders' | 'documents';
+export const ILLUSTRATIONS: Illustration[];

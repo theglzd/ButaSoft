@@ -13,7 +13,7 @@ import { State } from './ui/bits';
 import './admin.css';
 
 const Missing = () => <State title={useAdmin().t('notFound')} />;
-const Crash = () => <State title={useAdmin().t('e_internal')}><button className="b" onClick={() => location.reload()}>{useAdmin().t('retry')}</button></State>;
+const Crash = () => { const { t } = useAdmin(); return <main style={{ padding: '3rem' }}><State title={t('e_internal')}><button className="b" onClick={() => location.reload()}>{t('retry')}</button></State></main>; };
 
 export function start() {
   document.documentElement.classList.add('admin');

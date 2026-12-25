@@ -48,8 +48,8 @@ export function LanguageMenu() {
   }, [open]);
   return (
     <div className="langmenu" ref={root} data-open={open || undefined}>
-      <button type="button" className="chrome-btn" aria-expanded={open} aria-controls="langs" aria-label={`${t('common.language')}: ${LANG_NAMES[lang]}`} onClick={() => setOpen(!open)}>
-        {lang.toUpperCase()}<ChevronDown size={16} aria-hidden="true" />
+      <button type="button" className="chrome-btn" aria-expanded={open} aria-controls="langs" onClick={() => setOpen(!open)}>
+        <span className="sr">{t('common.language')}: </span>{lang.toUpperCase()}<span className="sr"> ({LANG_NAMES[lang]})</span><ChevronDown size={16} aria-hidden="true" />
       </button>
       <div id="langs" className="langmenu-panel"><LanguageLinks /></div>
     </div>

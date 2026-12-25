@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { PAGE_KEYS } from '@butasoft/shared';
+import { ILLUSTRATIONS, PAGE_KEYS } from '@butasoft/shared';
 import { httpUrl, locSlug, locText, locTextList, objectId, refId, text } from './fields.js';
 
 const publish = { status: z.enum(['draft', 'published']), order: z.number().int().min(-9999).max(9999) };
@@ -14,7 +14,7 @@ export const serviceSchema = z.strictObject({
 
 export const projectSchema = z.strictObject({
   title: locText(140), slug: locSlug, summary: locText(400), description: locText(4000), challenge: locText(4000), solution: locText(4000), results: locText(4000),
-  resultsVerified: z.boolean(), isDemo: z.boolean(), client: text(140), year: z.number().int().min(1990).max(2100).nullable(), url: httpUrl,
+  resultsVerified: z.boolean(), isDemo: z.boolean(), illustration: z.enum(['', ...ILLUSTRATIONS] as [string, ...string[]]), client: text(140), year: z.number().int().min(1990).max(2100).nullable(), url: httpUrl,
   category: refId, services: z.array(objectId).max(12), technologies: tags, cover: refId, gallery: z.array(objectId).max(30), featured: z.boolean(), ...publish, ...seo,
 }).partial();
 

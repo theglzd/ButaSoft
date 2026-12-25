@@ -26,7 +26,7 @@ export default function InsightDetail() {
           <Breadcrumbs items={crumbs} /><h1>{p.title}</h1><p className="lead">{p.excerpt}</p>
           <p className="meta">{p.authorName && <span>{p.authorName}</span>}{p.category && <span>{p.category.name}</span>}<time dateTime={p.publishedAt}>{formatDate(p.publishedAt, lang)}</time><span>{t('common.minutes', { count: p.readingTime })}</span></p>
         </header>
-        <div className="article-cover"><Cover media={p.cover} seed={p._id} index={3} cols={20} rows={4} sizes="100vw" priority /></div>
+        <div className="wrap article-cover"><Cover media={p.cover} seed={p._id} index={3} cols={20} rows={4} sizes="100vw" priority /></div>
         {/* Sanitised on the server against a fixed list of tags before it is stored. */}
         <div className="wrap"><div className="prose" dangerouslySetInnerHTML={{ __html: p.body }} /></div>
       </article>

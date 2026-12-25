@@ -18,7 +18,7 @@ export const Pattern = memo(function Pattern({ seed, index = 0, cols = 8, rows =
     <svg className={className} viewBox={`0 0 ${cols * 4} ${rows * 4}`} preserveAspectRatio="xMidYMid slice" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
       <rect width="100%" height="100%" fill={ground} />
       {weave(seed, cols, rows).map((t, i) => t.shape !== 'none' && (
-        <path key={i} d={SHAPE_PATH[t.shape]} fill={tones[t.tone]} stroke={tones[t.tone]} strokeWidth={0.03} transform={`translate(${(i % cols) * 4} ${Math.floor(i / cols) * 4}) rotate(${t.turn * 90} 2 2)`} />
+        <path key={i} d={SHAPE_PATH[t.shape]} fill={tones[t.tone]} stroke={tones[t.tone]} strokeWidth={0.07} transform={`translate(${(i % cols) * 4} ${Math.floor(i / cols) * 4}) rotate(${t.turn * 90} 2 2)`} />
       ))}
     </svg>
   );

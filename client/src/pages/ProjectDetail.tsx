@@ -29,7 +29,7 @@ export default function ProjectDetail() {
         schema={[{ '@type': 'CreativeWork', name: p.title, description: p.summary, url: siteUrl + to('projects', p.slug), creator: { '@id': `${siteUrl}/#organization` }, inLanguage: lang }]} />
       <article>
         <header className="wrap case-head"><Breadcrumbs items={crumbs} /><h1>{p.title}</h1><p className="lead">{p.summary}</p></header>
-        <div className="case-cover"><Cover media={p.cover} seed={p._id} index={p.order} cols={20} rows={8} sizes="100vw" priority /></div>
+        <div className="wrap case-cover"><Cover media={p.cover} seed={p._id} mock={p.illustration} index={p.order} cols={18} rows={8} sizes="100vw" priority /></div>
         <div className="wrap case-body">
           <aside className="case-facts">
             {p.isDemo && <p className="note">{t('projects.demoNote')}</p>}
@@ -47,8 +47,8 @@ export default function ProjectDetail() {
       </article>
       {p.next && (
         <nav className="next" aria-label={t('projects.next')}>
-          <div className="wrap"><p>{t('projects.next')}</p><Link className="stretch" to={to('projects', p.next.slug)} viewTransition>{p.next.title}</Link></div>
-          <Cover media={p.next.cover} seed={p.next._id} index={p.next.order} cols={20} rows={4} />
+          <div className="wrap"><div><p>{t('projects.next')}</p><Link className="stretch" to={to('projects', p.next.slug)} viewTransition>{p.next.title}</Link></div>
+            <Cover media={p.next.cover} seed={p.next._id} mock={p.next.illustration} index={p.next.order} cols={10} rows={6} /></div>
         </nav>
       )}
       <div className="wrap after"><Button to={to('contact')}>{t('cta.talk')}</Button></div>

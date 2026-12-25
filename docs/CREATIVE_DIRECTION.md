@@ -35,6 +35,18 @@ Files: `client/public/brand/`: `symbol.svg`, `symbol-mono.svg`, `logo-primary.sv
 
 *Çeşni* is the gridded cartoon a weaver works from. Cutting the mark along its grid gives a small alphabet: full square, quarter disc, concave quarter, knot. Every illustration, project cover and service glyph is composed from those tiles, so there is no stock imagery and no icon-pack decoration. Lucide icons are used only for interface controls.
 
+## Product drawings
+
+Sample projects have no real screenshots, so each one shows a drawn interface (`client/src/components/ProductMock.tsx`): freight tracking, clinic bookings, B2B orders, document approval. They are HTML, follow the theme and the language, and are chosen per project in the admin panel. An uploaded cover always replaces the drawing.
+
+## Page rhythm
+
+The home page alternates dense and quiet sections: the weave with the technology in its layers, service tiles, large project drawings, the five-stage timeline, articles, closing. No section repeats the layout of the one before it.
+
+## Social logo kit
+
+`npm run brand` renders `brand/` from the vector mark: profile pictures with a background, transparent logos for placing over posts, post overlays and cover images. Usage rules are in `brand/README.md`.
+
 ## Colour
 
 | Token | Value | Job |
