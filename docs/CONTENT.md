@@ -2,6 +2,13 @@
 
 Panel `/admin` ünvanındadır.
 
+## İcmal
+
+- **Dövr:** 7 gün, 30 gün və ya 12 həftə. Müraciət sayı, cavab faizi və qrafik seçilən dövrə aiddir. Spam sayılmır, günlər Bakı vaxtı ilə hesablanır.
+- **Son müraciətlər:** vəziyyəti siyahıdan birbaşa dəyişmək olur.
+- **Qaralamalar:** "Yayımla" düyməsi yazını dərhal sayta çıxarır. Məcburi sahələri boşdursa, yayımlanmır.
+- Səhifə hər dəqiqə özü yenilənir. Hər rol yalnız icazəsi olan bölmələri görür.
+
 ## Dillər
 
 Hər yazıda AZ, EN, RU və TR nişanları var. Yazı yalnız məcburi sahələri doldurulmuş dillərdə görünür. Natamam tərcümə sayta çıxmır, ona görə səhifədə dillər qarışmır. Azərbaycan dili dərc üçün məcburidir.
