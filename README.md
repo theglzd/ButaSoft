@@ -112,3 +112,7 @@ Sayt `http://localhost:4000`, idarə paneli `http://localhost:4000/admin` ünvan
 - [ ] Dörd nümunə layihəni real layihələrlə əvəz edin
 - [ ] Məxfilik siyasətini hüquqşünasa yoxladın
 - [ ] "Layihə bitəndə sizdə nə qalır" bölməsindəki öhdəliklərin (mənbə kodu, sənədlər, testlər) müqavilələrinizə uyğun olduğunu təsdiqləyin
+
+## Lisenziya
+
+© 2026 ButaSoft. Bütün hüquqlar qorunur. Repo hamıya açıqdır, amma kodun, dizaynın və loqoların istifadəsi üçün ButaSoft-un yazılı icazəsi lazımdır. Ətraflı: [LICENSE](LICENSE).
