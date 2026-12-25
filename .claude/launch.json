@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "butasoft-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 4000 },
+    { "name": "butasoft-prod", "runtimeExecutable": "npm", "runtimeArgs": ["start"], "port": 4000 }
+  ]
+}
