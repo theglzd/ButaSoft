@@ -7,6 +7,8 @@
 
 <p align="center">Mürəkkəb proqram təminatı, ilmə-ilmə.</p>
 
+<p align="center"><a href="https://github.com/theglzd/ButaSoft/actions/workflows/checks.yml"><img src="https://github.com/theglzd/ButaSoft/actions/workflows/checks.yml/badge.svg?branch=main" alt="Yoxlamanın vəziyyəti"></a></p>
+
 Bu repo ButaSoft şirkətinin saytını və idarə panelini saxlayır. Sayt dörd dildədir (Azərbaycan, ingilis, rus, türk), məzmunu `/admin` panelindən dəyişdirilir.
 
 ![ButaSoft ana səhifəsi: solda başlıq, sağda toxunmuş buta naxışı](docs/images/home.webp)
@@ -88,6 +90,8 @@ Sayt `http://localhost:4000`, idarə paneli `http://localhost:4000/admin` ünvan
 | `npm run seed` | Boş bölmələrə ilkin məzmun yazır |
 | `npm run admin:create` | İlk Super Admin hesabını yaradır |
 | `npm run brand` | `brand/` qovluğundakı logo dəstini yenidən yaradır |
+
+GitHub-da hər dəyişiklikdə tip yoxlaması, testlər və build avtomatik işləyir, sonra sayt açılıb dörd dildə yoxlanır. Serverə yerləşdirmə avtomatik deyil.
 
 ## Quruluş
 
