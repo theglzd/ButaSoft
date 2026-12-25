@@ -1,0 +1,238 @@
+import assert from 'node:assert/strict';
+import { after, before, describe, it } from 'node:test';
+
+process.env.MONGODB_URI = process.env.TEST_MONGODB_URI ?? 'mongodb://127.0.0.1:27017/butasoft_test';
+process.env.JWT_ACCESS_SECRET = 'test-only-secret-test-only-secret-0123456789';
+process.env.SITE_URL = 'http://localhost:4000';
+process.env.UPLOAD_DIR = (await import('node:os')).tmpdir() + '/butasoft-test-uploads';
+process.env.SMTP_URL = '';
+
+const { default: mongoose } = await import('mongoose');
+const { default: request } = await import('supertest');
+const { default: sharp } = await import('sharp');
+const { createApp } = await import('../src/app.js');
+const { connectDb } = await import('../src/config/db.js');
+const M = await import('../src/models/index.js');
+const { seed } = await import('../src/seed/run.js');
+const { hashPassword } = await import('../src/services/auth.service.js');
+
+const app = createApp({ site: false });
+const http = request(app);
+const PASSWORD = 'fixture-password-1234';
+const token: Record<string, string> = {};
+const v1 = (p: string) => `/api/v1${p}`;
+const as = (who: string) => ({ Authorization: `Bearer ${token[who]}` });
+const L = (s: string) => ({ az: s, en: `${s} en`, ru: `${s} ru`, tr: `${s} tr` });
+
+before(async () => {
+  await connectDb();
+  assert.match(mongoose.connection.name, /test/, 'refusing to drop a database that is not a test database');
+  await mongoose.connection.dropDatabase();
+  await Promise.all(Object.values(mongoose.models).map((m) => m.createIndexes()));
+  await seed();
+  const passwordHash = await hashPassword(PASSWORD);
+  for (const role of ['super_admin', 'admin', 'editor']) {
+    await M.User.create({ name: role, email: `${role}@example.test`, role, passwordHash });
+    const r = await http.post(v1('/auth/login')).send({ email: `${role}@example.test`, password: PASSWORD }).expect(200);
+    token[role] = r.body.data.accessToken;
+  }
+});
+after(async () => { await mongoose.connection.dropDatabase(); await mongoose.disconnect(); });
+
+describe('public content', () => {
+  it('serves each language on its own, with no field mixing', async () => {
+    const az = (await http.get(v1('/public/services?lang=az')).expect(200)).body.data;
+    const ru = (await http.get(v1('/public/services?lang=ru')).expect(200)).body.data;
+    assert.equal(az.length, 12);
+    assert.equal(ru.length, 12);
+    assert.match(ru[0].title, /[а-я]/i);
+    assert.doesNotMatch(az[0].title, /[а-я]/i);
+  });
+  it('defaults to Azerbaijani', async () => {
+    const a = await http.get(v1('/public/services')), b = await http.get(v1('/public/services?lang=az'));
+    assert.deepEqual(a.body.data, b.body.data);
+  });
+  it('returns slugs for every language of a detail page', async () => {
+    const [s] = (await http.get(v1('/public/services?lang=en'))).body.data;
+    const d = (await http.get(v1(`/public/services/${s.slug}?lang=en`)).expect(200)).body.data;
+    assert.deepEqual(d.alternates.map((a: any) => a.lang), ['az', 'en', 'ru', 'tr']);
+    await http.get(v1(`/public/services/${d.alternates[0].slug}?lang=az`)).expect(200);
+  });
+  it('searches and paginates articles', async () => {
+    const r = await http.get(v1('/public/posts?lang=en&q=carpet&limit=1')).expect(200);
+    assert.equal(r.body.data.length, 1);
+    assert.ok(r.body.meta.total >= 1);
+    assert.equal((await http.get(v1('/public/posts?lang=en&q=zzzzzz'))).body.meta.total, 0);
+  });
+  it('answers unknown items and endpoints with 404 and a consistent shape', async () => {
+    for (const p of ['/public/projects/nope?lang=az', '/nope']) {
+      const r = await http.get(v1(p)).expect(404);
+      assert.equal(r.body.success, false);
+      assert.ok(r.body.error.code);
+    }
+  });
+  it('does not expose the notification address', async () => {
+    await M.SiteSettings.updateOne({ _id: 'site' }, { notificationEmail: 'private@example.test' });
+    assert.doesNotMatch(JSON.stringify((await http.get(v1('/public/bootstrap?lang=az'))).body), /private@example/);
+  });
+});
+
+describe('contact form', () => {
+  const good = { name: 'Aysel', email: 'aysel@example.test', message: 'Bizə anbar uçotu üçün sistem lazımdır.', consent: true, lang: 'az', elapsed: 9000 };
+  it('stores a valid message', async () => {
+    await http.post(v1('/public/contact')).send(good).expect(201);
+    const m = await M.ContactMessage.findOne({ email: good.email }).lean();
+    assert.equal(m?.status, 'new');
+    assert.ok(m?.consentAt);
+  });
+  it('reports field errors', async () => {
+    const r = await http.post(v1('/public/contact')).send({ ...good, email: 'x', message: 'short', consent: false }).expect(422);
+    assert.deepEqual(r.body.error.fields, { email: 'email', message: 'message_short', consent: 'consent' });
+  });
+  it('accepts but never stores bot submissions', async () => {
+    const n = await M.ContactMessage.countDocuments();
+    await http.post(v1('/public/contact')).send({ ...good, website: 'http://spam.test' }).expect(201);
+    await http.post(v1('/public/contact')).send({ ...good, elapsed: 100 }).expect(201);
+    assert.equal(await M.ContactMessage.countDocuments(), n);
+  });
+  it('limits repeated submissions', async () => {
+    let last = 0;
+    for (let i = 0; i < 5; i++) last = (await http.post(v1('/public/contact')).send(good)).status;
+    assert.equal(last, 429);
+  });
+});
+
+describe('authentication', () => {
+  it('gives the same answer for a wrong password and an unknown address', async () => {
+    const a = await http.post(v1('/auth/login')).send({ email: 'admin@example.test', password: 'wrong' }).expect(401);
+    const b = await http.post(v1('/auth/login')).send({ email: 'nobody@example.test', password: 'wrong' }).expect(401);
+    assert.deepEqual(a.body, b.body);
+  });
+  it('rejects query operators in place of values', async () => {
+    await http.post(v1('/auth/login')).send({ email: { $ne: null }, password: { $ne: null } }).expect(422);
+  });
+  it('requires a valid token', async () => {
+    await http.get(v1('/admin/dashboard')).expect(401);
+    await http.get(v1('/admin/dashboard')).set('Authorization', 'Bearer x.y.z').expect(401);
+  });
+  it('rotates refresh tokens and ends the session when an old one is replayed', async () => {
+    const jar = (r: any) => r.headers['set-cookie'][0].split(';')[0];
+    const login = await http.post(v1('/auth/login')).send({ email: 'editor@example.test', password: PASSWORD }).expect(200);
+    assert.match(login.headers['set-cookie']![0]!, /HttpOnly.*SameSite=Strict/);
+    const first = jar(login);
+    const second = jar(await http.post(v1('/auth/refresh')).set('Cookie', first).expect(200));
+    assert.notEqual(first, second);
+    await M.RefreshToken.updateMany({ rotatedAt: { $ne: null } }, { rotatedAt: new Date(Date.now() - 60_000) });
+    await http.post(v1('/auth/refresh')).set('Cookie', first).expect(401);
+    await http.post(v1('/auth/refresh')).set('Cookie', second).expect(401);
+  });
+  it('never returns password hashes', async () => {
+    assert.doesNotMatch(JSON.stringify((await http.get(v1('/admin/users')).set(as('super_admin')).expect(200)).body), /passwordHash|argon2/);
+  });
+});
+
+describe('content management', () => {
+  let id = '';
+  it('creates a draft, builds slugs, and keeps it off the site', async () => {
+    const r = await http.post(v1('/admin/projects')).set(as('editor')).send({ title: { az: 'Şəhər Xəritəsi', en: '', ru: 'Карта города', tr: '' } }).expect(201);
+    id = r.body.data._id;
+    assert.equal(r.body.data.slug.az, 'seher-xeritesi');
+    assert.equal(r.body.data.slug.ru, 'karta-goroda');
+    await http.get(v1('/public/projects/seher-xeritesi?lang=az')).expect(404);
+  });
+  it('does not let an editor publish', async () => {
+    await http.patch(v1(`/admin/projects/${id}`)).set(as('editor')).send({ status: 'published' }).expect(403);
+  });
+  it('refuses to publish incomplete Azerbaijani content', async () => {
+    const r = await http.patch(v1(`/admin/projects/${id}`)).set(as('admin')).send({ status: 'published' }).expect(422);
+    assert.equal(r.body.error.fields['summary.az'], 'required_to_publish');
+  });
+  it('publishes only in the languages that are complete', async () => {
+    await http.patch(v1(`/admin/projects/${id}`)).set(as('admin')).send({ status: 'published', summary: { az: 'Qısa', en: '', ru: '', tr: '' }, description: { az: 'Uzun', en: '', ru: '', tr: '' }, results: L('Secret figure') }).expect(200);
+    const r = await http.get(v1('/public/projects/seher-xeritesi?lang=az')).expect(200);
+    assert.equal(r.body.data.results, undefined, 'unverified results stay hidden');
+    await http.get(v1('/public/projects/karta-goroda?lang=ru')).expect(404);
+  });
+  it('does not let an editor change published content', async () => {
+    await http.patch(v1(`/admin/projects/${id}`)).set(as('editor')).send({ client: 'x' }).expect(403);
+  });
+  it('rejects a slug that is taken', async () => {
+    const r = await http.post(v1('/admin/projects')).set(as('admin')).send({ title: L('B'), slug: { az: 'seher-xeritesi' } }).expect(409);
+    assert.equal(r.body.error.fields['slug.az'], 'duplicate');
+  });
+  it('rejects unknown fields', async () => {
+    await http.patch(v1(`/admin/projects/${id}`)).set(as('admin')).send({ locales: ['ru'] }).expect(422);
+  });
+  it('cleans article HTML', async () => {
+    const r = await http.post(v1('/admin/posts')).set(as('admin')).send({ title: L('X'), body: { az: '<h2>A</h2><script>alert(1)</script><p onclick="x()">B <a href="javascript:x">c</a></p>' } }).expect(201);
+    assert.doesNotMatch(r.body.data.body.az, /script|onclick|javascript/);
+    assert.match(r.body.data.body.az, /<h2>A<\/h2>/);
+  });
+  it('requires confirmed consent before a testimonial is published', async () => {
+    await http.post(v1('/admin/testimonials')).set(as('admin')).send({ author: 'A', quote: L('Q'), status: 'published' }).expect(422);
+    assert.deepEqual((await http.get(v1('/public/testimonials?lang=az'))).body.data, []);
+  });
+  it('will not delete a category in use', async () => {
+    const c = await M.ProjectCategory.findOne();
+    await http.delete(v1(`/admin/project-categories/${c!._id}`)).set(as('admin')).expect(409);
+  });
+  it('filters, sorts and searches lists', async () => {
+    const r = await http.get(v1('/admin/projects?status=published&sort=title.az&q=karvan')).set(as('admin')).expect(200);
+    assert.equal(r.body.data.length, 1);
+    await http.get(v1('/admin/projects?q=%5B(&status[$ne]=x')).set(as('admin')).expect(200);
+  });
+  it('applies copy edits to the site', async () => {
+    await http.put(v1('/admin/translations/hero.title')).set(as('admin')).send({ values: { az: 'Yeni', en: '', ru: '', tr: '' } }).expect(200);
+    assert.equal((await http.get(v1('/public/bootstrap?lang=az'))).body.data.overrides['hero.title'], 'Yeni');
+    assert.equal((await http.get(v1('/public/bootstrap?lang=en'))).body.data.overrides['hero.title'], undefined);
+  });
+  it('deletes', async () => {
+    await http.delete(v1(`/admin/projects/${id}`)).set(as('editor')).expect(403);
+    await http.delete(v1(`/admin/projects/${id}`)).set(as('admin')).expect(200);
+    await http.get(v1(`/admin/projects/${id}`)).set(as('admin')).expect(404);
+  });
+});
+
+describe('media', () => {
+  it('re-encodes images and refuses to delete one in use', async () => {
+    const png = await sharp({ create: { width: 900, height: 600, channels: 3, background: '#FF4B3E' } }).png().toBuffer();
+    const r = await http.post(v1('/admin/media')).set(as('editor')).attach('file', png, 'şəkil.png').expect(201);
+    const m = r.body.data;
+    assert.equal(m.name, 'şəkil');
+    assert.equal(m.mime, 'image/webp');
+    assert.deepEqual(m.variants.map((x: any) => x.width), [640, 900]);
+    await http.get(m.url).expect(200).expect('content-type', /webp/);
+    const p = await M.Project.findOne();
+    await http.patch(v1(`/admin/projects/${p!._id}`)).set(as('admin')).send({ cover: m._id }).expect(200);
+    await http.delete(v1(`/admin/media/${m._id}`)).set(as('admin')).expect(409);
+  });
+  it('judges files by content, not by name', async () => {
+    await http.post(v1('/admin/media')).set(as('admin')).attach('file', Buffer.from('<svg onload="x()"/>'), 'a.png').expect(415);
+  });
+});
+
+describe('access control', () => {
+  it('keeps editors out of messages, users and settings', async () => {
+    for (const p of ['/admin/messages', '/admin/users', '/admin/settings']) await http.get(v1(p)).set(as('editor')).expect(403);
+    const d = await http.get(v1('/admin/dashboard')).set(as('editor')).expect(200);
+    assert.equal(d.body.data.counts.newMessages, null);
+  });
+  it('stops an admin from creating or editing a super admin', async () => {
+    await http.post(v1('/admin/users')).set(as('admin')).send({ name: 'X', email: 'x@example.test', password: PASSWORD, role: 'super_admin' }).expect(403);
+    const boss = await M.User.findOne({ role: 'super_admin' });
+    await http.patch(v1(`/admin/users/${boss!._id}`)).set(as('admin')).send({ password: 'another-password-1' }).expect(403);
+  });
+  it('protects the last super admin', async () => {
+    const boss = await M.User.findOne({ role: 'super_admin' });
+    await http.patch(v1(`/admin/users/${boss!._id}`)).set(as('super_admin')).send({ active: false }).expect(409);
+  });
+  it('locks the super admin role', async () => {
+    const role = await M.Role.findOne({ key: 'super_admin' });
+    await http.patch(v1(`/admin/roles/${role!._id}`)).set(as('super_admin')).send({ permissions: [] }).expect(409);
+  });
+  it('ends a deactivated user\'s session at once', async () => {
+    const u = await M.User.findOne({ role: 'editor' });
+    await http.patch(v1(`/admin/users/${u!._id}`)).set(as('super_admin')).send({ active: false }).expect(200);
+    await http.get(v1('/admin/dashboard')).set(as('editor')).expect(401);
+  });
+});
