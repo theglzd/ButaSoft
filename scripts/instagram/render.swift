@@ -3,7 +3,7 @@ import AVFoundation
 import WebKit
 
 let args = CommandLine.arguments, page = URL(fileURLWithPath: args[1]), root = URL(fileURLWithPath: args[2]), out = args[3], ids = args[4].split(separator: ",").map(String.init), video = args[5] == "video"
-let W = 1080, FPS = 30, SECONDS = 9.3
+let W = 1080, FPS = 30, SECONDS = Double(args[6])!
 
 @MainActor final class Job: NSObject, WKNavigationDelegate {
   let view = WKWebView(frame: NSRect(x: 0, y: 0, width: W, height: 1920))

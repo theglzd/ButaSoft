@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="az"><meta charset="utf-8"><title>ButaSoft Instagram, days 7 to 12</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/geologica/index.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/geist/index.css">
+<style>
+:root { --ink: #0B0C14; --bone: #EFE9DD; --kermes: #FF4B3E; --indigo: #1B2150; --blue: #3D4FD8; --saffron: #F0B23C; --mint: #5FB79A; --deep: #B3261E; }
+* { box-sizing: border-box; margin: 0; padding: 0; } ul { list-style: none; }
+body { width: 1080px; overflow: hidden; font-family: 'Geist Variable'; -webkit-font-smoothing: antialiased; }
+.post { display: none; position: relative; width: 1080px; height: 1350px; padding: 84px 80px; overflow: hidden; }
+.post.on { display: block; }
+h2 { font: 600 100px/1.05 'Geologica Variable'; letter-spacing: -.035em; text-wrap: balance; }
+p { font-size: 44px; line-height: 1.35; text-wrap: balance; }
+.logo { position: absolute; left: 80px; bottom: 76px; height: 66px; }
+.ink { background: var(--ink); color: var(--bone); } .bone { background: var(--bone); color: var(--ink); } .kermes { background: var(--kermes); color: var(--ink); } .blue { background: var(--blue); color: #fff; } .saffron { background: var(--saffron); color: var(--ink); } .mint { background: var(--mint); color: var(--ink); }
+
+/* 7: reel */
+#reel { height: 1920px; padding: 270px 84px 0; } #reel h2 { position: absolute; left: 84px; right: 84px; top: 270px; font-size: 90px; }
+#reel .window { position: absolute; left: 0; right: 0; top: 580px; height: 900px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 170px, #000 730px, transparent); } #reel .world { position: absolute; left: 84px; right: 200px; top: 0; }
+#reel .world > * { position: absolute; left: 0; right: 0; }
+#reel .button { top: 0; height: 320px; display: grid; place-items: center; background: var(--ink); color: var(--bone); border-radius: 0 110px 110px 110px; font: 600 150px/1 'Geologica Variable'; letter-spacing: -.03em; } #reel .button span { grid-area: 1 / 1; }
+#reel .tap { left: 560px; right: auto; top: 200px; width: 150px; height: 150px; border-radius: 50%; background: var(--bone); }
+#reel .step { height: 300px; display: flex; align-items: center; gap: 44px; padding: 0 54px; background: var(--bone); border-radius: 0 80px 80px 80px; font: 600 58px/1.12 'Geologica Variable'; letter-spacing: -.025em; } #reel .step svg { flex: none; width: 130px; }
+#reel .cord { left: 118px; right: auto; width: 12px; top: 300px; background: var(--ink); transform-origin: top; }
+#reel .logo { left: 84px; bottom: 330px; }
+
+/* 8: dictionary */
+.word h2 { font-size: 150px; } .word p { margin-top: 26px; max-width: 900px; } .word .art { position: absolute; left: 160px; bottom: 190px; width: 760px; overflow: visible; } .word .n { position: absolute; right: 80px; bottom: 82px; font-size: 36px; font-weight: 500; } .word.end h2 { font-size: 104px; }
+
+/* 9: form */
+.form { margin-top: 48px; padding: 46px 50px 50px; background: #FFFDF8; border-radius: 0 56px 56px 56px; } .form h3 { font: 600 50px/1.1 'Geologica Variable'; letter-spacing: -.02em; }
+.form label { display: block; margin-top: 28px; font-size: 32px; font-weight: 500; } .form div.f { margin-top: 10px; height: 84px; display: flex; align-items: center; padding: 0 28px; border: 3px solid #A89F8D; border-radius: 0 22px 22px 22px; font-size: 36px; } .form .bad { border-color: var(--deep) !important; } .form em { display: block; margin-top: 10px; font-style: normal; font-size: 30px; color: var(--deep); }
+.form .acts { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; margin-top: 38px; } .form .acts b { height: 100px; display: grid; place-items: center; border-radius: 0 28px 28px 28px; font-size: 38px; font-weight: 600; background: var(--kermes); } .form .acts b + b { background: none; font-weight: 400; color: #6b665c; }
+
+/* 10: two sentences */
+#error { padding: 0; } #error > div { position: absolute; left: 0; right: 0; height: 675px; padding: 76px 80px; } #error > div + div { top: 675px; } #error small { display: block; font-size: 38px; font-weight: 500; } #error code { display: block; margin-top: 90px; font: 400 62px/1.4 Menlo, monospace; } #error h2 { margin-top: 44px; font-size: 86px; }
+
+/* 11: one button */
+#button h2 { font-size: 96px; } #button svg.wires { position: absolute; inset: 0; } #button .b { position: absolute; left: 340px; top: 693px; width: 400px; height: 170px; display: grid; place-items: center; background: var(--ink); color: var(--bone); border-radius: 0 56px 56px 56px; font: 600 64px/1 'Geologica Variable'; letter-spacing: -.02em; }
+#button li { position: absolute; width: 410px; height: 116px; display: grid; place-items: center; background: #FFFDF8; border-radius: 0 34px 34px 34px; font-size: 38px; font-weight: 500; }
+
+/* 12: wallpapers */
+#walls h2 { font-size: 100px; } #walls p { margin-top: 20px; } .walls { position: absolute; left: 80px; right: 80px; top: 430px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; } .walls div { position: relative; border: 8px solid #34364a; border-radius: 44px; overflow: hidden; } .walls img { display: block; width: 100%; } .walls span { position: absolute; left: 0; right: 0; top: 74px; text-align: center; font: 600 72px/1 'Geologica Variable'; letter-spacing: -.02em; }
+</style>
+<body>
+<section class="post kermes" id="reel">
+  <h2 class="a">“Ödə” düyməsinə basanda nə baş verir?</h2><h2 class="b">Bir neçə saniyədə bunlar olur.</h2><h2 class="c">Siz isə yalnız düyməni görürsünüz.</h2>
+  <div class="window"><div class="world"></div></div>
+  <img class="logo" src="../../brand/transparent/butasoft-horizontal-black.svg">
+</section>
+<div id="words"></div>
+<section class="post bone" id="form">
+  <h2>Bu formada 3 səhv var.</h2>
+  <div class="form"><h3>Xəbərlərə yazılın</h3>
+    <label>E-poçt *</label><div class="f">aysel@example.com</div>
+    <label>Ata adı *</label><div class="f"></div>
+    <label>Telefon</label><div class="f bad">050 123 45 6</div><em>Səhv var.</em>
+    <div class="acts"><b>Hamısını sil</b><b>Göndər</b></div></div>
+  <img class="logo" src="../../client/public/brand/logo-primary.svg">
+</section>
+<section class="post" id="error">
+  <div class="ink"><small>Proqramın dilində</small><code>Xəta 0x51: əməliyyat<br>icra olunmadı.</code></div>
+  <div class="mint"><small>İnsanın dilində</small><h2>Kartınızın müddəti bitib. Başqa kart seçin.</h2><img class="logo" src="../../brand/transparent/butasoft-horizontal-black.svg"></div>
+</section>
+<section class="post saffron" id="button">
+  <h2>“Bircə düymə əlavə edək də.”</h2><svg class="wires" viewBox="0 0 1080 1350"></svg><ul></ul><div class="b">Ləğv et</div>
+  <img class="logo" src="../../brand/transparent/butasoft-horizontal-black.svg">
+</section>
+<section class="post ink" id="walls">
+  <h2>Telefonunuza çeşni.</h2><p>Üç pulsuz fon. Birini seçin.</p>
+  <div class="walls"><div><img src="../../brand/instagram/12-fon-gece.png"><span>09:41</span></div><div><img src="../../brand/instagram/12-fon-qirmiz.png"><span style="color:#0B0C14">09:41</span></div><div><img src="../../brand/instagram/12-fon-sumuk.png"><span style="color:#0B0C14">09:41</span></div></div>
+  <img class="logo" src="../../client/public/brand/logo-primary-on-dark.svg">
+</section>
+<script>
+/* 8 */
+const K = '#0B0C14', B = '#EFE9DD', R = '#FF4B3E', U = '#3D4FD8', Y = '#F0B23C', M = '#5FB79A';
+const knot = (x, y, r, c) => `<path fill="${c}" d="M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z"/>`;
+const times = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const ART = {
+  cover: [['API', 0, 10, 250, Y, K], ['Server', 330, 60, 400, U, '#fff'], ['Keş', 60, 240, 260, M, K], ['Baq', 440, 260, 270, R, K], ['Deploy', 100, 465, 420, B, K]].map(([t, x, y, w, c, ink]) => `<g transform="translate(${x} ${y})"><path fill="${c}" d="M0 0H${w - 50}A50 50 0 0 1 ${w} 50V80A50 50 0 0 1 ${w - 50} 130H70L24 172V130H0Z"/><text x="${w / 2}" y="88" text-anchor="middle" fill="${ink}" style="font:600 66px 'Geologica Variable';letter-spacing:-.02em">${t}</text></g>`).join(''),
+  api: `<path fill="${B}" d="M130 60H510A120 120 0 0 1 630 180V440A120 120 0 0 1 510 560H250A120 120 0 0 1 130 440Z"/><circle cx="380" cy="310" r="170" fill="${U}"/><circle cx="310" cy="310" r="34" fill="${K}"/><circle cx="450" cy="310" r="34" fill="${K}"/><path fill="${K}" d="M362 140h36v44h-36zM362 436h36v44h-36z"/>`,
+  server: `<path fill="${Y}" d="M560 0A130 130 0 1 0 690 150A110 110 0 0 1 560 0Z"/>${times(3, (i) => `<path fill="${B}" d="M60 ${200 + i * 130}H640A50 50 0 0 1 690 ${250 + i * 130}V${262 + i * 130}A50 50 0 0 1 640 ${312 + i * 130}H60Z"/>${knot(130, 256 + i * 130, 24, R)}${knot(195, 256 + i * 130, 24, M)}<path fill="${K}" d="M420 ${246 + i * 130}h200v20h-200z"/>`)}`,
+  cache: `<circle cx="380" cy="130" r="92" fill="none" stroke="${K}" stroke-width="44"/><path fill="${K}" d="M358 210h44v220h-44zM402 300h70v40h-70z"/><path fill="${U}" d="M130 270H630V400A190 190 0 0 1 440 590H320A190 190 0 0 1 130 400Z"/><path fill="none" stroke="${B}" stroke-width="8" stroke-dasharray="26 18" d="M160 330H600"/>${knot(380, 460, 44, Y)}`,
+  bug: times(35, (i) => { const x = 80 + (i % 7) * 100, y = 90 + Math.floor(i / 7) * 110; return i === 18 ? `<circle cx="${x}" cy="${y}" r="38" fill="${B}"/>` : knot(x, y, 42, K); }),
+  deploy: `<path fill="${Y}" d="M120 60H640V560H120Z"/>${knot(380, 320, 120, K)}<path fill="${R}" d="M40 60H330A300 420 0 0 1 90 560H40Z"/><path fill="${R}" d="M720 60H430A300 420 0 0 0 670 560H720Z"/><path fill="${K}" d="M20 30h720v44H20z"/>`,
+  end: `<path fill="${K}" d="M60 40H560A140 140 0 0 1 700 180V310A140 140 0 0 1 560 450H260L110 580V450H60Z"/>${times(3, (i) => knot(240 + i * 140, 245, 44, [R, Y, M][i]))}`,
+};
+const WORDS = [
+  ['ink end', 'Texniki sözlər, insan dilində.', 'Beş söz. Hər birinə bir bənzətmə.', 'cover'],
+  ['saffron', 'API', 'İki proqramın qoşulduğu yer. Rozetka kimi: içini bilməsəniz də, işləyir.', 'api'],
+  ['blue', 'Server', 'Heç vaxt yatmayan kompüter. Siz yatanda da saytınızı göstərir.', 'server'],
+  ['mint', 'Keş', 'Tez-tez lazım olanı əl altında saxlamaq. Açar seyfdə yox, cibdədir.', 'cache'],
+  ['kermes', 'Baq', 'Proqram yazdığınızı edir, istədiyinizi yox. Aradakı fərq baqdır.', 'bug'],
+  ['bone', 'Deploy', 'Hazır işi hamıya göstərmək. Məşq bitdi, pərdə açılır.', 'deploy'],
+  ['bone end', 'Növbəti söz hansı olsun?', 'Başa düşmədiyiniz sözü şərhdə yazın.', 'end'],
+];
+const LOGO = { ink: 'client/public/brand/logo-primary-on-dark.svg', bone: 'client/public/brand/logo-primary.svg', blue: 'brand/transparent/butasoft-horizontal-white.svg' };
+document.getElementById('words').outerHTML = WORDS.map(([g, title, text, art], i) => `<section class="post word ${g}" id="word-${i + 1}"><h2>${title}</h2><p>${text}</p><svg class="art" viewBox="0 0 760 620">${ART[art]}</svg><img class="logo" src="../../${LOGO[g.split(' ')[0]] ?? 'brand/transparent/butasoft-horizontal-black.svg'}"><span class="n">${i + 1} / 7</span></section>`).join('');
+
+/* 11 */
+const ASK = [['Kim basa bilər?', 335, 400], ['İki dəfə bassa?', 80, 540], ['İnternet kəsilsə?', 590, 540], ['Pul geri qayıdır?', 80, 900], ['Kimə xəbər getsin?', 590, 900], ['Geri almaq olar?', 335, 1045]];
+document.querySelector('#button ul').innerHTML = ASK.map(([t, x, y]) => `<li style="left:${x}px;top:${y}px">${t}</li>`).join('');
+document.querySelector('#button .wires').innerHTML = ASK.map(([, x, y]) => `<path stroke="#0B0C14" stroke-width="5" d="M540 775L${x + 205} ${y + 58}"/>`).join('');
+
+/* 7: every moment is a function of the time in seconds. */
+const STEPS = [['Səbət yoxlanılır', `<path fill="${U}" d="M0 30H130L108 130H22Z"/><path fill="none" stroke="${U}" stroke-width="14" d="M32 34L52 0M98 34L78 0"/>`], ['Bank kartı tanıyır', `<path fill="${R}" d="M0 20H106A24 24 0 0 1 130 44V112H0Z"/><path fill="${K}" d="M0 42h130v20H0z"/>`], ['Pul ayrılır', `<circle cx="65" cy="65" r="62" fill="${Y}"/><path fill="${K}" d="M65 35L95 65L65 95L35 65Z"/>`], ['Mal sizə saxlanılır', `<path fill="${M}" d="M0 20H106A24 24 0 0 1 130 44V130H0Z"/><path fill="${K}" d="M50 20h30v50H50z"/>`], ['Qəbz yola düşür', `<path fill="${U}" d="M10 0H96L120 24V130L98 112L76 130L54 112L32 130L10 112Z"/><path fill="${B}" d="M34 36h62v12H34zM34 64h44v12H34z"/>`]];
+const PITCH = 420, world = document.querySelector('.world');
+world.innerHTML = `<div class="cord" style="height:${PITCH * 5}px"></div><div class="button"><span class="pay">Ödə</span><span class="paid">Ödənildi</span></div><div class="tap"></div>` + STEPS.map(([t, s], i) => `<div class="step" style="top:${(i + 1) * PITCH + 10}px"><svg viewBox="0 0 130 130">${s}</svg>${t}</div>`).join('');
+const clamp = (v) => Math.min(1, Math.max(0, v)), ease = (t) => (t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2), out = (t) => 1 - (1 - t) ** 3;
+const $ = (s) => document.querySelector('#reel ' + s);
+function frame(t) {
+  let at = 0; for (let i = 0; i < 5; i++) at += ease(clamp((t - 2.4 - i * 1.1) / .55));
+  at -= 5 * ease(clamp((t - 8) / .9));
+  world.style.transform = `translateY(${290 - at * PITCH}px)`;
+  const press = clamp((t - 1.5) / .15) - clamp((t - 1.75) / .2); $('.button').style.transform = `scale(${1 - .06 * press})`;
+  const tap = out(clamp((t - .9) / .5)), gone = clamp((t - 1.8) / .3); $('.tap').style.opacity = .9 * tap * (1 - gone); $('.tap').style.transform = `translateY(${(1 - tap) * 180}px) scale(${1 - .25 * press + gone * .5})`;
+  const paid = clamp((t - 8.7) / .25); $('.pay').style.opacity = 1 - paid; $('.paid').style.opacity = paid;
+  $('.cord').style.transform = `scaleY(${clamp((at + .2 * clamp((t - 2) / .4)) / 5)})`;
+  document.querySelectorAll('#reel .step').forEach((s, i) => { const k = out(clamp((t - 2.6 - i * 1.1) / .4)); s.style.opacity = k; s.style.transform = `translateX(${(1 - k) * 120}px)`; });
+  $('.a').style.opacity = 1 - clamp((t - 2.1) / .2); $('.b').style.opacity = clamp((t - 2.35) / .25) - clamp((t - 8) / .2); $('.c').style.opacity = clamp((t - 8.35) / .3);
+}
+function show(id) { document.querySelectorAll('.post').forEach((p) => p.classList.toggle('on', p.id === id)); }
+frame(0); show(location.hash.slice(1) || 'word-1');
+</script>
+</body></html>
