@@ -24,7 +24,7 @@
 .header[data-solid] > .header-row { height: 4.25rem; }
 .header-logo { text-decoration: none; }
 .logo { display: inline-flex; align-items: center; gap: .7rem; }
-.logo-mark { height: 2.1rem; width: auto; }
+.logo-mark { height: 2.1rem; width: auto; flex: none; }
 .logo-word { font-family: var(--display); font-weight: 600; font-size: 1.3rem; letter-spacing: -.035em; }
 .mark-tip { fill: var(--kermes); }
 .mark-body { fill: currentColor; }
@@ -69,7 +69,7 @@
 .footer-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2); margin-top: var(--s6); color: var(--mute); }
 
 @media (max-width: 1020px) {
-  .header-nav, .header .header-cta { display: none; }
+  .header-nav { display: none; }
   .header-burger { display: inline-flex; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
