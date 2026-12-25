@@ -11,7 +11,8 @@ export default function RichText({ value, onChange, labelId }: { value: string; 
     editorProps: { attributes: { class: 'prose', role: 'textbox', 'aria-multiline': 'true', 'aria-labelledby': labelId } },
     onUpdate: ({ editor: e }) => onChange(e.isEmpty ? '' : e.getHTML()),
   });
-  useEffect(() => { if (value !== editor.getHTML() && !(value === '' && editor.isEmpty)) editor.commands.setContent(value, { emitUpdate: false }); }, [value, editor]);
+  // The editor is rebuilt when React remounts the form; the outgoing instance has no schema left to read.
+  useEffect(() => { if (editor.isDestroyed) return; if (value !== editor.getHTML() && !(value === '' && editor.isEmpty)) editor.commands.setContent(value, { emitUpdate: false }); }, [value, editor]);
   const on = useEditorState({ editor, selector: ({ editor: e }) => ({ bold: e.isActive('bold'), italic: e.isActive('italic'), h2: e.isActive('heading', { level: 2 }), h3: e.isActive('heading', { level: 3 }), ul: e.isActive('bulletList'), ol: e.isActive('orderedList'), quote: e.isActive('blockquote'), code: e.isActive('codeBlock'), link: e.isActive('link') }) });
   const c = () => editor.chain().focus();
   const link = () => {
@@ -24,5 +25,5 @@ export default function RichText({ value, onChange, labelId }: { value: string; 
     [t('bullets'), List, on.ul, () => c().toggleBulletList().run()], [t('numbers'), ListOrdered, on.ol, () => c().toggleOrderedList().run()], [t('quoteBlock'), Quote, on.quote, () => c().toggleBlockquote().run()], [t('code'), Code, on.code, () => c().toggleCodeBlock().run()], [t('linkBtn'), Link2, on.link, link],
     [t('undo'), Undo2, undefined, () => c().undo().run()], [t('redo'), Redo2, undefined, () => c().redo().run()],
   ] as const;
-  return <div className="rich"><div className="rich-tools" role="toolbar" aria-labelledby={labelId}>{tools.map(([name, Icon, active, run]) => <button key={name} type="button" title={name} aria-label={name} aria-pressed={active} onClick={run}><Icon size={17} /></button>)}</div><EditorContent editor={editor} /></div>;
+  return <div className="rich"><div className="rich-tools" role="toolbar" aria-labelledby={labelId}>{tools.map(([name, Icon, active, run]) => <button key={name} type="button" title={name} aria-label={name} aria-pressed={active} onMouseDown={(e) => e.preventDefault()} onClick={run}><Icon size={17} /></button>)}</div><EditorContent editor={editor} /></div>;
 }
