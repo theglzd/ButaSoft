@@ -1,4 +1,3 @@
-import { can } from '../config/permissions.js';
 import * as M from '../models/index.js';
 import { notFound } from '../utils/errors.js';
 import { contentChanged } from '../utils/events.js';
@@ -36,24 +35,3 @@ export async function resetTranslation(key: string) {
   contentChanged();
 }
 
-/** Only includes what the signed-in role may see. */
-export async function dashboard(permissions: string[]) {
-  const status = async (m: any) => ({ total: await m.countDocuments(), published: await m.countDocuments({ status: 'published' }) });
-  const [projects, services, posts, media, newMessages, recent, settings, demo] = await Promise.all([
-    status(M.Project), status(M.Service), status(M.Post), M.Media.countDocuments(),
-    M.ContactMessage.countDocuments({ status: 'new' }),
-    M.ContactMessage.find({ status: { $ne: 'spam' } }).sort({ createdAt: -1 }).limit(5).select('name company createdAt status').lean(),
-    getSettings(), M.Project.countDocuments({ isDemo: true, status: 'published' }),
-  ]);
-  const s: any = settings;
-  const partial = async (m: any) => m.countDocuments({ status: 'published', $expr: { $lt: [{ $size: '$locales' }, LANGS.length] } });
-  const seesMessages = can(permissions, 'messages:read');
-  return {
-    counts: { projects, services, posts, media, newMessages: seesMessages ? newMessages : null },
-    recentMessages: seesMessages ? recent : [],
-    checklist: {
-      email: !!s.email, phone: !!s.phone, address: !!s.address?.az, social: s.social.length > 0, legalName: !!s.legalName,
-      realProjects: demo === 0, translationsComplete: (await partial(M.Project)) + (await partial(M.Service)) + (await partial(M.Post)) === 0,
-    },
-  };
-}
