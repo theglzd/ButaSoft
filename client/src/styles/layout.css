@@ -2,11 +2,15 @@
 .section { padding-block: var(--s7) 0; }
 .section-tight { padding-bottom: var(--s7); }
 .after { margin-top: var(--s5); }
-.head-split { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s2) var(--s5); margin-bottom: var(--s5); }
-.head-split .lead { max-width: 24rem; }
+/* One heading pattern for every section: title on the left, context and the way onward on the right. */
+.head-split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--s2) var(--s5); margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+.head-split > :nth-child(2) { justify-self: end; display: grid; justify-items: start; gap: .35rem; max-width: 27rem; width: 100%; }
+@media (max-width: 760px) { .head-split { grid-template-columns: minmax(0, 1fr); } .head-split > :nth-child(2) { justify-self: start; } }
 .lead { font-size: var(--t-lead); line-height: 1.5; color: var(--mute); max-width: 38rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-.page-head { padding-block: clamp(9rem, 20vh, 14rem) var(--s6); display: grid; gap: var(--s3); }
+.page-head { padding-block: clamp(7.5rem, 16vh, 10rem) clamp(2rem, 4vw, 3.5rem); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--s2) var(--s5); }
+.page-head .lead { justify-self: end; max-width: 27rem; }
+@media (max-width: 760px) { .page-head { grid-template-columns: minmax(0, 1fr); } .page-head .lead { justify-self: start; } }
 .skip { position: fixed; z-index: 60; top: .75rem; left: .75rem; padding: .7rem 1.1rem; background: var(--fg); color: var(--ground); translate: 0 -200%; border-radius: var(--r-s); }
 .skip:focus { translate: 0; }
 
@@ -15,6 +19,7 @@
 
 .header { position: fixed; z-index: 50; inset: 0 0 auto; transition: background var(--d2); view-transition-name: header; }
 .header[data-solid] { background: var(--ground); border-bottom: 1px solid var(--line); }
+.header .wrap { max-width: var(--max); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); height: 5rem; }
 .header[data-solid] > .header-row { height: 4.25rem; }
 .header-logo { text-decoration: none; }
