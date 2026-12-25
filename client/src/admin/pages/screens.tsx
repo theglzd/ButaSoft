@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, Check, Mail, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, Mail, Plus, Trash2 } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { LANGS, type Lang } from '@butasoft/shared';
 import { ApiError } from '@/services/api';
@@ -15,30 +15,7 @@ import { useLeaveGuard } from './ResourceForm';
 import { useListState } from './ResourceList';
 
 type Doc = Record<string, any>;
-const TONE = { new: 'hot', read: 'warn', replied: 'good', archived: 'off', spam: 'off' } as const;
-
-export function Dashboard() {
-  const { t, api, user, lang } = useAdmin();
-  const { data, isError, refetch } = useQuery({ queryKey: ['dashboard'], queryFn: () => api<Doc>('/dashboard') });
-  if (isError) return <Failed retry={refetch} />;
-  if (!data) return <Loading />;
-  const d = data.data, todo = Object.entries(d.checklist).filter(([, ok]) => !ok).map(([k]) => k);
-  const goto = (k: string) => (k === 'realProjects' ? '/admin/projects' : k === 'translationsComplete' ? '/admin/services' : '/admin/settings');
-  return (
-    <>
-      <div className="top"><h1>{t('hello', { x: user!.name.split(' ')[0]! })}</h1></div>
-      <ul className="figures">
-        {d.counts.newMessages !== null && <li data-hot={d.counts.newMessages > 0 || undefined}><Link to="/admin/messages?status=new"><strong>{d.counts.newMessages}</strong><span>{t('newMessages')}</span></Link></li>}
-        {(['projects', 'services', 'posts'] as const).map((k) => <li key={k}><Link to={`/admin/${k}`}><strong>{d.counts[k].total}</strong><span>{t(k)}</span><small>{t('ofPublished', { n: d.counts[k].published })}</small></Link></li>)}
-        <li><Link to="/admin/media"><strong>{d.counts.media}</strong><span>{t('media')}</span></Link></li>
-      </ul>
-      <div className="split">
-        <section className="panel"><h2>{t('checklist')}</h2>{todo.length ? <><p className="f-hint">{t('checklistText')}</p><ul className="todo">{todo.map((k) => <li key={k}><Link to={goto(k)}>{t(`ck_${k}` as StringKey)}</Link></li>)}</ul></> : <p className="done"><Check size={18} aria-hidden="true" />{t('checklistDone')}</p>}</section>
-        {d.counts.newMessages !== null && <section className="panel"><h2>{t('recent')}</h2>{d.recentMessages.length ? <ul className="recent">{d.recentMessages.map((m: Doc) => <li key={m._id}><Link to={`/admin/messages/${m._id}`}>{m.name}{m.company && `, ${m.company}`}</Link><Status on={TONE[m.status as 'new']}>{t(`st_${m.status}` as StringKey)}</Status><time>{when(m.createdAt, lang)}</time></li>)}</ul> : <p className="f-hint">{t('noMessagesText')}</p>}</section>}
-      </div>
-    </>
-  );
-}
+export const TONE = { new: 'hot', read: 'warn', replied: 'good', archived: 'off', spam: 'off' } as const;
 
 export function Messages() {
   const { t, api, lang } = useAdmin();
