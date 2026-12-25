@@ -140,6 +140,11 @@ describe('content management', () => {
     assert.equal(r.body.data.slug.ru, 'karta-goroda');
     await http.get(v1('/public/projects/seher-xeritesi?lang=az')).expect(404);
   });
+  it('stores a known illustration and rejects any other value', async () => {
+    const r = await http.patch(v1(`/admin/projects/${id}`)).set(as('editor')).send({ illustration: 'orders' }).expect(200);
+    assert.equal(r.body.data.illustration, 'orders');
+    await http.patch(v1(`/admin/projects/${id}`)).set(as('editor')).send({ illustration: '<script>' }).expect(422);
+  });
   it('does not let an editor publish', async () => {
     await http.patch(v1(`/admin/projects/${id}`)).set(as('editor')).send({ status: 'published' }).expect(403);
   });
