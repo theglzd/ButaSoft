@@ -1,5 +1,5 @@
 import { Schema, model, type InferSchemaType } from 'mongoose';
-import { BUDGETS, LANGS, PAGE_KEYS } from '@butasoft/shared';
+import { ILLUSTRATIONS, BUDGETS, LANGS, PAGE_KEYS } from '@butasoft/shared';
 import { L, LL, publishable, seo, slugIndexes } from './fields.js';
 
 const opts = { timestamps: true } as const;
@@ -73,6 +73,7 @@ const projectSchema = new Schema({
   /** Results are only shown publicly when someone has confirmed them. */
   resultsVerified: { type: Boolean, default: false },
   isDemo: { type: Boolean, default: false },
+  illustration: { type: String, enum: ['', ...ILLUSTRATIONS], default: '' },
   client: { type: String, default: '', trim: true },
   year: Number,
   url: { type: String, default: '' },

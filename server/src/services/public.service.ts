@@ -10,7 +10,7 @@ type Handler = (params: Record<string, string>, q: Query, lang: Lang) => Promise
 
 const live = (lang: Lang) => ({ status: 'published', locales: lang });
 const MEDIA = { select: 'kind url variants width height alt mime' };
-const CARD = 'title slug summary technologies featured isDemo year cover category order';
+const CARD = 'title slug summary technologies featured isDemo illustration year cover category order';
 const POST_CARD = 'title slug excerpt cover category publishedAt readingTime featured';
 const populated = (...paths: string[]) => paths.map((path) => ({ path, ...(path === 'category' ? { select: 'name slug' } : MEDIA) }));
 
