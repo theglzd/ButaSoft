@@ -1,0 +1,97 @@
+import type { Lang } from '@butasoft/shared';
+
+export const projectCategories: Record<string, Record<Lang, string>> = {
+  web: { az: 'Veb tətbiq', en: 'Web application', ru: 'Веб-приложение', tr: 'Web uygulaması' },
+  mobile: { az: 'Mobil tətbiq', en: 'Mobile application', ru: 'Мобильное приложение', tr: 'Mobil uygulama' },
+  enterprise: { az: 'Korporativ sistem', en: 'Enterprise system', ru: 'Корпоративная система', tr: 'Kurumsal sistem' },
+};
+
+/** title, summary, description, challenge, solution */
+type Copy = [string, string, string, string, string];
+/** Demonstration concepts, not client work. No results are given, because there are none to verify. */
+export const projects: { category: string; services: number[]; tech: string[]; featured: boolean; copy: Record<Lang, Copy> }[] = [
+  {
+    category: 'enterprise', services: [3, 6], tech: ['React', 'Node.js', 'MongoDB', 'WebSocket'], featured: true,
+    copy: {
+      az: ['Karvan: yük daşımalarının izlənməsi', 'Dispetçer, sürücü və müştərinin eyni yükü eyni ekranda gördüyü logistika platforması.',
+        'Karvan daşınma şirkəti üçün hazırlanmış nümunə konsepsiyadır. Sifarişin qəbulundan təhvil aktına qədər bütün mərhələlər bir zaman xəttində görünür.',
+        'Dispetçer eyni sualı gündə onlarla dəfə telefonla cavablandırır: yük haradadır? Məlumat sürücünün telefonunda, cədvəldə və yazışmalarda səpələnib.',
+        'Hər yük üçün vahid hadisələr xətti qurulur. Sürücü mərhələni bir toxunuşla təsdiqləyir, dispetçer yalnız gecikən yükləri görür, müştəri isə ayrıca keçidlə statusu özü izləyir.'],
+      en: ['Karvan: freight tracking', 'A logistics platform where dispatcher, driver and customer see the same shipment on the same screen.',
+        'Karvan is a sample concept for a transport company. Every stage, from order intake to proof of delivery, appears on one timeline.',
+        'A dispatcher answers the same phone question dozens of times a day: where is the shipment? The answer is scattered across the driver’s phone, a spreadsheet and chat threads.',
+        'Each shipment gets a single line of events. The driver confirms a stage with one tap, the dispatcher sees only what is running late, and the customer follows the status through a private link.'],
+      ru: ['Karvan: отслеживание грузов', 'Логистическая платформа, где диспетчер, водитель и клиент видят один и тот же груз на одном экране.',
+        'Karvan — демонстрационная концепция для транспортной компании. Все этапы от приёма заказа до акта доставки видны на одной шкале времени.',
+        'Диспетчер десятки раз в день отвечает по телефону на один вопрос: где груз? Информация разбросана между телефоном водителя, таблицей и перепиской.',
+        'Для каждого груза создаётся единая лента событий. Водитель подтверждает этап одним касанием, диспетчер видит только опаздывающие грузы, а клиент следит за статусом по отдельной ссылке.'],
+      tr: ['Karvan: yük takibi', 'Sevk sorumlusu, sürücü ve müşterinin aynı yükü aynı ekranda gördüğü lojistik platformu.',
+        'Karvan, bir taşımacılık şirketi için hazırlanmış örnek konsepttir. Siparişin alınmasından teslim belgesine kadar tüm aşamalar tek zaman çizgisinde görünür.',
+        'Sevk sorumlusu günde onlarca kez aynı soruya telefonda yanıt verir: yük nerede? Bilgi sürücünün telefonuna, tabloya ve yazışmalara dağılmıştır.',
+        'Her yük için tek bir olay çizgisi kurulur. Sürücü aşamayı tek dokunuşla onaylar, sevk sorumlusu yalnızca geciken yükleri görür, müşteri ise özel bağlantıdan durumu kendisi izler.'],
+    },
+  },
+  {
+    category: 'mobile', services: [2, 5], tech: ['React Native', 'TypeScript', 'Node.js', 'PostgreSQL'], featured: true,
+    copy: {
+      az: ['Növbə: klinika üçün qəbul tətbiqi', 'Pasiyentin üç addımda həkim qəbuluna yazıldığı mobil tətbiq.',
+        'Növbə özəl klinika üçün nümunə konsepsiyadır. Tətbiq qeydiyyatı sadələşdirir və ləğv olunan vaxtı növbədəki pasiyentə təklif edir.',
+        'Pasiyent qəbula yazılmaq üçün iş saatında zəng etməlidir. Ləğv olunan vaxtlar isə boş qalır, çünki kiməsə xəbər verməyə vaxt çatmır.',
+        'İxtisas, həkim və vaxt seçimi üç ekrana sığır. Vaxt boşalan kimi gözləmə siyahısındakı pasiyentə bildiriş gedir və ilk təsdiqləyən yazılır. Böyük şrift və ekran oxuyucu rejimi əvvəldən nəzərə alınıb.'],
+      en: ['Növbə: clinic appointments', 'A mobile app that books a doctor’s appointment in three steps.',
+        'Növbə (“turn” or “queue” in Azerbaijani) is a sample concept for a private clinic. It simplifies booking and offers cancelled slots to patients on the waiting list.',
+        'Patients have to call during working hours to book. Cancelled slots stay empty because nobody has time to let others know.',
+        'Choosing a specialty, a doctor and a time fits on three screens. When a slot opens, patients on the waiting list are notified and the first to confirm gets it. Large text and screen reader support are there from the start.'],
+      ru: ['Növbə: запись в клинику', 'Мобильное приложение для записи к врачу в три шага.',
+        'Növbə (по-азербайджански «очередь») — демонстрационная концепция для частной клиники. Приложение упрощает запись и предлагает освободившееся время пациентам из листа ожидания.',
+        'Чтобы записаться, пациент должен звонить в рабочие часы. Отменённые приёмы пустуют, потому что сообщить о них другим не хватает времени.',
+        'Выбор специальности, врача и времени помещается на трёх экранах. Когда время освобождается, пациенты из листа ожидания получают уведомление, и записывается тот, кто подтвердил первым. Крупный шрифт и поддержка экранного диктора заложены с самого начала.'],
+      tr: ['Növbə: klinik randevu uygulaması', 'Hastanın üç adımda doktor randevusu aldığı mobil uygulama.',
+        'Növbə (Azerbaycanca “sıra”), özel bir klinik için hazırlanmış örnek konsepttir. Uygulama randevuyu kolaylaştırır ve iptal edilen saati bekleme listesindeki hastaya önerir.',
+        'Hasta randevu almak için mesai saatinde aramak zorundadır. İptal edilen saatler ise boş kalır, çünkü başkalarına haber vermeye vakit yetmez.',
+        'Branş, doktor ve saat seçimi üç ekrana sığar. Saat boşaldığında bekleme listesindeki hastalara bildirim gider ve ilk onaylayan randevuyu alır. Büyük yazı ve ekran okuyucu desteği baştan düşünülmüştür.'],
+    },
+  },
+  {
+    category: 'web', services: [7, 1], tech: ['React', 'Vite', 'Express', 'MongoDB'], featured: true,
+    copy: {
+      az: ['Səbət: B2B sifariş portalı', 'Topdan alıcının son sifarişini iki kliklə təkrarladığı portal.',
+        'Səbət topdansatış şirkəti üçün nümunə konsepsiyadır. Hər alıcı öz qiymətini, limitini və sifariş tarixçəsini görür.',
+        'Topdan alıcı kataloqa baxmır: o, demək olar ki, hər həftə eyni siyahını sifariş edir. Pərakəndə mağaza məntiqi ona yalnız mane olur.',
+        'Giriş səhifəsi kataloq yox, keçən sifarişdir. Miqdarı dəyişib göndərmək kifayətdir. Qiymət və kredit limiti müştəri qrupuna görə serverdə hesablanır.'],
+      en: ['Səbət: B2B ordering portal', 'A portal where wholesale buyers repeat their last order in two clicks.',
+        'Səbət (“basket”) is a sample concept for a wholesaler. Every buyer sees their own prices, credit limit and order history.',
+        'A wholesale buyer does not browse a catalogue: they order nearly the same list every week. Retail store logic only gets in the way.',
+        'The home page is the previous order, not a catalogue. Adjust the quantities and send. Prices and credit limits are calculated on the server for each customer group.'],
+      ru: ['Səbət: B2B-портал заказов', 'Портал, где оптовый покупатель повторяет последний заказ в два клика.',
+        'Səbət («корзина») — демонстрационная концепция для оптовой компании. Каждый покупатель видит свои цены, лимит и историю заказов.',
+        'Оптовый покупатель не листает каталог: он почти каждую неделю заказывает один и тот же список. Логика розничного магазина ему только мешает.',
+        'Главная страница показывает не каталог, а прошлый заказ. Достаточно изменить количество и отправить. Цена и кредитный лимит рассчитываются на сервере для каждой группы клиентов.'],
+      tr: ['Səbət: B2B sipariş portalı', 'Toptan alıcının son siparişini iki tıkla yinelediği portal.',
+        'Səbət (“sepet”), bir toptan satış şirketi için hazırlanmış örnek konsepttir. Her alıcı kendi fiyatını, limitini ve sipariş geçmişini görür.',
+        'Toptan alıcı kataloğa göz atmaz: neredeyse her hafta aynı listeyi sipariş eder. Perakende mağaza mantığı ona yalnızca engel olur.',
+        'Ana sayfa katalog değil, önceki siparişin kendisidir. Miktarı değiştirip göndermek yeterlidir. Fiyat ve kredi limiti müşteri grubuna göre sunucuda hesaplanır.'],
+    },
+  },
+  {
+    category: 'enterprise', services: [0, 3], tech: ['TypeScript', 'Node.js', 'PostgreSQL', 'Docker'], featured: false,
+    copy: {
+      az: ['Dəftər: daxili sənəd dövriyyəsi', 'Sənədin kimdə dayandığını həmişə göstərən təsdiq sistemi.',
+        'Dəftər orta ölçülü şirkət üçün nümunə konsepsiyadır. Məqsəd sənədləri rəqəmləşdirmək deyil, gözləmə vaxtını görünən etməkdir.',
+        'Müqavilə bir həftə təsdiq gözləyir və heç kim onun kimin masasında olduğunu bilmir. E-poçt zənciri uzandıqca versiyalar qarışır.',
+        'Hər sənədin bir cari sahibi və bir növbəti addımı var. Marşrutlar kod yazmadan qurulur, hər imza və dəyişiklik silinməyən jurnalda saxlanılır.'],
+      en: ['Dəftər: internal document flow', 'An approval system that always shows whose desk a document is on.',
+        'Dəftər (“notebook”) is a sample concept for a mid-sized company. The goal is not to digitise paper but to make waiting time visible.',
+        'A contract waits a week for approval and nobody knows whose desk it is on. As the email thread grows, versions get mixed up.',
+        'Every document has one current owner and one next step. Routes are configured without code, and each signature or change is kept in a log that cannot be erased.'],
+      ru: ['Dəftər: внутренний документооборот', 'Система согласования, которая всегда показывает, у кого сейчас документ.',
+        'Dəftər («тетрадь») — демонстрационная концепция для средней компании. Цель не в оцифровке бумаг, а в том, чтобы сделать время ожидания видимым.',
+        'Договор неделю ждёт согласования, и никто не знает, на чьём он столе. Чем длиннее цепочка писем, тем сильнее путаются версии.',
+        'У каждого документа один текущий владелец и один следующий шаг. Маршруты настраиваются без кода, а каждая подпись и каждое изменение хранятся в неудаляемом журнале.'],
+      tr: ['Dəftər: kurum içi belge akışı', 'Belgenin kimde beklediğini her zaman gösteren onay sistemi.',
+        'Dəftər (“defter”), orta ölçekli bir şirket için hazırlanmış örnek konsepttir. Amaç belgeleri dijitalleştirmek değil, bekleme süresini görünür kılmaktır.',
+        'Sözleşme bir hafta onay bekler ve kimin masasında olduğunu kimse bilmez. E-posta zinciri uzadıkça sürümler karışır.',
+        'Her belgenin tek bir güncel sahibi ve tek bir sonraki adımı vardır. Akışlar kod yazmadan kurulur, her imza ve değişiklik silinemeyen bir günlükte tutulur.'],
+    },
+  },
+];
