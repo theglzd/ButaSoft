@@ -1,0 +1,65 @@
+# Checks only: nothing here deploys or needs a secret.
+name: Yoxlama
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  test:
+    name: Testlər
+    # A pull request from this repository is already checked by its push.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mongo: &mongo
+        image: mongo:8
+        ports: ['27017:27017']
+        options: --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1}).ok'" --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+
+  build:
+    name: Tip yoxlaması və build
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mongo: *mongo
+    env:
+      MONGODB_URI: mongodb://127.0.0.1:27017/butasoft_ci
+      SITE_URL: http://localhost:4000
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Saytı aç və 4 dildə yoxla
+        run: |
+          export JWT_ACCESS_SECRET="$(openssl rand -hex 32)"
+          npm run seed
+          npm start > server.log 2>&1 &
+          trap 'cat server.log' ERR
+          curl -sf --retry 20 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:4000/api/v1/health
+          for lang in az en ru tr; do
+            curl -sf "http://localhost:4000/$lang" -o page.html
+            grep -q "<html[^>]*lang=\"$lang\"" page.html
+            grep -q "<h1" page.html
+            echo "/$lang: ok"
+          done
