@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Mark } from '@/components/Mark';
 import { Button } from '@/components/Button';
@@ -24,11 +24,11 @@ export function Loom() {
 
     const onScroll = () => {
       const vh = innerHeight, top = list.getBoundingClientRect().top;
-      engine.setExplode((vh * 0.86 - top) / (vh * 0.62));
+      engine.setExplode((vh * 0.8 - top) / (vh * 0.55));
       // On narrow screens the canvas covers the top half, so the reading line sits lower.
       const line = vh * (innerWidth < 900 ? 0.72 : 0.5);
       let current = -1;
-      list.querySelectorAll('li').forEach((li, i) => { if (li.getBoundingClientRect().top < line) current = i; });
+      list.querySelectorAll('ol > li').forEach((li, i) => { if (li.getBoundingClientRect().top < line) current = i; });
       engine.setActive(current < 0 ? -1 : LAYERS.length - 1 - current);
       setActive(current);
     };
@@ -51,12 +51,16 @@ export function Loom() {
     <section className="loom">
       <div className="loom-hero">
         <h1 className="display">
-          {t('hero.title').split(' ').map((w, i) => <span className="word" key={i}><span style={{ animationDelay: `${i * 55}ms` }}>{w}</span>{' '}</span>)}
+          {t('hero.title').split(' ').map((w, i) => <Fragment key={i}><span className="word"><span style={{ animationDelay: `${i * 55}ms` }}>{w}</span></span>{' '}</Fragment>)}
         </h1>
         <p className="lead">{t('hero.lead')}</p>
         <div className="actions">
           <Button to={to('contact')}>{t('cta.talk')}</Button>
           <Button to={to('projects')} variant="line">{t('cta.work')}</Button>
+        </div>
+        <div className="keep">
+          <h2>{t('keep.title')}</h2>
+          <ul>{['k1', 'k2', 'k3', 'k4'].map((k) => <li key={k}><strong>{t(`keep.${k}.title`)}</strong><span>{t(`keep.${k}.text`)}</span></li>)}</ul>
         </div>
       </div>
       <div className="loom-stage" data-ready={ready || undefined} aria-hidden="true"><Mark className="loom-fallback" /><canvas ref={canvas} /></div>
@@ -65,7 +69,7 @@ export function Loom() {
         <p className="lead">{t('layers.lead')}</p>
         <ol>
           {LAYERS.map((l, i) => (
-            <li key={l} data-active={active === i || undefined}><h3>{t(`layers.${l}.name`)}</h3><p>{t(`layers.${l}.text`)}</p></li>
+            <li key={l} data-active={active === i || undefined}><h3>{t(`layers.${l}.name`)}</h3><p>{t(`layers.${l}.text`)}</p><ul className="tags">{t(`tech.${l}`).split(',').map((x) => <li key={x}>{x.trim()}</li>)}</ul></li>
           ))}
         </ol>
       </div>

@@ -31,11 +31,11 @@ export default function ServiceDetail() {
         <TileBoard seed={s.slug} size={6} />
       </header>
       <section className="wrap service-body">
-        <p className="service-intro">{s.intro}</p>
-        {s.value && <div className="service-value flip"><h2>{t('services.value')}</h2><p>{s.value}</p></div>}
+        <div className="service-intro"><p>{s.intro}</p></div>
+        {s.value && <div className="service-value"><h2>{t('services.value')}</h2><p>{s.value}</p></div>}
         {s.capabilities.length > 0 && <div className="service-can"><h2>{t('services.capabilities')}</h2><ul className="knots">{s.capabilities.map((c) => <li key={c}>{c}</li>)}</ul></div>}
         {s.useCases.length > 0 && <div className="service-when"><h2>{t('services.useCases')}</h2><ul className="knots">{s.useCases.map((c) => <li key={c}>{c}</li>)}</ul></div>}
-        {s.technologies.length > 0 && <div className="service-tech"><h2>{t('services.technologies')}</h2><p>{s.technologies.join(', ')}</p></div>}
+        {s.technologies.length > 0 && <div className="service-tech"><h2>{t('services.technologies')}</h2><ul className="tags">{s.technologies.map((x) => <li key={x}>{x}</li>)}</ul></div>}
       </section>
       {s.projects.length > 0 && <section className="wrap section"><h2>{t('services.related')}</h2><div className="pair">{s.projects.map((p) => <ProjectTile key={p._id} project={p} />)}</div></section>}
       {others.length > 0 && <nav className="wrap section others" aria-labelledby="others"><h2 id="others">{t('services.others')}</h2><ul>{others.map((o) => <li key={o!._id}><Link to={to('services', o!.slug)} viewTransition>{o!.title}</Link></li>)}</ul></nav>}

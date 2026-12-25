@@ -11,11 +11,28 @@ export function ProjectTile({ project: p, heading: H = 'h3', className = '' }: {
   const { to } = useSite();
   return (
     <article className={`project ${className}`}>
-      <div ref={reveal} data-reveal="weave"><Cover media={p.cover} seed={p._id} index={p.order} cols={10} rows={7} /></div>
+      <div ref={reveal} data-reveal="weave"><Cover media={p.cover} seed={p._id} mock={p.illustration} index={p.order} cols={10} rows={7} /></div>
       <div className="project-text">
         <p className="meta">{p.category?.name}{p.isDemo && <span className="tag">{t('common.demo')}</span>}</p>
         <H><Link className="stretch" to={to('projects', p.slug)} viewTransition>{p.title}</Link></H>
         <p>{p.summary}</p>
+      </div>
+    </article>
+  );
+}
+
+/** An article as an upright card, for places where a few stand side by side. */
+export function PostTile({ post: p, index, heading: H = 'h3' }: { post: PostCard; index: number; heading?: 'h2' | 'h3' }) {
+  const { t } = useTranslation();
+  const { to, lang } = useSite();
+  return (
+    <article className="post-tile">
+      <Cover media={p.cover} seed={p._id} index={index + 1} cols={10} rows={5} sizes="(max-width: 900px) 100vw, 33vw" />
+      <div>
+        <p className="meta">{p.category?.name && <span>{p.category.name}</span>}<time dateTime={p.publishedAt}>{formatDate(p.publishedAt, lang)}</time></p>
+        <H><Link className="stretch" to={to('insights', p.slug)} viewTransition>{p.title}</Link></H>
+        <p>{p.excerpt}</p>
+        <p className="post-time">{t('common.minutes', { count: p.readingTime })}</p>
       </div>
     </article>
   );
