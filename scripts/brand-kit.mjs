@@ -77,7 +77,7 @@ const COVERS = [
   ['facebook-851x315', 851, 315, [250, 140, 6.4], board('cover', 851 - 315 * 0.8, 0, 315 / 5, 4, 5), 2],
   ['x-1500x500', 1500, 500, [420, 230, 9.5], board('cover', 1000, 0, 125, 4, 4), 2],
   // Phones show only the middle 1235 x 338 of a YouTube banner, so the logo has a clear panel there.
-  ['youtube-2560x1440', 2560, 1440, [720 + (1120 - horizontal.w * 19) / 2, 706, 19], board('butasoft', 0, 0, 160, 16, 9) + `<path fill="${C.ink}" d="M640 480H1840a80 80 0 0 1 80 80V880a80 80 0 0 1-80 80H720a80 80 0 0 1-80-80Z"/>`, 1],
+  ['youtube-2560x1440', 2560, 1440, [720 + (1120 - horizontal.w * 19) / 2, 706, 19], board('butasoft', 0, 0, 160, 16, 9) + `<path fill="${C.ink}" stroke="${C.ink}" stroke-width="8" d="M640 480H1840a80 80 0 0 1 80 80V880a80 80 0 0 1-80 80H720a80 80 0 0 1-80-80Z"/>`, 1],
 ];
 for (const [name, w, h, logo, tiles, times] of COVERS) await save(`cover/butasoft-${name}`, cover(w, h, logo, tiles), w * times, false);
 console.log('Logo kit written to brand/');
