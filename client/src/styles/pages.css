@@ -127,7 +127,7 @@
 @media (max-width: 899px) { .closing-grid { grid-template-columns: minmax(0, 1fr); gap: 0; } .closing .tileboard { display: none; } }
 
 /* ---------- Service detail ---------- */
-.service-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: var(--s6); row-gap: 1.35rem; padding-block: clamp(7rem, 14vh, 9rem) clamp(2.5rem, 4vw, 3.5rem); justify-items: start; align-content: center; }
+.service-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: var(--s6); grid-template-rows: 1fr auto auto 1fr; row-gap: 1.35rem; padding-block: clamp(7rem, 14vh, 9rem) clamp(2.5rem, 4vw, 3.5rem); justify-items: start; align-content: center; }
 .service-head > * { grid-column: 1; }
 .service-head > nav { align-self: end; } .service-head > .btn { align-self: start; margin-top: .5rem; }
 .service-head .tileboard { grid-area: 1 / 2 / span 4; align-self: center; justify-self: end; max-width: 24rem; }
@@ -160,6 +160,7 @@
 .article-cover .cover { height: clamp(9rem, 20vw, 17rem); }
 .case-body { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s6); padding-block: clamp(2.25rem, 4vw, 3.5rem) 0; }
 .case-facts { display: grid; gap: var(--s4); align-content: start; justify-items: start; }
+.case-facts dd a { display: inline-block; padding-block: .2rem; }
 .case-facts dl { display: grid; gap: var(--s2); width: 100%; }
 .case-facts dt { font-size: var(--t-small); color: var(--mute); }
 .case-text { display: grid; gap: var(--s5); max-width: 46rem; font-size: 1.125rem; line-height: 1.7; }
@@ -169,7 +170,7 @@
 .case-gallery > * { grid-column: span 3; } .case-gallery > :nth-child(3n + 1) { grid-column: 1 / -1; }
 .next { position: relative; margin-top: var(--s7); border-top: 1px solid var(--line); }
 .next .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; gap: var(--s4); padding-block: var(--s5); }
-.next p { color: var(--mute); }
+.next .wrap > div > p { color: var(--mute); }
 .next a { font-family: var(--display); font-weight: 500; font-size: var(--t-2); line-height: 1.1; letter-spacing: -.03em; }
 .next:hover a { text-decoration: underline; text-decoration-color: var(--accent-fg); }
 .next .cover { aspect-ratio: 16 / 9; }
@@ -177,15 +178,15 @@
 @media (max-width: 899px) { .case-body { grid-template-columns: minmax(0, 1fr); gap: var(--s5); } .case-text { grid-row: 1; } .case-gallery > * { grid-column: 1 / -1; } }
 
 /* ---------- Insights ---------- */
-.insight-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s5); }
+.insight-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s4); }
 .insight-tools form { display: flex; align-items: center; gap: .6rem; flex: 0 1 20rem; border-bottom: 1px solid var(--edge); }
 .insight-tools form:focus-within { border-color: var(--accent-fg); }
 .insight-tools input { width: 100%; min-height: 2.75rem; background: none; border: 0; outline: 0; }
 .insight-tools ::placeholder { color: var(--mute); opacity: 1; }
-.insight-lead { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; margin-bottom: var(--s6); }
-.insight-lead .cover { aspect-ratio: 10 / 7; }
-.insight-lead > div:last-child { display: grid; gap: var(--s2); }
-.insight-lead h2 { font-size: clamp(1.7rem, 1.2rem + 2vw, 3rem); }
+.insight-lead { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-bottom: var(--s4); background: var(--raise); border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
+.insight-lead .cover { aspect-ratio: 16 / 9; border-radius: 0; }
+.insight-lead > div:last-child { display: grid; align-content: end; gap: .8rem; padding: clamp(1.25rem, 2.6vw, 2.25rem); }
+.insight-lead h2 { font-size: clamp(1.45rem, 1.1rem + 1.1vw, 2.1rem); }
 .insight-lead > div:last-child > p:last-child { color: var(--mute); }
 .article-head + .article-cover + .wrap { padding-block: var(--s6) 0; }
 .article-cover + .wrap .prose { margin-inline: auto; }

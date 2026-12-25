@@ -14,6 +14,7 @@
 .btn-ink:hover { background: var(--bone); color: var(--ink); }
 .btn[disabled] { opacity: .65; cursor: progress; }
 .header-cta { min-height: 2.75rem; padding: .5rem 1.2rem .5rem 1rem; font-size: var(--t-small); }
+@media (max-width: 560px) { .header-cta { display: none; } }
 
 .stretch { text-decoration: none; }
 .stretch::after { content: ''; position: absolute; inset: 0; z-index: 1; }
@@ -22,7 +23,8 @@
 .note { font-size: var(--t-small); color: var(--mute); max-width: 30rem; padding-left: 1.1rem; border-left: 2px solid var(--saffron); }
 .crumbs { font-size: var(--t-small); color: var(--mute); }
 .crumbs ol { display: flex; flex-wrap: wrap; }
-.crumbs li + li::before { content: ''; display: inline-block; width: .35rem; height: .35rem; margin: 0 .8rem .15rem; rotate: 45deg; background: var(--edge); }
+.crumbs li { display: inline-flex; align-items: center; }
+.crumbs li + li::before { content: ''; display: inline-block; width: .35rem; height: .35rem; margin: 0 .8rem; flex: none; rotate: 45deg; background: var(--edge); }
 .crumbs a { display: inline-block; padding: .3rem 0; text-decoration: none; }
 .crumbs a:hover { text-decoration: underline; }
 .knots li { position: relative; padding: .9rem 0 .9rem 1.75rem; border-top: 1px solid var(--line); }
@@ -40,6 +42,7 @@
 .project { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--raise); border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; transition: border-color var(--d2); }
 .project:hover, .post-tile:hover { border-color: var(--edge); }
 .project .cover { aspect-ratio: 16 / 10; border-radius: 0; }
+:is(.project, .post-row, .post-tile, .sheet-cell) h2 { font-size: var(--t-3); line-height: 1.2; letter-spacing: -.018em; }
 .project-text { display: grid; gap: .6rem; align-content: start; padding: clamp(1.25rem, 2.2vw, 2rem); }
 .project-text > p:last-child { color: var(--mute); max-width: 36rem; }
 .project:hover .stretch, .post-tile:hover .stretch, .post-row:hover .stretch, .insight-lead:hover .stretch { text-decoration: underline; text-decoration-color: var(--accent-fg); }
