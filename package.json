@@ -20,6 +20,7 @@
     "admin:create": "npm run admin:create -w server",
     "typecheck": "npm run typecheck -w client && npm run typecheck -w server",
     "test": "npm run test -w server",
-    "brand": "node scripts/brand-kit.mjs"
+    "brand": "node scripts/brand-kit.mjs",
+    "instagram": "tsx scripts/instagram/build.ts"
   }
 }

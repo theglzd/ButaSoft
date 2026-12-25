@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="az"><meta charset="utf-8"><title>ButaSoft Instagram</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/geologica/index.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/geist/index.css">
+<script src="weave.js"></script>
+<style>
+:root { --ink: #0B0C14; --bone: #EFE9DD; --kermes: #FF4B3E; --indigo: #1B2150; --blue: #3D4FD8; --saffron: #F0B23C; --mint: #5FB79A; --deep: #B3261E; }
+* { box-sizing: border-box; margin: 0; padding: 0; } ul, ol { list-style: none; }
+body { width: 1080px; overflow: hidden; font-family: 'Geist Variable'; -webkit-font-smoothing: antialiased; }
+.post { display: none; position: relative; width: 1080px; height: 1350px; padding: 84px 80px; overflow: hidden; }
+.post.on { display: flex; flex-direction: column; }
+h2 { font: 600 104px/1.04 'Geologica Variable'; letter-spacing: -.035em; text-wrap: balance; }
+p { font-size: 40px; line-height: 1.4; }
+.logo { position: absolute; left: 80px; bottom: 76px; height: 66px; }
+.ink { background: var(--ink); color: var(--bone); } .bone { background: var(--bone); color: var(--ink); } .kermes { background: var(--kermes); color: var(--ink); } .indigo { background: var(--indigo); color: var(--bone); } .saffron { background: var(--saffron); color: var(--ink); }
+
+/* 1: reel, 1080 x 1920. Text stays clear of the areas that Instagram covers. */
+#reel { height: 1920px; padding: 270px 84px 0; } #reel h2 { font-size: 90px; } #reel h2 span { display: block; }
+#reel .b { position: absolute; left: 84px; top: 270px; }
+#reel .stage { position: absolute; left: 230px; top: 590px; width: 560px; height: 840px; }
+#reel svg.l { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#reel .warp { position: absolute; left: 230px; top: 538px; width: 561px; height: 944px; opacity: .22; background: repeating-linear-gradient(90deg, var(--bone) 0 1px, transparent 1px 28px); }
+#reel .logo { left: 84px; bottom: 330px; }
+.dye-thread { fill: var(--bone); } .dye-indigo { fill: var(--blue); } .dye-kermes { fill: var(--kermes); } .dye-deep { fill: var(--deep); } .dye-saffron { fill: var(--saffron); }
+
+/* 2: carousel */
+.layer h2 { font-size: 92px; } .layer .as { margin-top: 26px; font-size: 44px; line-height: 1.35; max-width: 900px; text-wrap: balance; } .layer .as b { font-weight: 650; }
+.layer .stack { position: absolute; left: 50%; bottom: 180px; width: 760px; transform: translateX(-50%); }
+.layer .n { position: absolute; right: 80px; bottom: 82px; font-size: 36px; font-weight: 500; }
+
+/* 3: files */
+.win { margin-top: 56px; background: #FFFDF8; border-radius: 0 44px 44px 44px; padding: 22px 0; }
+.win li { display: flex; align-items: center; gap: 28px; padding: 27px 44px; font-size: 41px; font-weight: 500; }
+.win li i { flex: none; width: 46px; height: 54px; border-radius: 0 12px 6px 6px; background: var(--mint); } .win li span { margin-left: auto; color: #5A564E; font-size: 32px; font-weight: 400; }
+.win li.hot { background: var(--ink); color: var(--bone); } .win li.hot i { background: var(--kermes); } .win li.hot span { color: var(--bone); }
+
+/* 4: sample concept */
+#concept h2 { font-size: 96px; } #concept .logo { left: auto; right: 80px; bottom: auto; top: 316px; }
+.phone { position: absolute; left: 80px; top: 470px; width: 520px; height: 900px; padding: 48px 44px; background: #F8F4EC; color: var(--ink); border-radius: 0 70px 0 0; }
+.phone + .phone { left: 640px; top: 610px; width: 440px; background: var(--ink); color: var(--bone); border-radius: 0 0 0 0; }
+.phone h3 { font: 600 46px/1.15 'Geologica Variable'; letter-spacing: -.02em; } .phone small { display: block; margin: 34px 0 16px; font-size: 27px; color: #5A564E; }
+.cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; } .cells.d { grid-template-columns: repeat(5, 1fr); }
+.cells b { display: grid; place-items: center; height: 74px; border: 2px solid #CFC7B7; border-radius: 0 20px 20px 20px; font-size: 29px; font-weight: 500; } .cells .no { color: #8a8478; text-decoration: line-through; } .cells .yes { background: var(--ink); border-color: var(--ink); color: var(--bone); } .cells .go { background: var(--kermes); border-color: var(--kermes); }
+.go-btn { display: grid; place-items: center; height: 88px; margin-top: 30px; background: var(--kermes); color: var(--ink); border-radius: 0 28px 28px 28px; font-size: 32px; font-weight: 600; }
+.tag { align-self: start; margin-top: 30px; padding: 12px 28px; border: 2px solid currentColor; border-radius: 0 24px 24px 24px; font-size: 32px; font-weight: 500; }
+
+/* 5: puzzle */
+#puzzle h2 { font-size: 100px; } .field { position: absolute; left: 80px; top: 372px; width: 920px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px 0; justify-items: center; } .field svg { width: 72px; }
+
+/* 6: checklist */
+#ask h2 { font-size: 96px; } #ask ol { margin-top: 56px; } #ask li { display: grid; grid-template-columns: 92px 1fr; align-items: start; padding: 32px 0; border-top: 3px solid var(--ink); font-size: 46px; line-height: 1.25; font-weight: 500; } #ask li b { font: 600 60px/1 'Geologica Variable'; color: var(--deep); }
+</style>
+<body>
+<section class="post ink" id="reel">
+  <h2 class="a"><span>Hər böyük sistem</span><span class="a2">bir ilmədən başlayır.</span></h2>
+  <h2 class="b">Biz onu<br>qat-qat qururuq.</h2>
+  <div class="warp"></div><div class="stage"></div>
+  <img class="logo" src="../../client/public/brand/logo-primary-on-dark.svg">
+</section>
+
+<div id="carousel"></div>
+
+<section class="post saffron" id="files">
+  <h2>Hansı fayl doğrudur?</h2>
+  <ul class="win">
+    <li><i></i>hesabat.xlsx<span>Aysel</span></li>
+    <li><i></i>hesabat_son.xlsx<span>Murad</span></li>
+    <li><i></i>hesabat_son_2.xlsx<span>Aysel</span></li>
+    <li><i></i>hesabat_yekun.xlsx<span>Leyla</span></li>
+    <li><i></i>hesabat_yekun_SON.xlsx<span>Murad</span></li>
+    <li class="hot"><i></i>hesabat_BUNU_AÇ_v7.xlsx<span>Kim?</span></li>
+  </ul>
+  <img class="logo" src="../../client/public/brand/logo-primary.svg" data-mono>
+</section>
+
+<section class="post indigo" id="concept">
+  <h2>Həkim növbəsi, zəngsiz.</h2><span class="tag">Nümunə konsepsiya</span><img class="logo" src="../../client/public/brand/logo-primary-on-dark.svg">
+  <div class="phone"><h3>Vaxt seçin</h3><div class="cells d"><b>12</b><b>13</b><b class="yes">14</b><b>15</b><b>16</b></div><small>Boş vaxtlar</small><div class="cells" style="margin-top:0"><b>09:00</b><b class="no">09:30</b><b>10:30</b><b>11:00</b><b class="no">12:00</b><b class="go">14:30</b><b>15:00</b><b class="no">16:30</b><b>17:00</b></div><div class="go-btn">Təsdiqlə</div></div>
+  <div class="phone"><h3>Növbəniz təsdiqləndi</h3><p style="margin-top:34px;font:600 104px/1 'Geologica Variable';letter-spacing:-.03em">14:30</p><p style="margin-top:22px;font-size:30px;opacity:.8">Gələ bilmirsinizsə, vaxtı başqasına buraxın.</p><div class="go-btn">Vaxtı burax</div></div>
+</section>
+
+<section class="post kermes" id="puzzle"><h2>Fərqli butanı tapın.</h2><p style="margin-top:14px;font-weight:500">10 saniyəniz var.</p><div class="field"></div><img class="logo" src="../../brand/transparent/butasoft-horizontal-black.svg"></section>
+
+<section class="post bone" id="ask">
+  <h2>Proqram sifariş edirsiniz?<br>Bu 4 sualı verin.</h2>
+  <ol><li><b>1</b>Mənbə kodu kimin adına olacaq?</li><li><b>2</b>İşin gedişini necə görəcəyəm?</li><li><b>3</b>Hər dəyişiklik necə yoxlanılır?</li><li><b>4</b>Başqa komanda davam edə bilərmi?</li></ol>
+  <img class="logo" src="../../client/public/brand/logo-primary.svg">
+</section>
+
+<script>
+const mark = (fill, extra = '') => `<svg viewBox="0 0 8 12" ${extra}><path fill="${fill}" fill-rule="evenodd" d="M0 0A4 4 0 0 0 4 4A4 4 0 1 1 0 8ZM4 6.4L5.6 8L4 9.6L2.4 8Z"/></svg>`;
+
+/* Puzzle: row 5, column 3 is mirrored. The answer in the captions depends on this. */
+document.querySelector('.field').innerHTML = Array.from({ length: 42 }, (_, i) => mark('#0B0C14', i === 4 * 7 + 2 ? 'style="transform:scaleX(-1)"' : '')).join('');
+
+/* Carousel: five plates seen from above, listed from the top. */
+const plates = (on, dark) => {
+  const colours = ['#FF4B3E', '#3D4FD8', '#F0B23C', '#5FB79A', '#B3261E'], quiet = dark ? '#2B2D3C' : '#D8D0C0', edge = dark ? '#1c1e2a' : '#BDB4A2';
+  let out = '';
+  for (let i = 4; i >= 0; i--) {
+    const y = on === 'all' ? i * 100 : i * 70 + (on > 0 && i >= on ? 130 : 0), lit = on === 'all' || i === on, c = lit ? colours[i] : quiet;
+    out += `<g transform="translate(0 ${y + 60})"><path d="M0 130V156L380 286L760 156V130L380 260Z" fill="${lit ? c : edge}"/>${lit ? '<path d="M0 130V156L380 286L760 156V130L380 260Z" fill="#000" opacity=".35"/>' : ''}<path d="M380 0L760 130L380 260L0 130Z" fill="${c}"/>${lit ? '<path d="M380 82L520 130L380 178L240 130Z" fill="#0B0C14"/>' : ''}</g>`;
+  }
+  return `<svg class="stack" viewBox="0 0 760 770">${out}</svg>`;
+};
+const SLIDES = [
+  ['ink', 'Tətbiq restorana bənzəyir.', 'Siz zalı görürsünüz. Altında daha dörd qat işləyir.', 'all'],
+  ['bone', 'İnterfeys', '<b>Zal və menyu.</b> Müştəri sifarişi burada verir. Menyu qarışıqdırsa, qalan heç nə kömək etmir.', 0],
+  ['bone', 'Məntiq', '<b>Resept.</b> Nəyi, hansı ardıcıllıqla və hansı şərtlə etməli. Bütün qaydalar buradadır.', 1],
+  ['bone', 'İnteqrasiya', '<b>Təchizatçılar.</b> Ödəniş, mühasibat, SMS. Biri gecikəndə mətbəx dayanmamalıdır.', 2],
+  ['bone', 'Məlumat', '<b>Anbar.</b> Nə var, nə qədər var, nə vaxt gəlib. Səliqəsizdirsə, hesabat da səhv çıxır.', 3],
+  ['bone', 'İnfrastruktur', '<b>Bina, işıq, su.</b> Hər şey qaydasında olanda heç kim xatırlamır.', 4],
+  ['ink', 'Sizdə ən çox hansı qat əziyyət verir?', 'Şərhdə yazın: zal, resept, təchizatçı, anbar, yoxsa bina?', 'all'],
+];
+document.getElementById('carousel').outerHTML = SLIDES.map(([ground, title, text, on], i) => `<section class="post layer ${ground}" id="layers-${i + 1}"><h2>${title}</h2><p class="as">${text}</p>${plates(on, ground === 'ink')}<img class="logo" src="../../client/public/brand/logo-primary${ground === 'ink' ? '-on-dark' : ''}.svg"><span class="n">${i + 1} / ${SLIDES.length}</span></section>`).join('');
+
+/* Reel: every moment is a function of the time in seconds, so frames can be taken one by one. */
+const stage = document.querySelector('.stage');
+stage.innerHTML = WEAVE.map((rows) => `<svg class="l" viewBox="0 0 8 12">${rows.map(([row, dyes]) => `<g data-row="${row}">${dyes.map(([dye, d]) => `<path class="dye-${dye}" d="${d}"/>`).join('')}</g>`).join('')}</svg>`).join('');
+const clamp = (v) => Math.min(1, Math.max(0, v)), ease = (t) => (t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2), out = (t) => 1 - (1 - t) ** 3;
+const $ = (s) => document.querySelector('#reel ' + s);
+function frame(t) {
+  document.querySelectorAll('#reel g').forEach((g) => { const k = out(clamp((t - .5 - (59 - g.dataset.row) * .058) / .3)); g.style.opacity = k; g.style.transform = `translateY(${(k - 1) * .9}px)`; });
+  const p = ease(clamp((t - 5) / 1.3)) - ease(clamp((t - 8) / 1));
+  document.querySelectorAll('#reel svg.l').forEach((s, i) => { s.style.transform = `translateY(${(40 - (i - 2) * 115) * p}px) scale(${1 - .06 * p}) rotateX(${57 * p}deg) rotateZ(${-45 * p}deg)`; });
+  $('.warp').style.opacity = .22 * (1 - clamp(p * 3));
+  $('.a2').style.opacity = clamp((t - 1) / .4); $('.a').style.opacity = 1 - clamp((t - 4.9) / .3) + clamp((t - 8.7) / .3); $('.b').style.opacity = clamp((t - 5.3) / .3) - clamp((t - 8.4) / .3);
+  $('.logo').style.opacity = clamp((t - 4) / .5);
+}
+function show(id) { document.querySelectorAll('.post').forEach((p) => p.classList.toggle('on', p.id === id)); }
+frame(4.8); show(location.hash.slice(1) || 'layers-1');
+</script>
+</body></html>
