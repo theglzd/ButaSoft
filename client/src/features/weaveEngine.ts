@@ -5,7 +5,7 @@
  * It draws only while something is changing; an idle canvas costs nothing.
  */
 const COLS = 40, ROWS = 60, CELL = 0.2, LAYERS = 5;
-const WEAVE_MS = 2300, KNOT_MS = 260;
+const WEAVE_MS = 1300, KNOT_MS = 220;
 type Dye = 'thread' | 'indigo' | 'kermes' | 'deep' | 'saffron';
 interface Knot { x: number; y: number; layer: number; dye: Dye; at: number }
 

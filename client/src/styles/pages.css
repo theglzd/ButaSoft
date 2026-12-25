@@ -14,10 +14,14 @@
 .keep li::before { content: ''; position: absolute; left: .1rem; top: .5rem; width: .5rem; height: .5rem; rotate: 45deg; background: var(--kermes); }
 .keep strong { font-weight: 600; }
 .keep span { font-size: var(--t-small); line-height: 1.45; color: var(--mute); }
-.loom-stage { grid-area: 1 / 2 / 3 / 3; position: sticky; top: 0; height: 100svh; }
+.loom-stage { grid-area: 1 / 2 / 3 / 3; position: sticky; top: 0; height: 100svh; container-type: size; }
 .loom-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.loom-fallback { position: absolute; inset: 0; margin: auto; height: 70%; width: auto; }
-.loom-stage[data-ready] .loom-fallback { display: none; }
+/* The finished mark is only for visitors without scripts: shown to anyone else, it would vanish when the weaving starts. */
+.loom-fallback { display: none; position: absolute; inset: 0; margin: auto; height: 70%; width: auto; }
+@media (scripting: none) { .loom-fallback { display: block; } .loom-warp { display: none; } }
+/* The empty loom, until the canvas draws the same threads in the same place. --u is one unit of the mark, as in weaveEngine. */
+.loom-warp { --u: min(9.75cqw, 6.3333cqh); position: absolute; inset: 0; margin: auto; width: calc(var(--u) * 8 + 1px); height: calc(var(--u) * 13.5); opacity: .2; background: repeating-linear-gradient(90deg, var(--thread) 0 1px, transparent 1px calc(var(--u) * .4)); }
+.loom-stage[data-ready] .loom-warp { display: none; }
 .loom-layers { grid-area: 2 / 1; padding-block: 7rem 12svh; }
 .loom-layers .lead { margin-top: var(--s2); max-width: 34rem; }
 .loom-layers ol { margin-top: var(--s5); border-left: 1px solid var(--line); margin-left: .5rem; }

@@ -63,7 +63,7 @@ export function Loom() {
           <ul>{['k1', 'k2', 'k3', 'k4'].map((k) => <li key={k}><strong>{t(`keep.${k}.title`)}</strong><span>{t(`keep.${k}.text`)}</span></li>)}</ul>
         </div>
       </div>
-      <div className="loom-stage" data-ready={ready || undefined} aria-hidden="true"><Mark className="loom-fallback" /><canvas ref={canvas} /></div>
+      <div className="loom-stage" data-ready={ready || undefined} aria-hidden="true"><Mark className="loom-fallback" /><span className="loom-warp" /><canvas ref={canvas} /></div>
       <div className="loom-layers" ref={layers}>
         <h2>{t('layers.title')}</h2>
         <p className="lead">{t('layers.lead')}</p>
