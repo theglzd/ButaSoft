@@ -1,0 +1,84 @@
+{
+  "common": {
+    "skip": "Ana içeriğe geç", "menu": "Menü", "close": "Kapat", "language": "Dil", "home": "Ana sayfa",
+    "themeToLight": "Açık temaya geç", "themeToDark": "Koyu temaya geç", "allServices": "Tüm hizmetler", "allProjects": "Tüm projeler", "allInsights": "Tüm yazılar",
+    "demo": "Örnek konsept", "minutes": "{{count}} dk okuma", "loading": "Yükleniyor", "newTab": "yeni sekmede açılır", "breadcrumb": "Sayfa yolu", "mainNav": "Ana gezinme", "footerNav": "Alt gezinme"
+  },
+  "cta": { "talk": "Projenizi konuşalım", "work": "Projelere göz atın", "short": "Bize yazın" },
+  "hero": { "title": "Karmaşık sistemleri ilmek ilmek kuruyoruz.", "lead": "ButaSoft web, mobil ve kurumsal yazılım geliştirir. Her parça ayrı ayrı test edilir, sonra bütüne bağlanır." },
+  "layers": {
+    "title": "Tek desen, beş katman", "lead": "İyi yazılım tek parça gibi görünür, ama her katmanı ayrı ayrı değiştirilebilir. Beşini de biz kuruyoruz.",
+    "interface": { "name": "Arayüz", "text": "İnsanların gördüğü katman. Anlaşılır, hızlı ve klavyeyle de kullanılabilir." },
+    "logic": { "name": "Mantık", "text": "Kurallar, hesaplamalar ve yetkiler. İşinizin eksiksiz tarifi." },
+    "integration": { "name": "Entegrasyon", "text": "Ödeme, muhasebe, CRM ve diğer sistemlerle güvenilir bağlantı." },
+    "data": { "name": "Veri", "text": "Bir kez girilen, her yerde aynı olan ve dışa aktarılabilen veri." },
+    "infrastructure": { "name": "Altyapı", "text": "Yayın, izleme ve yedekleme. Her şeyin dayandığı zemin." }
+  },
+  "homeServices": { "title": "Neler kuruyoruz", "lead": "Tek bir modül de olabilir, bütün bir ürün de." },
+  "homeProjects": { "title": "Nasıl düşündüğümüzü gösteren işler", "note": "Bunlar müşteri projesi değil, yaklaşımımızı göstermek için hazırladığımız örnek konseptlerdir." },
+  "approach": {
+    "statement": "Desen ilk sırada görünmez. Bu yüzden halının bitmesini beklemeyiz, her sırayı ayrı ayrı kontrol ederiz.",
+    "p1": { "title": "Küçük parçalar", "text": "Her modülün tek bir işi vardır. Ayrı ayrı test edilebilir, değiştirilebilir ya da yenisiyle değiştirilebilir." },
+    "p2": { "title": "Görünür ilerleme", "text": "Rapor değil, çalışan sonuç gösteririz. Açıp kendiniz kontrol edebilirsiniz." },
+    "p3": { "title": "Okunaklı kod", "text": "Kodu bizden sonra başkası da okuyacak. Onu o kişi için yazarız." }
+  },
+  "tech": {
+    "title": "Her katman için denenmiş araç", "lead": "Teknolojiyi modaya göre değil, beş yıl sonra kimin destekleyeceğine göre seçeriz.",
+    "interface": "React, TypeScript, Vite, React Native", "logic": "Node.js, Express, Python", "integration": "REST, OpenAPI, OAuth 2.0, Webhooks", "data": "MongoDB, PostgreSQL, Redis", "infrastructure": "Docker, Nginx, GitHub Actions, Linux"
+  },
+  "keep": {
+    "title": "Proje bittiğinde elinizde ne kalır", "lead": "Bizimle çalışmaya devam etmek zorunluluk değil, tercih olmalı.",
+    "k1": { "title": "Kaynak kodu", "text": "Kod deposu ve haklar sizin adınıza geçer." },
+    "k2": { "title": "Belgeler", "text": "Sistemin yapısı, kurulumu ve yayınlanması adım adım yazılır." },
+    "k3": { "title": "Testler", "text": "Sonraki ekip bir şey bozulduğunda bunu hemen görür." },
+    "k4": { "title": "Seçim özgürlüğü", "text": "Açık teknolojiler. Sizi bize bağlayan kapalı bir araç yok." }
+  },
+  "process": {
+    "title": "İş nasıl ilerler", "lead": "Beş aşama. Her birinin sonunda elinizde somut bir sonuç olur.", "result": "Sonuç",
+    "s1": { "title": "Tanışma", "text": "Sorunu, kullanıcıları ve kısıtları dinleriz. Yazılıma ihtiyacınız yoksa bunu da söyleriz.", "result": "Sorunun kısa yazılı tanımı" },
+    "s2": { "title": "Çeşni, yani plan", "text": "Dokumacı işe, çeşni denen kareli planla başlar. Biz de senaryoları, veri modelini ve prototipi kod yazmadan önce hazırlarız.", "result": "Prototip, teknik şartname ve maliyet tahmini" },
+    "s3": { "title": "Dokuma", "text": "Sistem senaryo senaryo kurulur. Her aşamanın sonunda çalışan sürüm test ortamında sizi bekler.", "result": "Düzenli güncellenen çalışan sürüm" },
+    "s4": { "title": "Kontrol", "text": "İşlevler, yük, güvenlik ve erişilebilirlik test edilir. Bulunan hatalar listede kalmaz, düzeltilir.", "result": "Yayına hazır sürüm" },
+    "s5": { "title": "Teslim ve destek", "text": "Sistemi yayına alır, ekibinizi eğitir ve kararlaştırılan süre boyunca yanınızda oluruz.", "result": "Kod, belgeler ve erişimler sizde" }
+  },
+  "testimonials": { "title": "Birlikte çalıştıklarımız anlatıyor" },
+  "homeInsights": { "title": "Son yazılar" },
+  "final": { "title": "İlk ilmeği birlikte atalım.", "text": "Birkaç cümle yeterli. Hazır bir teknik şartname gerekmiyor." },
+  "services": {
+    "title": "Hizmetler", "lead": "On iki alan, tek çalışma biçimi. Nereden başlayacağınızı bilmiyorsanız teknik danışmanlıktan başlayın.",
+    "value": "Size ne kazandırır", "capabilities": "Neler yapıyoruz", "useCases": "Ne zaman gerekir", "technologies": "Teknolojiler", "related": "Bu hizmetle ilgili projeler", "ask": "Bu hizmet hakkında yazın", "others": "Diğer hizmetler"
+  },
+  "projects": {
+    "title": "Projeler", "lead": "Her projede önce sorunu, sonra çözümü gösteririz.", "filter": "Kategoriye göre filtrele", "all": "Tümü", "empty": "Bu kategoride henüz proje yok.",
+    "challenge": "Sorun", "solution": "Çözüm", "results": "Sonuç", "client": "Müşteri", "year": "Yıl", "category": "Kategori", "technologies": "Teknolojiler", "services": "Hizmetler", "gallery": "Galeri", "visit": "Projeyi aç", "next": "Sonraki proje",
+    "demoNote": "Bu, yaklaşımımızı gösteren örnek bir konsepttir. Gerçek bir müşteri projesi değildir."
+  },
+  "about": {
+    "title": "Yazılıma, dokumacının halıya yaklaştığı gibi yaklaşırız.",
+    "lead": "ButaSoft, karmaşık fikirleri küçük ve test edilebilir parçalara bölen, onlardan bütün bir sistem kuran bir teknoloji şirketidir.",
+    "philosophy": { "title": "Felsefe", "text": "Karmaşıklık düşman değildir. Düşman, gizli kalan karmaşıklıktır. Sistemin her parçası göründüğünde onu yönetmek, değiştirmek ve başkasına devretmek mümkün olur. Adımızdaki buta da bunu hatırlatır: uzaktan tek bir desen, yakından binlerce kusursuz düğüm." },
+    "mission": { "title": "Misyon", "text": "Şirketlere kendi süreçlerine uyan, anlayabildikleri ve kendilerine ait yazılımlar sunmak." },
+    "vision": { "title": "Vizyon", "text": "Azerbaycan’da geliştirilen yazılımın dünyanın her yerinde kalite örneği sayılması." },
+    "valuesTitle": "Karar verirken neye bakıyoruz",
+    "v1": { "title": "Açıklık", "text": "Teknik bir kararı sade bir dille anlatamıyorsak, onu henüz biz de anlamamışızdır." },
+    "v2": { "title": "Kesinlik", "text": "“Neredeyse çalışıyor”, çalışmıyor demektir." },
+    "v3": { "title": "Dürüstlük", "text": "Kötü haberi erken veririz, çünkü o zaman düzeltmek hâlâ ucuzdur." },
+    "v4": { "title": "Uzun ömür", "text": "Bugünkü kolay kestirmenin yarınki bedelini baştan hesaplarız." },
+    "cultureTitle": "Mühendislik kültürü",
+    "c1": "İkinci bir mühendis okumadan hiçbir kod ana sürüme girmez.", "c2": "Hata bulunduğunda önce onu gösteren test yazılır, sonra düzeltilir.", "c3": "Kararların nedeni yazılır ki bir yıl sonra da anlaşılsın.",
+    "innovation": { "title": "Yeniliğe bakışımız", "text": "Yeni teknolojiyi önce küçük ve geri alınabilir bir parçada deneriz. Orada kendini kanıtlarsa yaygınlaşır. Kanıtlamazsa kayıp tek bir modülle sınırlı kalır." },
+    "team": "Ekip"
+  },
+  "insights": { "title": "Yazılar", "lead": "Projelerde öğrendiklerimizi yazıyoruz: kısa, pratik ve reklamsız.", "search": "Yazılarda ara", "searchLabel": "Arama", "all": "Tümü", "filter": "Konuya göre filtrele", "empty": "Hiçbir şey bulunamadı. Başka bir sözcük ya da konu deneyin.", "clear": "Aramayı temizle", "related": "Bunu da okuyun", "more": "Daha fazla göster", "featured": "Öne çıkan", "results_one": "{{count}} yazı", "results_other": "{{count}} yazı" },
+  "contact": {
+    "title": "Projenizi anlatın.", "lead": "Mesajınızı satış yöneticisi değil, bir mühendis okur. Ne kurmak istediğinizi ve sizi neyin engellediğini yazın.",
+    "name": "Ad", "email": "E-posta", "company": "Şirket", "service": "Hizmet", "servicePlaceholder": "Henüz emin değilim", "budget": "Bütçe", "message": "Proje hakkında", "messageHint": "Ne kurmak istiyorsunuz? Kim kullanacak? Bir son tarih var mı?", "optional": "isteğe bağlı",
+    "budgets": { "unsure": "Henüz bilmiyorum", "under-10k": "10.000 $ altı", "10k-30k": "10.000–30.000 $", "30k-75k": "30.000–75.000 $", "over-75k": "75.000 $ üzeri" },
+    "consent": "Bilgilerimin bu başvuruya yanıt vermek amacıyla işlenmesini kabul ediyorum.", "privacyLink": "Gizlilik politikası", "send": "Mesajı gönder", "sending": "Gönderiliyor",
+    "successTitle": "Mesajınız ulaştı.", "successText": "Okuyup {{email}} adresine yanıt yazacağız.", "again": "Başka bir mesaj yaz",
+    "detailsTitle": "Doğrudan iletişim", "phone": "Telefon", "address": "Adres", "hours": "Çalışma saatleri", "social": "Sosyal medya", "nextTitle": "Sonra ne olur", "n1": "Bir mühendis mesajınızı okur ve sorularını yazar.", "n2": "Kısa bir görüşmede sorunu birlikte netleştiririz.", "n3": "Sonraki adımı ve maliyetini yazılı olarak göndeririz.",
+    "errors": { "summary": "Formu göndermek için işaretli alanları düzeltin.", "required": "Adınızı yazın.", "email": "E-posta adresini ad@sirket.com biçiminde yazın.", "message_short": "Biraz daha ayrıntı ekleyin: en az 20 karakter.", "message_long": "Metin 5.000 karakterden uzun. Lütfen kısaltın.", "consent": "Göndermek için onayınız gerekiyor.", "invalid": "Bu değer geçerli değil.", "rate_limited": "Kısa sürede çok fazla mesaj gönderildi. Bir saat sonra yeniden deneyin.", "network": "Mesaj gönderilemedi. Bağlantınızı kontrol edip yeniden deneyin. Yazdıklarınız duruyor." }
+  },
+  "errors": { "notFoundTitle": "Bu ilmek hiç atılmamış.", "notFoundText": "Sayfa taşınmış ya da hiç var olmamış.", "crashTitle": "Sayfa açılmadı.", "crashText": "Sorun bizim tarafımızda. Sayfayı yenileyin ya da biraz sonra tekrar gelin.", "retry": "Sayfayı yenile", "goHome": "Ana sayfaya dön" },
+  "footer": { "tagline": "Karmaşık yazılımlar, ilmek ilmek.", "company": "Şirket", "services": "Hizmetler", "contact": "İletişim", "rights": "Tüm hakları saklıdır." }
+}

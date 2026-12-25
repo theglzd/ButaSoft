@@ -1,0 +1,39 @@
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { font-family: var(--text); font-size: 100%; line-height: 1.6; background: var(--ground); color: var(--fg); -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; scroll-padding-top: 6rem; }
+body { font-size: var(--t-body); min-height: 100svh; overflow-x: clip; }
+.flip { background: var(--ground); color: var(--fg); }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 500; line-height: 1.08; letter-spacing: -.028em; text-wrap: balance; }
+h1 { font-size: var(--t-1); }
+h2 { font-size: var(--t-2); }
+h3 { font-size: var(--t-3); line-height: 1.2; letter-spacing: -.018em; }
+p { text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+dl, dd, figure, fieldset, blockquote { margin: 0; padding: 0; border: 0; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent-fg); outline-offset: 3px; }
+#main:focus { outline: none; }
+::selection { background: var(--kermes); color: var(--ink); }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Entrances. Hidden only when scripts run, so content never depends on them. */
+.js [data-reveal] { opacity: 0; translate: 0 1.75rem; transition: opacity var(--d3) var(--ease), translate var(--d3) var(--ease); }
+.js [data-reveal][data-in] { opacity: 1; translate: 0; }
+.js [data-reveal='weave'] { opacity: 1; translate: 0; clip-path: inset(100% 0 0 0); transition: clip-path 900ms steps(14); }
+.js [data-reveal='weave'][data-in] { clip-path: inset(0); }
+
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out var(--d1) ease-in both; }
+::view-transition-new(root) { animation: vt-in var(--d2) var(--ease) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; translate: 0 .75rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  .js [data-reveal], .js [data-reveal='weave'] { opacity: 1; translate: 0; clip-path: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

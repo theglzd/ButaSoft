@@ -1,0 +1,102 @@
+/* Button: the bowl of the mark. The knot turns when it is about to be tied. */
+.btn { display: inline-flex; align-items: center; gap: .75rem; min-height: 3.25rem; padding: .75rem 1.6rem .75rem 1.3rem; font-weight: 500; line-height: 1.2; text-decoration: none; border-radius: 0 1.7rem 1.7rem 1.7rem; border: 1px solid transparent; transition: background var(--d2), color var(--d2), border-color var(--d2); }
+.btn-knot { flex: none; width: .55rem; height: .55rem; background: currentColor; rotate: 45deg; transition: rotate var(--d3) var(--ease), scale var(--d2) var(--ease); }
+.btn:hover .btn-knot { rotate: 225deg; scale: 1.35; }
+.btn:active .btn-knot { scale: .8; }
+.btn-solid { background: var(--kermes); color: var(--ink); }
+.btn-solid:hover { background: var(--fg); color: var(--ground); }
+.btn-line { border-color: var(--edge); }
+.btn-line:hover { border-color: var(--fg); }
+.btn-text { padding-inline: 0; min-height: 2.75rem; border-radius: 0; }
+.btn-text span { border-bottom: 1px solid currentColor; }
+.btn-text .btn-knot { background: var(--accent-fg); }
+.btn-ink { background: var(--ink); color: var(--bone); }
+.btn-ink:hover { background: var(--bone); color: var(--ink); }
+.btn[disabled] { opacity: .65; cursor: progress; }
+.header-cta { min-height: 2.75rem; padding: .5rem 1.2rem .5rem 1rem; font-size: var(--t-small); }
+
+.stretch { text-decoration: none; }
+.stretch::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.1rem; font-size: var(--t-small); color: var(--mute); }
+.tag { padding: .1rem .7rem; border: 1px solid var(--edge); border-radius: 0 1rem 1rem 1rem; }
+.note { font-size: var(--t-small); color: var(--mute); max-width: 30rem; padding-left: 1.1rem; border-left: 2px solid var(--saffron); }
+.crumbs { font-size: var(--t-small); color: var(--mute); }
+.crumbs ol { display: flex; flex-wrap: wrap; }
+.crumbs li + li::before { content: ''; display: inline-block; width: .35rem; height: .35rem; margin: 0 .8rem .15rem; rotate: 45deg; background: var(--edge); }
+.crumbs a { display: inline-block; padding: .3rem 0; text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.knots li { position: relative; padding: .9rem 0 .9rem 1.75rem; border-top: 1px solid var(--line); }
+.knots li::before { content: ''; position: absolute; left: .15rem; top: 1.45rem; width: .5rem; height: .5rem; rotate: 45deg; background: var(--accent-fg); }
+.empty { padding: var(--s5) 0; color: var(--mute); display: grid; justify-items: start; gap: var(--s3); }
+
+.cover { overflow: hidden; border-radius: var(--r-l); background: var(--raise); }
+.cover > * { width: 100%; height: 100%; object-fit: cover; }
+
+.tileboard { display: grid; grid-template-columns: repeat(var(--n), 1fr); aspect-ratio: 1; width: 100%; }
+.tileboard i { aspect-ratio: 1; scale: 1.008; background: var(--fg); border-radius: 0 100% 0 0; transition: rotate 620ms var(--ease), background 400ms; }
+.tileboard i[data-tone='dim'] { background: var(--line); }
+.tileboard i[data-tone='accent'] { background: var(--kermes); }
+
+.project { position: relative; display: grid; gap: var(--s3); align-content: start; }
+.project .cover { aspect-ratio: 10 / 7; }
+.project .cover > * { transition: scale 1.1s var(--ease); }
+.project:hover .cover > * { scale: 1.045; }
+.project-text { display: grid; gap: .65rem; }
+.project-text > p:last-child { color: var(--mute); max-width: 34rem; }
+.project:hover .stretch, .post-row:hover .stretch, .insight-lead:hover .stretch { text-decoration: underline; text-decoration-color: var(--accent-fg); }
+
+.post-list { display: grid; }
+.post-row { position: relative; display: grid; grid-template-columns: clamp(5rem, 11vw, 9rem) 1fr; gap: clamp(1.25rem, 4vw, 4rem); padding-block: var(--s3); border-top: 1px solid var(--line); }
+.post-row .cover { aspect-ratio: 1; border-radius: 0 28% 28% 28%; }
+.post-row > div:last-child { display: grid; gap: .5rem; align-content: center; }
+.post-row > div:last-child > p:last-child { color: var(--mute); max-width: 44rem; }
+
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filters button { min-height: 2.75rem; padding: .4rem 1.15rem; border: 1px solid var(--edge); border-radius: 0 1.4rem 1.4rem 1.4rem; font-size: var(--t-small); transition: background var(--d2), color var(--d2); }
+.filters button:hover { border-color: var(--fg); }
+.filters button[aria-pressed='true'] { background: var(--fg); color: var(--ground); border-color: var(--fg); }
+
+.accordion li { border-top: 1px solid var(--line); }
+.accordion li:last-child { border-bottom: 1px solid var(--line); }
+.accordion h3 button { display: flex; align-items: baseline; gap: var(--s3); width: 100%; padding: 1.35rem 0; text-align: left; }
+.accordion-n { font-family: var(--text); font-size: var(--t-small); letter-spacing: 0; color: var(--mute); width: 1rem; }
+.accordion h3 i { margin-left: auto; align-self: center; flex: none; width: .85rem; height: .85rem; border: 2px solid var(--edge); rotate: 45deg; transition: background var(--d2), border-color var(--d2), rotate var(--d3) var(--ease); }
+.accordion li[data-open] h3 i { background: var(--kermes); border-color: var(--kermes); rotate: 225deg; }
+.accordion-panel { overflow: hidden; }
+.accordion-panel > div { padding: 0 2.5rem 2rem 2.5rem; display: grid; gap: var(--s2); max-width: 40rem; color: var(--mute); }
+
+.field { display: grid; gap: .45rem; align-content: start; }
+.field > label, .field legend { font-weight: 500; }
+.field label > span, .field legend span { font-weight: 400; color: var(--mute); }
+.field input:not([type='checkbox'], [type='radio']), .field select, .field textarea { width: 100%; min-height: 3.25rem; padding: .75rem 1rem; background: var(--raise); border: 1px solid var(--edge); border-radius: var(--r-s); transition: border-color var(--d1); }
+.field select { appearance: none; padding-right: 2.75rem; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 6px 6px; background-position: right 1.4rem center, right 1.05rem center; background-repeat: no-repeat; }
+.field option { background: var(--raise); }
+.field textarea { resize: vertical; line-height: 1.55; }
+.field ::placeholder { color: var(--mute); opacity: 1; }
+.field :is(input, select, textarea):hover { border-color: var(--fg); }
+.field :is(input, select, textarea):focus-visible { outline-offset: 0; }
+.field [aria-invalid] { border-color: var(--accent-fg) !important; }
+.field-error { font-size: var(--t-small); color: var(--accent-fg); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .45rem; }
+.chips label { position: relative; cursor: pointer; }
+.chips input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.chips span, .field .chips label > span { display: grid; place-items: center; min-height: 2.75rem; padding: .3rem 1.1rem; color: var(--fg); border: 1px solid var(--edge); border-radius: 0 1.4rem 1.4rem 1.4rem; font-size: var(--t-small); }
+.chips input:hover + span { border-color: var(--fg); }
+.chips input:checked + span { background: var(--fg) !important; color: var(--ground) !important; }
+.chips input:focus-visible + span { outline: 2px solid var(--accent-fg); outline-offset: 3px; }
+
+.prose { max-width: 43rem; font-size: 1.125rem; line-height: 1.7; }
+.prose > * + * { margin-top: 1.25em; }
+.prose h2 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem); margin-top: 1.9em; }
+.prose h3 { font-size: 1.35rem; margin-top: 1.7em; }
+.prose :is(h2, h3) + * { margin-top: .7em; }
+.prose ul > li { position: relative; padding-left: 1.75rem; }
+.prose ul > li::before { content: ''; position: absolute; left: .15rem; top: .72em; width: .45rem; height: .45rem; rotate: 45deg; background: var(--accent-fg); }
+.prose ol { list-style: decimal; padding-left: 1.75rem; }
+.prose ol li::marker { color: var(--accent-fg); font-weight: 600; }
+.prose li + li { margin-top: .6em; }
+.prose blockquote { padding-left: 1.5rem; border-left: 3px solid var(--kermes); font-family: var(--display); font-size: 1.3em; line-height: 1.35; }
+.prose code { padding: .1em .35em; background: var(--raise); border-radius: .3rem; font-size: .9em; }
+.prose pre { padding: 1.25rem; background: var(--raise); border-radius: var(--r-s); overflow-x: auto; }
+.prose pre code { padding: 0; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 2.5em; }

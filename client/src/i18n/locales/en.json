@@ -1,0 +1,84 @@
+{
+  "common": {
+    "skip": "Skip to main content", "menu": "Menu", "close": "Close", "language": "Language", "home": "Home",
+    "themeToLight": "Switch to light theme", "themeToDark": "Switch to dark theme", "allServices": "All services", "allProjects": "All projects", "allInsights": "All articles",
+    "demo": "Sample concept", "minutes": "{{count}} min read", "loading": "Loading", "newTab": "opens in a new tab", "breadcrumb": "Breadcrumb", "mainNav": "Main navigation", "footerNav": "Footer navigation"
+  },
+  "cta": { "talk": "Discuss your project", "work": "See the projects", "short": "Write to us" },
+  "hero": { "title": "We build complex software knot by knot.", "lead": "ButaSoft makes web, mobile and enterprise software. Every part is tested on its own, then tied into the whole." },
+  "layers": {
+    "title": "One pattern, five layers", "lead": "Good software looks like a single piece, yet each layer can be changed on its own. We build all five.",
+    "interface": { "name": "Interface", "text": "The layer people see. Clear, fast, and usable from a keyboard too." },
+    "logic": { "name": "Logic", "text": "Rules, calculations and permissions: an exact description of your business." },
+    "integration": { "name": "Integration", "text": "Dependable links to payment, accounting, CRM and other systems." },
+    "data": { "name": "Data", "text": "Entered once, the same everywhere, and yours to export." },
+    "infrastructure": { "name": "Infrastructure", "text": "Releases, monitoring and backups. The ground everything rests on." }
+  },
+  "homeServices": { "title": "What we build", "lead": "It can be a single module or an entire product." },
+  "homeProjects": { "title": "Work that shows how we think", "note": "These are sample concepts we made to demonstrate our approach, not client projects." },
+  "approach": {
+    "statement": "A pattern does not show in the first row. So we do not wait for the carpet to be finished: we check every row on its own.",
+    "p1": { "title": "Small parts", "text": "Each module has one job. It can be tested, changed or replaced on its own." },
+    "p2": { "title": "Visible progress", "text": "We show working results rather than reports. You can open them and check for yourself." },
+    "p3": { "title": "Readable code", "text": "Someone else will read the code after us. We write it for that person." }
+  },
+  "tech": {
+    "title": "A proven tool for every layer", "lead": "We choose technology not by fashion but by who will still support it in five years.",
+    "interface": "React, TypeScript, Vite, React Native", "logic": "Node.js, Express, Python", "integration": "REST, OpenAPI, OAuth 2.0, Webhooks", "data": "MongoDB, PostgreSQL, Redis", "infrastructure": "Docker, Nginx, GitHub Actions, Linux"
+  },
+  "keep": {
+    "title": "What stays with you when the project ends", "lead": "Continuing to work with us should be a choice, not a necessity.",
+    "k1": { "title": "Source code", "text": "The repository and the rights are transferred to you." },
+    "k2": { "title": "Documentation", "text": "How the system is structured, installed and released, written step by step." },
+    "k3": { "title": "Tests", "text": "The next team sees at once if something breaks." },
+    "k4": { "title": "Freedom to choose", "text": "Open technologies. No closed tool that ties you to us." }
+  },
+  "process": {
+    "title": "How the work goes", "lead": "Five stages. Each one ends with something concrete in your hands.", "result": "Result",
+    "s1": { "title": "Getting to know the problem", "text": "We listen to the problem, the users and the constraints. If you do not need software, we say so.", "result": "A short written description of the problem" },
+    "s2": { "title": "Çeşni, the plan", "text": "A weaver starts from a squared plan called a çeşni. We prepare scenarios, a data model and a prototype before writing code.", "result": "Prototype, technical specification and estimate" },
+    "s3": { "title": "Weaving", "text": "The system is built scenario by scenario. At the end of each stage, a working version is waiting for you in a test environment.", "result": "A working version, updated regularly" },
+    "s4": { "title": "Checking", "text": "Function, load, security and accessibility are tested. Faults do not stay on a list, they get fixed.", "result": "A version ready for release" },
+    "s5": { "title": "Handover and support", "text": "We launch the system, train your team and stay alongside for an agreed period.", "result": "Code, documents and access in your hands" }
+  },
+  "testimonials": { "title": "From the people we work with" },
+  "homeInsights": { "title": "Latest articles" },
+  "final": { "title": "Let’s start with the first row.", "text": "A few sentences are enough. You do not need a finished specification." },
+  "services": {
+    "title": "Services", "lead": "Twelve areas, one way of working. If you are not sure where to begin, begin with technical consulting.",
+    "value": "What you gain", "capabilities": "What we do", "useCases": "When it is needed", "technologies": "Technologies", "related": "Projects using this service", "ask": "Ask about this service", "others": "Other services"
+  },
+  "projects": {
+    "title": "Projects", "lead": "For each project we show the problem first, then the solution.", "filter": "Filter by category", "all": "All", "empty": "There are no projects in this category yet.",
+    "challenge": "Problem", "solution": "Solution", "results": "Result", "client": "Client", "year": "Year", "category": "Category", "technologies": "Technologies", "services": "Services", "gallery": "Gallery", "visit": "Open the project", "next": "Next project",
+    "demoNote": "This is a sample concept that demonstrates our approach. It is not a client project."
+  },
+  "about": {
+    "title": "We approach software the way a weaver approaches a carpet.",
+    "lead": "ButaSoft is a technology company that breaks complex ideas into small, testable parts and builds whole systems from them.",
+    "philosophy": { "title": "Philosophy", "text": "Complexity is not the enemy. Hidden complexity is. When every part of a system is visible, it can be managed, changed and handed to someone else. The buta in our name is a reminder of that: one pattern from afar, thousands of exact knots up close." },
+    "mission": { "title": "Mission", "text": "To give companies software that fits their processes, that they can understand, and that belongs to them." },
+    "vision": { "title": "Vision", "text": "For software made in Azerbaijan to be regarded as a mark of quality anywhere in the world." },
+    "valuesTitle": "What guides our decisions",
+    "v1": { "title": "Clarity", "text": "If we cannot explain a technical decision in plain language, we have not understood it ourselves yet." },
+    "v2": { "title": "Precision", "text": "“It almost works” means it does not work." },
+    "v3": { "title": "Honesty", "text": "We share bad news early, while it is still cheap to fix." },
+    "v4": { "title": "Longevity", "text": "We work out tomorrow’s price of today’s convenient shortcut before taking it." },
+    "cultureTitle": "Engineering culture",
+    "c1": "No code reaches the main version until a second engineer has read it.", "c2": "When a fault is found, we first write a test that shows it, then fix it.", "c3": "The reasons behind decisions are written down, so they are still clear a year later.",
+    "innovation": { "title": "How we treat new technology", "text": "We try something new in a small part that can be reversed. If it proves itself there, it spreads. If not, the loss is limited to one module." },
+    "team": "Team"
+  },
+  "insights": { "title": "Insights", "lead": "We write down what projects teach us: short, practical and free of advertising.", "search": "Search the articles", "searchLabel": "Search", "all": "All", "filter": "Filter by topic", "empty": "Nothing found. Try another word or topic.", "clear": "Clear search", "related": "Read next", "more": "Show more", "featured": "Featured", "results_one": "{{count}} article", "results_other": "{{count}} articles" },
+  "contact": {
+    "title": "Tell us about your project.", "lead": "Your message is read by an engineer, not a sales manager. Tell us what you want to build and what is getting in the way.",
+    "name": "Name", "email": "Email", "company": "Company", "service": "Service", "servicePlaceholder": "Not sure yet", "budget": "Budget", "message": "About the project", "messageHint": "What do you want to build? Who will use it? Is there a deadline?", "optional": "optional",
+    "budgets": { "unsure": "I don’t know yet", "under-10k": "Under $10,000", "10k-30k": "$10,000–30,000", "30k-75k": "$30,000–75,000", "over-75k": "Over $75,000" },
+    "consent": "I agree to my information being processed in order to answer this enquiry.", "privacyLink": "Privacy policy", "send": "Send message", "sending": "Sending",
+    "successTitle": "Your message has arrived.", "successText": "We will read it and reply to {{email}}.", "again": "Write another message",
+    "detailsTitle": "Direct contact", "phone": "Phone", "address": "Address", "hours": "Working hours", "social": "Social media", "nextTitle": "What happens next", "n1": "An engineer reads your message and writes back with questions.", "n2": "On a short call we pin down the problem together.", "n3": "We send you the next step and its cost in writing.",
+    "errors": { "summary": "Correct the marked fields to send the form.", "required": "Enter your name.", "email": "Enter an email address in the format name@company.com.", "message_short": "Please add a little more detail: at least 20 characters.", "message_long": "The text is longer than 5,000 characters. Please shorten it.", "consent": "We need your consent to send this.", "invalid": "This value is not valid.", "rate_limited": "Too many messages in a short time. Try again in an hour.", "network": "The message was not sent. Check your connection and try again. What you wrote is still here." }
+  },
+  "errors": { "notFoundTitle": "This knot was never tied.", "notFoundText": "The page has moved, or it never existed.", "crashTitle": "The page did not open.", "crashText": "The problem is on our side. Reload the page or come back a little later.", "retry": "Reload the page", "goHome": "Back to the home page" },
+  "footer": { "tagline": "Complex software, knot by knot.", "company": "Company", "services": "Services", "contact": "Contact", "rights": "All rights reserved." }
+}

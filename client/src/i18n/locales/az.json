@@ -1,0 +1,84 @@
+{
+  "common": {
+    "skip": "Əsas məzmuna keç", "menu": "Menyu", "close": "Bağla", "language": "Dil", "home": "Ana səhifə",
+    "themeToLight": "İşıqlı rejimə keç", "themeToDark": "Tünd rejimə keç", "allServices": "Bütün xidmətlər", "allProjects": "Bütün layihələr", "allInsights": "Bütün məqalələr",
+    "demo": "Nümunə konsepsiya", "minutes": "{{count}} dəq. oxu", "loading": "Yüklənir", "newTab": "yeni pəncərədə açılır", "breadcrumb": "Səhifə yolu", "mainNav": "Əsas naviqasiya", "footerNav": "Alt naviqasiya"
+  },
+  "cta": { "talk": "Layihəni müzakirə edək", "work": "Layihələrə bax", "short": "Bizə yazın" },
+  "hero": { "title": "Mürəkkəb sistemləri ilmə-ilmə qururuq.", "lead": "ButaSoft veb, mobil və korporativ proqram təminatı hazırlayır. Hər hissə ayrıca yoxlanılır, sonra bütövə bağlanır." },
+  "layers": {
+    "title": "Bir naxış, beş qat", "lead": "Yaxşı proqram bir bütöv kimi görünür, amma hər qatı ayrıca dəyişmək olur. Biz beşini də qururuq.",
+    "interface": { "name": "İnterfeys", "text": "İstifadəçinin gördüyü qat. Aydın, sürətli və klaviatura ilə də işləyən." },
+    "logic": { "name": "Məntiq", "text": "Qaydalar, hesablamalar və icazələr. Biznesinizin dəqiq təsviri." },
+    "integration": { "name": "İnteqrasiya", "text": "Ödəniş, mühasibat, CRM və digər sistemlərlə etibarlı əlaqə." },
+    "data": { "name": "Məlumat", "text": "Bir dəfə daxil edilən, hər yerdə eyni olan və geri çıxarıla bilən məlumat." },
+    "infrastructure": { "name": "İnfrastruktur", "text": "Yayım, monitorinq və ehtiyat nüsxə. Hər şeyin söykəndiyi əsas." }
+  },
+  "homeServices": { "title": "Nə qururuq", "lead": "Tək bir modul da ola bilər, bütöv məhsul da." },
+  "homeProjects": { "title": "Necə düşündüyümüzü göstərən işlər", "note": "Bunlar müştəri layihəsi deyil, yanaşmamızı göstərmək üçün hazırladığımız nümunə konsepsiyalardır." },
+  "approach": {
+    "statement": "Naxış ilk sətirdən görünmür. Buna görə biz xalçanın bitməsini gözləmir, hər sətri ayrıca yoxlayırıq.",
+    "p1": { "title": "Kiçik hissə", "text": "Hər modulun bir işi var. Onu ayrıca sınamaq, dəyişmək və ya əvəz etmək olur." },
+    "p2": { "title": "Görünən gediş", "text": "Hesabat yox, işləyən nəticə göstəririk. Onu özünüz açıb yoxlaya bilirsiniz." },
+    "p3": { "title": "Oxunaqlı kod", "text": "Kodu bizdən sonra başqası da oxuyacaq. Onu həmin insan üçün yazırıq." }
+  },
+  "tech": {
+    "title": "Hər qat üçün sınanmış alət", "lead": "Texnologiyanı dəbə görə yox, beş ildən sonra kimin dəstəkləyəcəyinə görə seçirik.",
+    "interface": "React, TypeScript, Vite, React Native", "logic": "Node.js, Express, Python", "integration": "REST, OpenAPI, OAuth 2.0, Webhooks", "data": "MongoDB, PostgreSQL, Redis", "infrastructure": "Docker, Nginx, GitHub Actions, Linux"
+  },
+  "keep": {
+    "title": "Layihə bitəndə sizdə nə qalır", "lead": "Bizimlə işləməyə davam etmək seçim olmalıdır, məcburiyyət yox.",
+    "k1": { "title": "Mənbə kodu", "text": "Repozitoriya və hüquqlar sizin adınıza keçir." },
+    "k2": { "title": "Sənədlər", "text": "Sistemin quruluşu, qurulması və yayımı addım-addım yazılır." },
+    "k3": { "title": "Testlər", "text": "Növbəti komanda nəyi pozduğunu dərhal görür." },
+    "k4": { "title": "Seçim azadlığı", "text": "Açıq texnologiyalar. Bizə bağlayan qapalı alət yoxdur." }
+  },
+  "process": {
+    "title": "İş necə gedir", "lead": "Beş mərhələ. Hər birinin sonunda əlinizdə konkret nəticə olur.", "result": "Nəticə",
+    "s1": { "title": "Tanışlıq", "text": "Problemi, istifadəçiləri və məhdudiyyətləri dinləyirik. Proqrama ehtiyac yoxdursa, bunu da deyirik.", "result": "Problemin qısa yazılı təsviri" },
+    "s2": { "title": "Çeşni", "text": "Toxucu işə damalı planla başlayır. Biz də ssenariləri, məlumat modelini və prototipi kod yazmazdan əvvəl hazırlayırıq.", "result": "Prototip, texniki tapşırıq və smeta" },
+    "s3": { "title": "Toxunuş", "text": "Sistem ssenari-ssenari qurulur. Hər mərhələnin sonunda işləyən versiya sınaq mühitində sizi gözləyir.", "result": "Müntəzəm yenilənən işlək versiya" },
+    "s4": { "title": "Yoxlama", "text": "Funksionallıq, yük, təhlükəsizlik və əlçatanlıq yoxlanılır. Tapılan xətalar siyahıda qalmır, düzəldilir.", "result": "Buraxılışa hazır versiya" },
+    "s5": { "title": "Təhvil və dəstək", "text": "Sistemi işə salır, komandanıza öyrədir və razılaşdırılan müddətdə yanınızda oluruq.", "result": "Kod, sənədlər və girişlər sizdədir" }
+  },
+  "testimonials": { "title": "Birlikdə işlədiklərimiz deyir" },
+  "homeInsights": { "title": "Son məqalələr" },
+  "final": { "title": "İlk ilməni birlikdə vuraq.", "text": "Bir neçə cümlə kifayətdir. Hazır texniki tapşırıq tələb olunmur." },
+  "services": {
+    "title": "Xidmətlər", "lead": "On iki istiqamət, bir iş üsulu. Haradan başlayacağınızı bilmirsinizsə, texniki konsaltinqdən başlayın.",
+    "value": "Sizə nə verir", "capabilities": "Nə edirik", "useCases": "Nə vaxt lazım olur", "technologies": "Texnologiyalar", "related": "Bu xidmətlə bağlı layihələr", "ask": "Bu xidmət barədə yazın", "others": "Digər xidmətlər"
+  },
+  "projects": {
+    "title": "Layihələr", "lead": "Hər layihədə əvvəlcə problemi, sonra həlli göstəririk.", "filter": "Kateqoriyaya görə süz", "all": "Hamısı", "empty": "Bu kateqoriyada hələ layihə yoxdur.",
+    "challenge": "Problem", "solution": "Həll", "results": "Nəticə", "client": "Müştəri", "year": "İl", "category": "Kateqoriya", "technologies": "Texnologiyalar", "services": "Xidmətlər", "gallery": "Qalereya", "visit": "Layihəni aç", "next": "Növbəti layihə",
+    "demoNote": "Bu, yanaşmamızı göstərən nümunə konsepsiyadır. Real müştəri layihəsi deyil."
+  },
+  "about": {
+    "title": "Biz proqram təminatına toxucu kimi yanaşırıq.",
+    "lead": "ButaSoft mürəkkəb ideyaları kiçik, yoxlanıla bilən hissələrə bölən və onlardan bütöv sistem quran texnologiya şirkətidir.",
+    "philosophy": { "title": "Fəlsəfə", "text": "Mürəkkəblik düşmən deyil. Düşmən gizli qalan mürəkkəblikdir. Sistemin hər hissəsi görünəndə onu idarə etmək, dəyişmək və başqasına ötürmək mümkün olur. Adımızdakı buta da bunu xatırladır: uzaqdan bir naxış, yaxından minlərlə dəqiq düyün." },
+    "mission": { "title": "Missiya", "text": "Şirkətlərə öz proseslərinə uyğun, başa düşülən və özlərinə məxsus proqram təminatı vermək." },
+    "vision": { "title": "Baxış", "text": "Azərbaycanda hazırlanan proqramın dünyanın istənilən yerində keyfiyyət nümunəsi sayılması." },
+    "valuesTitle": "Qərar verərkən nəyə baxırıq",
+    "v1": { "title": "Aydınlıq", "text": "Texniki qərarı sadə dillə izah edə bilmiriksə, onu hələ özümüz də başa düşməmişik." },
+    "v2": { "title": "Dəqiqlik", "text": "“Demək olar ki, işləyir” işləmir deməkdir." },
+    "v3": { "title": "Dürüstlük", "text": "Pis xəbəri tez deyirik, çünki o zaman onu düzəltmək hələ ucuzdur." },
+    "v4": { "title": "Uzunömürlülük", "text": "Bugünkü rahat qısa yolun sabahkı qiymətini əvvəlcədən hesablayırıq." },
+    "cultureTitle": "Mühəndislik mədəniyyəti",
+    "c1": "Heç bir kod ikinci bir mühəndis onu oxumadan əsas versiyaya düşmür.", "c2": "Xəta tapılanda əvvəlcə onu göstərən test yazılır, sonra düzəldilir.", "c3": "Qərarların səbəbi yazılır ki, bir ildən sonra da məlum olsun.",
+    "innovation": { "title": "Yeniliyə münasibət", "text": "Yeni texnologiyanı əvvəlcə kiçik və geri qaytarıla bilən hissədə sınayırıq. Orada özünü doğrultsa, yayılır. Doğrultmasa, itki bir modulla məhdudlaşır." },
+    "team": "Komanda"
+  },
+  "insights": { "title": "Məqalələr", "lead": "Layihələrdə öyrəndiklərimizi yazırıq: qısa, praktik və reklamsız.", "search": "Məqalələrdə axtar", "searchLabel": "Axtarış", "all": "Hamısı", "filter": "Mövzuya görə süz", "empty": "Heç nə tapılmadı. Başqa söz və ya mövzu sınayın.", "clear": "Axtarışı təmizlə", "related": "Bunu da oxuyun", "more": "Daha çox göstər", "featured": "Seçilmiş", "results_one": "{{count}} məqalə", "results_other": "{{count}} məqalə" },
+  "contact": {
+    "title": "Layihənizi danışın.", "lead": "Müraciəti satış meneceri yox, mühəndis oxuyur. Nə qurmaq istədiyinizi və sizə nəyin mane olduğunu yazın.",
+    "name": "Ad", "email": "E-poçt", "company": "Şirkət", "service": "Xidmət", "servicePlaceholder": "Hələ əmin deyiləm", "budget": "Büdcə", "message": "Layihə haqqında", "messageHint": "Nə qurmaq istəyirsiniz? Kim istifadə edəcək? Son tarix varmı?", "optional": "istəyə bağlı",
+    "budgets": { "unsure": "Hələ bilmirəm", "under-10k": "10 000 $-dan az", "10k-30k": "10 000–30 000 $", "30k-75k": "30 000–75 000 $", "over-75k": "75 000 $-dan çox" },
+    "consent": "Məlumatımın bu müraciətə cavab vermək üçün işlənməsinə razıyam.", "privacyLink": "Məxfilik siyasəti", "send": "Müraciəti göndər", "sending": "Göndərilir",
+    "successTitle": "Müraciətiniz çatdı.", "successText": "Onu oxuyub {{email}} ünvanına cavab yazacağıq.", "again": "Başqa müraciət yaz",
+    "detailsTitle": "Birbaşa əlaqə", "phone": "Telefon", "address": "Ünvan", "hours": "İş saatları", "social": "Sosial şəbəkələr", "nextTitle": "Sonra nə olur", "n1": "Mühəndis müraciətinizi oxuyur və suallarını yazır.", "n2": "Qısa zəngdə problemi birlikdə dəqiqləşdiririk.", "n3": "Növbəti addımı və onun dəyərini yazılı göndəririk.",
+    "errors": { "summary": "Formanı göndərmək üçün işarələnmiş sahələri düzəldin.", "required": "Adınızı yazın.", "email": "E-poçt ünvanını ad@sirket.az formatında yazın.", "message_short": "Bir az ətraflı yazın: ən azı 20 simvol.", "message_long": "Mətn 5000 simvoldan uzundur. Bir az qısaldın.", "consent": "Göndərmək üçün razılıq lazımdır.", "invalid": "Bu dəyər uyğun deyil.", "rate_limited": "Qısa müddətdə çox müraciət göndərildi. Bir saatdan sonra yenidən cəhd edin.", "network": "Müraciət göndərilmədi. İnternet bağlantısını yoxlayıb yenidən cəhd edin. Yazdıqlarınız yerindədir." }
+  },
+  "errors": { "notFoundTitle": "Bu ilmə boş qalıb.", "notFoundText": "Səhifə köçürülüb və ya heç vaxt olmayıb.", "crashTitle": "Səhifə açılmadı.", "crashText": "Problem bizim tərəfdədir. Səhifəni yeniləyin və ya bir az sonra qayıdın.", "retry": "Səhifəni yenilə", "goHome": "Ana səhifəyə qayıt" },
+  "footer": { "tagline": "Mürəkkəb proqram təminatı, ilmə-ilmə.", "company": "Şirkət", "services": "Xidmətlər", "contact": "Əlaqə", "rights": "Bütün hüquqlar qorunur." }
+}
