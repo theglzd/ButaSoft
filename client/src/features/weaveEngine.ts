@@ -1,13 +1,15 @@
 /**
  * The signature animation. The mark is sampled on a 40 x 60 grid, one knot per cell.
- *   weave   0..1  knots are tied row by row from the bottom, as on a loom
- *   explode 0..1  the finished weave tilts to an isometric view and separates into five layers
+ * The page itself carries the weave as SVG (components/Weave.tsx) and ties it with CSS, so it never waits for scripts.
+ * This canvas then takes over the finished piece: explode 0..1 tilts it and separates it into five layers.
  * It draws only while something is changing; an idle canvas costs nothing.
  */
-const COLS = 40, ROWS = 60, CELL = 0.2, LAYERS = 5;
-const WEAVE_MS = 1300, KNOT_MS = 220;
+const COLS = 40, LAYERS = 5;
+export const ROWS = 60, CELL = 0.2;
+/** Side of one knot, in units of the mark. */
+export const KNOT = CELL * 0.84;
 type Dye = 'thread' | 'indigo' | 'kermes' | 'deep' | 'saffron';
-interface Knot { x: number; y: number; layer: number; dye: Dye; at: number }
+interface Knot { x: number; y: number; row: number; layer: number; dye: Dye }
 
 const inside = (x: number, y: number) =>
   (y < 4 && x >= 0 && x <= 4 && y >= 0 && (x - 4) ** 2 + y ** 2 >= 16) ||
@@ -31,12 +33,12 @@ function buildKnots(): Knot[] {
     else if (d < 4.6) { layer = 1; dye = (c + r) % 6 === 0 ? 'saffron' : 'indigo'; }
     else if (d < 6) { layer = 2; dye = 'thread'; }
     else { layer = 3; dye = (u + v) % 6 === 0 ? 'thread' : (u + v) % 6 === 3 ? 'deep' : 'kermes'; }
-    const fromBottom = ROWS - 1 - r;
-    const along = (fromBottom % 2 ? COLS - c : c) / COLS;
-    knots.push({ x: x - 4, y: y - 6, layer, dye, at: (fromBottom / ROWS) * 0.86 + along * 0.08 });
+    knots.push({ x: x - 4, y: y - 6, row: r, layer, dye });
   }
   return knots.sort((a, b) => a.layer - b.layer || a.y - b.y);
 }
+
+export const KNOTS = buildKnots();
 
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -44,18 +46,16 @@ const shade = (hex: string, k: number) => '#' + [1, 3, 5].map((i) => Math.round(
 
 export class WeaveEngine {
   private ctx: CanvasRenderingContext2D;
-  private knots = buildKnots();
   private dyes!: Record<Dye, string>;
   private sides!: Record<Dye, string>;
   private w = 0; private h = 0; private dpr = 1;
-  private started = 0; private frame = 0;
+  private frame = 0;
   private explode = 0; private target = 0;
   private dim = new Array(LAYERS).fill(1); private active = -1;
   private pointer = { x: 0, y: 0, force: 0, want: 0 };
 
   constructor(private canvas: HTMLCanvasElement, private still: boolean) {
     this.ctx = canvas.getContext('2d')!;
-    this.started = performance.now();
     this.readColours();
     this.resize();
   }
@@ -79,19 +79,18 @@ export class WeaveEngine {
   destroy() { cancelAnimationFrame(this.frame); this.frame = -1; }
 
   private wake() { if (!this.frame) this.frame = requestAnimationFrame(this.tick); }
-  private tick = (now: number) => {
+  private tick = () => {
     this.frame = 0;
     let busy = false;
     const approach = (from: number, to: number, k: number) => { if (Math.abs(to - from) < 0.002) return to; busy = true; return from + (to - from) * k; };
-    const weave = this.still ? 1 : clamp((now - this.started) / WEAVE_MS);
     this.explode = approach(this.explode, this.target, 0.14);
     this.pointer.force = approach(this.pointer.force, this.pointer.want, 0.12);
     for (let i = 0; i < LAYERS; i++) this.dim[i] = approach(this.dim[i], this.active < 0 || this.active === i ? 1 : 0.28, this.still ? 1 : 0.16);
-    this.draw(weave * (1 + KNOT_MS / WEAVE_MS));
-    if (weave < 1 || busy) this.wake();
+    this.draw();
+    if (busy) this.wake();
   };
 
-  private draw(weave: number) {
+  private draw() {
     const { ctx, w, h, dpr } = this;
     const p = ease(this.explode);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -117,22 +116,18 @@ export class WeaveEngine {
       ctx.stroke();
     }
 
-    const size = CELL * 0.84, thick = 0.34 * sx * s;
+    const size = KNOT, thick = 0.34 * sx * s;
     const px = (this.pointer.x - ox) / s, py = (this.pointer.y - oy) / s;
     const force = this.pointer.force * (1 - clamp(this.explode * 4));
-    const span = KNOT_MS / WEAVE_MS;
     let last = '', lastAlpha = -1;
-    for (const k of this.knots) {
-      const t = clamp((weave - k.at) / span);
-      if (t <= 0) continue;
-      let { x, y } = k, scale = 1 - (1 - t) ** 3;
-      const drop = (1 - scale) * -0.9;
+    for (const k of KNOTS) {
+      let { x, y } = k, scale = 1;
       if (force > 0.01) {
         const dx = x - px, dy = y - py, d = Math.hypot(dx, dy);
         if (d < 1.9 && d > 0) { const f = (1 - d / 1.9) ** 2 * force; x += (dx / d) * f * 0.55; y += (dy / d) * f * 0.55; scale *= 1 - f * 0.35; }
       }
-      const sxp = ox + x * ax + y * bx, syp = oy + x * ay + y * by - k.layer * gap + drop * s;
-      const alpha = this.dim[k.layer] * Math.min(1, t * 2), half = (-size / 2) * scale, side = size * scale;
+      const sxp = ox + x * ax + y * bx, syp = oy + x * ay + y * by - k.layer * gap;
+      const alpha = this.dim[k.layer], half = (-size / 2) * scale, side = size * scale;
       if (alpha !== lastAlpha) ctx.globalAlpha = lastAlpha = alpha;
       if (thick > 0.4) {
         if (last !== this.sides[k.dye]) ctx.fillStyle = last = this.sides[k.dye];

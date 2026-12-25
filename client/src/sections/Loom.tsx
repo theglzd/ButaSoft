@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Mark } from '@/components/Mark';
+import { Weave } from '@/components/Weave';
 import { Button } from '@/components/Button';
 import { useSite } from '@/app/site';
 import { WeaveEngine } from '@/features/weaveEngine';
@@ -20,10 +20,14 @@ export function Loom() {
   useEffect(() => {
     const el = canvas.current!, list = layers.current!;
     const engine = new WeaveEngine(el, matchMedia('(prefers-reduced-motion: reduce)').matches);
-    setReady(true);
+    // The canvas replaces the markup once the last row is tied, or at once if the visitor is already scrolling.
+    let live = true;
+    const takeOver = () => { if (live) setReady(true); };
+    Promise.allSettled(el.parentElement!.querySelector('.weave')!.getAnimations({ subtree: true }).map((a) => a.finished)).then(takeOver);
 
     const onScroll = () => {
       const vh = innerHeight, top = list.getBoundingClientRect().top;
+      if (scrollY > 40) takeOver();
       engine.setExplode((vh * 0.8 - top) / (vh * 0.55));
       // On narrow screens the canvas covers the top half, so the reading line sits lower.
       const line = vh * (innerWidth < 900 ? 0.72 : 0.5);
@@ -44,7 +48,7 @@ export function Loom() {
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('pointermove', onMove, { passive: true });
     onScroll();
-    return () => { engine.destroy(); size.disconnect(); theme.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('pointermove', onMove); };
+    return () => { live = false; engine.destroy(); size.disconnect(); theme.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('pointermove', onMove); };
   }, []);
 
   return (
@@ -63,7 +67,7 @@ export function Loom() {
           <ul>{['k1', 'k2', 'k3', 'k4'].map((k) => <li key={k}><strong>{t(`keep.${k}.title`)}</strong><span>{t(`keep.${k}.text`)}</span></li>)}</ul>
         </div>
       </div>
-      <div className="loom-stage" data-ready={ready || undefined} aria-hidden="true"><Mark className="loom-fallback" /><span className="loom-warp" /><canvas ref={canvas} /></div>
+      <div className="loom-stage" data-ready={ready || undefined} aria-hidden="true"><span className="loom-warp" /><Weave /><canvas ref={canvas} /></div>
       <div className="loom-layers" ref={layers}>
         <h2>{t('layers.title')}</h2>
         <p className="lead">{t('layers.lead')}</p>

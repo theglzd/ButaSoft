@@ -16,12 +16,15 @@
 .keep span { font-size: var(--t-small); line-height: 1.45; color: var(--mute); }
 .loom-stage { grid-area: 1 / 2 / 3 / 3; position: sticky; top: 0; height: 100svh; container-type: size; }
 .loom-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* The finished mark is only for visitors without scripts: shown to anyone else, it would vanish when the weaving starts. */
-.loom-fallback { display: none; position: absolute; inset: 0; margin: auto; height: 70%; width: auto; }
-@media (scripting: none) { .loom-fallback { display: block; } .loom-warp { display: none; } }
-/* The empty loom, until the canvas draws the same threads in the same place. --u is one unit of the mark, as in weaveEngine. */
-.loom-warp { --u: min(9.75cqw, 6.3333cqh); position: absolute; inset: 0; margin: auto; width: calc(var(--u) * 8 + 1px); height: calc(var(--u) * 13.5); opacity: .2; background: repeating-linear-gradient(90deg, var(--thread) 0 1px, transparent 1px calc(var(--u) * .4)); }
-.loom-stage[data-ready] .loom-warp { display: none; }
+/* The loom and its weave as markup, in the same place where the canvas draws them. --u is one unit of the mark, as in weaveEngine. */
+.loom-stage > * { --u: min(9.75cqw, 6.3333cqh); }
+.loom-warp { position: absolute; inset: 0; margin: auto; width: calc(var(--u) * 8 + 1px); height: calc(var(--u) * 13.5); opacity: .2; background: repeating-linear-gradient(90deg, var(--thread) 0 1px, transparent 1px calc(var(--u) * .4)); }
+.weave { position: absolute; inset: 0; margin: auto; width: calc(var(--u) * 8); height: calc(var(--u) * 12); overflow: visible; }
+.weave g { animation: tie 220ms var(--ease) backwards; }
+@keyframes tie { from { opacity: 0; transform: translateY(-.9px); } }
+.dye-thread { fill: var(--thread); } .dye-indigo { fill: #3D4FD8; } .dye-kermes { fill: #FF4B3E; } .dye-deep { fill: #B3261E; } .dye-saffron { fill: #F0B23C; }
+.loom-stage:not([data-ready]) canvas { visibility: hidden; }
+.loom-stage[data-ready] :is(.loom-warp, .weave) { display: none; }
 .loom-layers { grid-area: 2 / 1; padding-block: 7rem 12svh; }
 .loom-layers .lead { margin-top: var(--s2); max-width: 34rem; }
 .loom-layers ol { margin-top: var(--s5); border-left: 1px solid var(--line); margin-left: .5rem; }
