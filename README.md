@@ -1,15 +1,51 @@
-# ButaSoft
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/transparent/butasoft-horizontal-color-on-dark.svg">
+    <img src="brand/transparent/butasoft-horizontal-color-on-light.svg" alt="ButaSoft" width="320">
+  </picture>
+</p>
 
-ButaSoft şirkətinin saytı və idarə paneli. Sayt dörd dildədir (Azərbaycan, ingilis, rus, türk), bütün məzmun `/admin` panelindən dəyişdirilir və MongoDB-də saxlanılır.
+<p align="center">Mürəkkəb proqram təminatı, ilmə-ilmə.</p>
 
-**Texnologiyalar:** React, Vite, TypeScript, Express, MongoDB. Next.js istifadə olunmur: səhifələri Express özü serverdə hazırlayır ki, axtarış sistemləri tam mətni görsün.
+Bu repo ButaSoft şirkətinin saytını və idarə panelini saxlayır. Sayt dörd dildədir (Azərbaycan, ingilis, rus, türk), məzmunu `/admin` panelindən dəyişdirilir.
+
+![ButaSoft ana səhifəsi: solda başlıq, sağda toxunmuş buta naxışı](docs/images/home.webp)
+
+![Layihələr səhifəsi: yük daşımaları və klinika qəbulu üçün nümunə ekranlar](docs/images/projects.webp)
+
+Şəkillərdəki layihələr nümunə konsepsiyalardır, real müştəri işləri deyil.
+
+## İmkanlar
+
+**Sayt**
+- Hər dilin öz ünvanları və SEO məlumatları, sitemap və hreflang
+- Səhifələr serverdə hazırlanır, axtarış sistemləri tam mətni görür
+- Tünd və işıqlı rejim, telefondan böyük ekrana qədər uyğunlaşma
+- Klaviatura ilə idarəetmə və azaldılmış hərəkət rejimi
+
+**İdarə paneli**
+- Layihələr, xidmətlər, məqalələr, rəylər, komanda, menyu və səhifə mətnləri
+- Qaralama və dərc, media kitabxanası, əlaqə formundan gələn müraciətlər
+- Super Admin, Admin və Editor rolları
+
+## Texnologiyalar
+
+| Hissə | İstifadə olunur |
+| --- | --- |
+| Sayt və panel | React, TypeScript, Vite, React Router, i18next, Motion |
+| Server | Node.js, Express, JWT |
+| Baza | MongoDB, Mongoose |
 
 ## Lokal quraşdırma
 
 Lazımdır: Node.js 22 və ya yenisi, işləyən MongoDB 6 və ya yenisi.
 
 ```bash
-npm install
+git clone https://github.com/theglzd/ButaSoft.git
+```
+
+```bash
+cd ButaSoft && npm install
 ```
 
 ```bash
