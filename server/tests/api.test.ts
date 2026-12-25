@@ -216,11 +216,45 @@ describe('media', () => {
   });
 });
 
+describe('dashboard', () => {
+  it('counts messages per day in Baku time, compares periods and leaves spam out', async () => {
+    await M.ContactMessage.deleteMany({});
+    const service = await M.Service.findOne().lean();
+    const at = (daysAgo: number, status = 'new', extra = {}) => ({ name: 'A', email: 'a@example.test', message: 'x', consentAt: new Date(), status, createdAt: new Date(Date.now() - daysAgo * 86_400_000), ...extra });
+    await M.ContactMessage.insertMany([at(0, 'new', { service: service!._id }), at(0, 'spam'), at(2, 'replied'), at(9), at(9), at(40)]);
+    const get = async (q: string) => (await http.get(v1(`/admin/dashboard${q}`)).set(as('admin')).expect(200)).body.data.messages;
+    const week = await get('?days=7');
+    assert.deepEqual([week.total, week.previous, week.replied, week.unread], [2, 2, 1, 4]);
+    assert.equal(week.daily.length, 7);
+    assert.equal(week.daily.at(-1).date, new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Baku' }).format(new Date()));
+    assert.equal(week.daily.at(-1).count, 1);
+    assert.equal(week.byStatus.spam, 1);
+    assert.equal(week.byService.find((x: any) => x.title)?.title.az, (service as any).title.az);
+    assert.equal((await get('?days=84')).total, 5);
+    assert.equal((await get('?days[$gt]=1')).daily.length, 30);
+  });
+  it('lists drafts, scheduled articles and missing translations', async () => {
+    const draft = (await http.post(v1('/admin/posts')).set(as('admin')).send({ title: L('Panel qaralaması') }).expect(201)).body.data;
+    const post = await M.Post.findOne({ status: 'published' });
+    const { publishedAt, locales } = post as any;
+    await M.Post.updateOne({ _id: post!._id }, { publishedAt: new Date(Date.now() + 86_400_000), locales: ['az'] });
+    const d = (await http.get(v1('/admin/dashboard')).set(as('admin')).expect(200)).body.data;
+    assert.ok(d.drafts.some((x: any) => x._id === draft._id && x.type === 'posts'));
+    assert.deepEqual(d.scheduled.map((x: any) => x._id), [String(post!._id)]);
+    assert.ok(d.untranslated.some((x: any) => x._id === String(post!._id)));
+    await M.Post.updateOne({ _id: post!._id }, { publishedAt, locales });
+    await http.delete(v1(`/admin/posts/${draft._id}`)).set(as('admin')).expect(200);
+  });
+});
+
 describe('access control', () => {
   it('keeps editors out of messages, users and settings', async () => {
     for (const p of ['/admin/messages', '/admin/users', '/admin/settings']) await http.get(v1(p)).set(as('editor')).expect(403);
     const d = await http.get(v1('/admin/dashboard')).set(as('editor')).expect(200);
-    assert.equal(d.body.data.counts.newMessages, null);
+    assert.equal(d.body.data.messages, null);
+    assert.equal(d.body.data.mail, null);
+    assert.ok(!('email' in d.body.data.checklist));
+    assert.ok(d.body.data.counts.projects.total > 0);
   });
   it('stops an admin from creating or editing a super admin', async () => {
     await http.post(v1('/admin/users')).set(as('admin')).send({ name: 'X', email: 'x@example.test', password: PASSWORD, role: 'super_admin' }).expect(403);
