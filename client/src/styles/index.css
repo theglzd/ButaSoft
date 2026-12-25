@@ -3,4 +3,5 @@
 @import './base.css' layer(base);
 @import './layout.css' layer(layout);
 @import './components.css' layer(components);
+@import './mock.css' layer(components);
 @import './pages.css' layer(pages);
