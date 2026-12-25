@@ -60,9 +60,12 @@
 .footer { margin-top: var(--s7); padding-block: var(--s6) var(--s4); border-top: 1px solid var(--line); font-size: var(--t-small); }
 .closing + .footer, main:has(> .closing:last-child) + .footer { margin-top: 0; border-top: 0; }
 .footer-grid { display: grid; grid-template-columns: 5fr 2fr 3fr 2.5fr; gap: var(--s5) var(--s4); }
-.footer-brand { display: flex; gap: var(--s3); align-items: start; }
-.footer-brand p { font-family: var(--display); font-size: var(--t-3); line-height: 1.2; letter-spacing: -.02em; max-width: 13rem; }
-.footer-mark { height: 6.5rem; width: auto; flex: none; }
+.footer-brand { display: grid; gap: var(--s2); align-content: start; justify-items: start; }
+.footer-brand p { color: var(--mute); font-size: var(--t-body); line-height: 1.5; max-width: 17rem; }
+.footer-logo { text-decoration: none; }
+.footer-logo .logo { gap: 1.1rem; }
+.footer-logo .logo-mark { height: 3.5rem; }
+.footer-logo .logo-word { font-size: 2.15rem; }
 .footer h2 { font-family: var(--text); font-size: var(--t-small); font-weight: 400; letter-spacing: 0; color: var(--mute); margin-bottom: .6rem; }
 .footer li a { display: inline-block; padding: .3rem 0; text-decoration: none; }
 .footer li a:hover { text-decoration: underline; }

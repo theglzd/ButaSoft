@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useBootstrap, useSite } from '@/app/site';
-import { Mark } from '@/components/Mark';
+import { Logo } from '@/components/Mark';
 import { NavLinks } from './Header';
 import { LanguageLinks } from './LanguageMenu';
 
@@ -12,7 +12,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer-grid">
-        <div className="footer-brand"><Mark className="footer-mark" /><p>{t('footer.tagline')}</p></div>
+        <div className="footer-brand"><Link to={to('home')} className="footer-logo" aria-label={`${s.companyName}, ${t('common.home')}`} viewTransition><Logo name={s.companyName} /></Link><p>{t('footer.tagline')}</p></div>
         <nav aria-label={t('common.footerNav')}><h2>{t('footer.company')}</h2><NavLinks items={navigation.filter((n) => n.location === 'footer')} /></nav>
         <div><h2>{t('footer.services')}</h2><ul>{services.filter((x) => x.featured).map((x) => <li key={x._id}><Link to={to('services', x.slug)} viewTransition>{x.title}</Link></li>)}</ul></div>
         <div>
