@@ -15,10 +15,10 @@ export const pages: Record<PageKey, Record<Lang, [title: string, description: st
     tr: ['ButaSoft: karmaşık yazılımlar, ilmek ilmek', 'ButaSoft web, mobil ve kurumsal yazılım geliştirir: küçük ve kontrol edilebilir parçalardan kurulan güvenilir sistemler.'],
   },
   services: {
-    az: ['Xidmətlər', 'Fərdi proqram təminatı, veb və mobil tətbiqlər, SaaS, dizayn, inteqrasiya, bulud və texniki konsaltinq.'],
-    en: ['Services', 'Custom software, web and mobile applications, SaaS, design, integration, cloud and technical consulting.'],
-    ru: ['Услуги', 'Разработка на заказ, веб- и мобильные приложения, SaaS, дизайн, интеграции, облако и технический консалтинг.'],
-    tr: ['Hizmetler', 'Özel yazılım, web ve mobil uygulamalar, SaaS, tasarım, entegrasyon, bulut ve teknik danışmanlık.'],
+    az: ['Xidmətlər', 'Proqram təminatı, SaaS, biznes sistemləri, kibertəhlükəsizlik, süni intellekt, e-ticarət, inteqrasiya, dizayn və texniki dəstək.'],
+    en: ['Services', 'Software development, SaaS, business systems, cybersecurity, AI, e-commerce, integration, design and technical support.'],
+    ru: ['Услуги', 'Разработка ПО, SaaS, системы для бизнеса, кибербезопасность, ИИ, электронная коммерция, интеграции, дизайн и техническая поддержка.'],
+    tr: ['Hizmetler', 'Yazılım geliştirme, SaaS, iş sistemleri, siber güvenlik, yapay zekâ, e-ticaret, entegrasyon, tasarım ve teknik destek.'],
   },
   projects: {
     az: ['Layihələr', 'Problemi necə təhlil etdiyimizi və həlli necə qurduğumuzu göstərən işlər.'],

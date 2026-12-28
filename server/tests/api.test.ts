@@ -14,6 +14,7 @@ const { createApp } = await import('../src/app.js');
 const { connectDb } = await import('../src/config/db.js');
 const M = await import('../src/models/index.js');
 const { seed } = await import('../src/seed/run.js');
+const { services } = await import('../src/seed/services.js');
 const { hashPassword } = await import('../src/services/auth.service.js');
 
 const app = createApp({ site: false });
@@ -43,8 +44,8 @@ describe('public content', () => {
   it('serves each language on its own, with no field mixing', async () => {
     const az = (await http.get(v1('/public/services?lang=az')).expect(200)).body.data;
     const ru = (await http.get(v1('/public/services?lang=ru')).expect(200)).body.data;
-    assert.equal(az.length, 12);
-    assert.equal(ru.length, 12);
+    assert.equal(az.length, services.length);
+    assert.equal(ru.length, services.length);
     assert.match(ru[0].title, /[а-я]/i);
     assert.doesNotMatch(az[0].title, /[а-я]/i);
   });

@@ -11,7 +11,7 @@ type Copy = [string, string, string, string, string];
 /** Demonstration concepts, not client work. No results are given, because there are none to verify. */
 export const projects: { category: string; services: number[]; tech: string[]; featured: boolean; copy: Record<Lang, Copy> }[] = [
   {
-    category: 'enterprise', services: [3, 6], tech: ['React', 'Node.js', 'MongoDB', 'WebSocket'], featured: true,
+    category: 'enterprise', services: [2, 6], tech: ['React', 'Node.js', 'MongoDB', 'WebSocket'], featured: true,
     copy: {
       az: ['Karvan: yük daşımalarının izlənməsi', 'Dispetçer, sürücü və müştərinin eyni yükü eyni ekranda gördüyü logistika platforması.',
         'Karvan daşınma şirkəti üçün hazırlanmış nümunə konsepsiyadır. Sifarişin qəbulundan təhvil aktına qədər bütün mərhələlər bir zaman xəttində görünür.',
@@ -32,7 +32,7 @@ export const projects: { category: string; services: number[]; tech: string[]; f
     },
   },
   {
-    category: 'mobile', services: [2, 5], tech: ['React Native', 'TypeScript', 'Node.js', 'PostgreSQL'], featured: true,
+    category: 'mobile', services: [0, 7], tech: ['React Native', 'TypeScript', 'Node.js', 'PostgreSQL'], featured: true,
     copy: {
       az: ['Növbə: klinika üçün qəbul tətbiqi', 'Pasiyentin üç addımda həkim qəbuluna yazıldığı mobil tətbiq.',
         'Növbə özəl klinika üçün nümunə konsepsiyadır. Tətbiq qeydiyyatı sadələşdirir və ləğv olunan vaxtı növbədəki pasiyentə təklif edir.',
@@ -53,7 +53,7 @@ export const projects: { category: string; services: number[]; tech: string[]; f
     },
   },
   {
-    category: 'web', services: [7, 1], tech: ['React', 'Vite', 'Express', 'MongoDB'], featured: true,
+    category: 'web', services: [5, 2], tech: ['React', 'Vite', 'Express', 'MongoDB'], featured: true,
     copy: {
       az: ['Səbət: B2B sifariş portalı', 'Topdan alıcının son sifarişini iki kliklə təkrarladığı portal.',
         'Səbət topdansatış şirkəti üçün nümunə konsepsiyadır. Hər alıcı öz qiymətini, limitini və sifariş tarixçəsini görür.',
@@ -74,7 +74,7 @@ export const projects: { category: string; services: number[]; tech: string[]; f
     },
   },
   {
-    category: 'enterprise', services: [0, 3], tech: ['TypeScript', 'Node.js', 'PostgreSQL', 'Docker'], featured: false,
+    category: 'enterprise', services: [2, 0], tech: ['TypeScript', 'Node.js', 'PostgreSQL', 'Docker'], featured: false,
     copy: {
       az: ['Dəftər: daxili sənəd dövriyyəsi', 'Sənədin kimdə dayandığını həmişə göstərən təsdiq sistemi.',
         'Dəftər orta ölçülü şirkət üçün nümunə konsepsiyadır. Məqsəd sənədləri rəqəmləşdirmək deyil, gözləmə vaxtını görünən etməkdir.',
