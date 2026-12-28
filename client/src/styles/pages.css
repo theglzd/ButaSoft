@@ -51,6 +51,8 @@
 .sheet-board { grid-column: span 2; position: relative; overflow: hidden; min-height: 16rem; background: #1B2150; --fg: #EFE9DD; --line: #3D4FD8; }
 .sheet-board .tileboard { position: absolute; inset: 0 0 auto; }
 .sheet:has(> :nth-child(9)) .sheet-board { grid-row: span 2; }
+.sheet.sheet-tall .sheet-board { grid-area: span 3 / span 1; contain: size; }
+.sheet-tall .tileboard { position: static; }
 .sheet-cell { position: relative; display: grid; align-content: start; gap: .55rem; padding: clamp(1.25rem, 2vw, 1.75rem); background: var(--ground); transition: background var(--d2); }
 .sheet-cell .glyph { margin-bottom: clamp(1rem, 2.4vw, 2.25rem); }
 .sheet-cell p { font-size: var(--t-small); line-height: 1.5; color: var(--mute); }
@@ -59,7 +61,7 @@
 .sheet-cell:hover, .sheet-cell:focus-within { background: var(--raise); }
 .sheet-cell :focus-visible { outline: 0; }
 .sheet-cell:has(:focus-visible) { outline: 2px solid var(--accent-fg); outline-offset: -3px; }
-@media (max-width: 1099px) { .sheet { grid-template-columns: 1fr 1fr; } .sheet-board { display: none; } }
+@media (max-width: 1099px) { .sheet { grid-template-columns: 1fr 1fr; } .sheet-board { display: none; } .sheet-cell:last-child:nth-child(even) { grid-column: 1 / -1; } }
 @media (max-width: 560px) {
   .sheet { grid-template-columns: minmax(0, 1fr); }
   .sheet-cell { grid-template-columns: 2.5rem 1fr; grid-template-rows: none; column-gap: 1rem; } .sheet-cell > * { grid-column: 2; } .sheet-cell .glyph { grid-area: 1 / 1 / span 3; width: 2.5rem; height: 2.5rem; margin: .1rem 0 0; }

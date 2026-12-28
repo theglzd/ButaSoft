@@ -13,9 +13,10 @@ export function ServiceGrid({ services, heading: H = 'h3' }: { services: Service
   const { to } = useSite();
   const [active, setActive] = useState('');
   const on = services.find((s) => s._id === active) ?? services[0];
+  const tall = services.length === 9; // a runner on the left and three full rows beside it
   return (
-    <div className="sheet">
-      <div className="sheet-board"><TileBoard seed={on?.slug ?? 'butasoft'} size={6} /></div>
+    <div className={tall ? 'sheet sheet-tall' : 'sheet'}>
+      <div className="sheet-board">{Array.from({ length: tall ? 4 : 1 }, (_, i) => <TileBoard key={i} seed={on?.slug ?? 'butasoft'} size={tall ? 4 : 6} />)}</div>
       {services.map((s) => (
         <article key={s._id} className="sheet-cell" onPointerEnter={() => setActive(s._id)} onFocus={() => setActive(s._id)}>
           <Glyph seed={s.slug} />
