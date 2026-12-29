@@ -164,3 +164,12 @@ const messageSchema = new Schema({
 messageSchema.index({ status: 1, createdAt: -1 });
 messageSchema.index({ createdAt: -1 });
 export const ContactMessage = model('ContactMessage', messageSchema);
+
+/* ---------- Visits ---------- */
+/** Holds a one-way hash, never an address, and is removed two days after the visitor was last seen. */
+const visitorSchema = new Schema({ _id: { type: String, required: true }, day: { type: String, required: true }, lastSeen: { type: Date, required: true } }, { versionKey: false });
+visitorSchema.index({ lastSeen: 1 }, { expireAfterSeconds: 2 * 86_400 });
+export const Visitor = model('Visitor', visitorSchema);
+
+const visitDaySchema = new Schema({ _id: { type: String, required: true }, count: { type: Number, default: 0 }, salt: String }, { versionKey: false });
+export const VisitDay = model('VisitDay', visitDaySchema);

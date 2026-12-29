@@ -284,6 +284,14 @@
     "goHome": "Ana səhifəyə qayıt"
   },
   "footer": {
+    "visits": {
+      "title": "Ziyarətlər",
+      "online": "İndi saytda",
+      "today": "Bu gün",
+      "week": "Son 7 gün",
+      "month": "Son 30 gün",
+      "year": "Son 1 il"
+    },
     "tagline": "Mürəkkəb proqram təminatı, ilmə-ilmə.",
     "company": "Şirkət",
     "services": "Xidmətlər",
