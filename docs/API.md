@@ -22,6 +22,7 @@ Digər açıq ünvanlar:
 | Ünvan | Məqsəd |
 | --- | --- |
 | `POST /public/contact` | Əlaqə formu. Saatda 6 sorğu |
+| `POST /public/visits` | Ziyarəti qeyd edir, saytda olanların və son 1, 7, 30, 365 günün sayını qaytarır. Ziyarətçi gündə bir dəfə sayılır |
 | `GET /health` | Server və bazanın vəziyyəti |
 
 ## Giriş

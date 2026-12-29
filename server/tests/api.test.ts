@@ -102,6 +102,26 @@ describe('contact form', () => {
   });
 });
 
+describe('visit counter', () => {
+  const visit = async (agent: string) => (await http.post(v1('/public/visits')).set('User-Agent', agent).expect(200)).body.data;
+  it('counts a visitor once a day and ignores bots', async () => {
+    assert.deepEqual(await visit('Mozilla/5.0 (compatible; Googlebot/2.1)'), { online: 0, today: 0, week: 0, month: 0, year: 0 });
+    await visit('Browser A');
+    assert.deepEqual(await visit('Browser A'), { online: 1, today: 1, week: 1, month: 1, year: 1 });
+    await Promise.all(Array.from({ length: 5 }, () => visit('Browser B')));
+    assert.deepEqual(await visit('Browser B'), { online: 2, today: 2, week: 2, month: 2, year: 2 });
+  });
+  it('adds up each period and forgets who has left', async () => {
+    const day = (ago: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Baku' }).format(new Date(Date.now() - ago * 86_400_000));
+    await M.VisitDay.insertMany([[6, 10], [7, 100], [29, 1000], [30, 10_000], [364, 100_000], [365, 1_000_000]].map(([ago, count]) => ({ _id: day(ago!), count })));
+    await M.Visitor.updateMany({}, { lastSeen: new Date(Date.now() - 6 * 60_000) });
+    assert.deepEqual(await visit('Browser A'), { online: 1, today: 2, week: 12, month: 1112, year: 111_112 });
+  });
+  it('stores no address or browser details', async () => {
+    assert.doesNotMatch(JSON.stringify(await M.Visitor.find().lean()), /127\.0\.0\.1|Browser/);
+  });
+});
+
 describe('authentication', () => {
   it('gives the same answer for a wrong password and an unknown address', async () => {
     const a = await http.post(v1('/auth/login')).send({ email: 'admin@example.test', password: 'wrong' }).expect(401);

@@ -2,12 +2,10 @@ import { LANGS } from '@butasoft/shared';
 import { env } from '../config/env.js';
 import { can, type Permission } from '../config/permissions.js';
 import * as M from '../models/index.js';
+import { DAY, dayKey, TZ } from '../utils/days.js';
 import { getSettings } from './site.service.js';
 
 export const RANGES = [7, 30, 84] as const;
-/** Days are counted where the company works, not where the server runs. Baku has no daylight saving time. */
-const TZ = 'Asia/Baku', DAY = 86_400_000;
-const dayKey = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(d);
 
 const CONTENT: Record<string, { model: any; label: string }> = {
   projects: { model: M.Project, label: 'title' }, services: { model: M.Service, label: 'title' }, posts: { model: M.Post, label: 'title' },

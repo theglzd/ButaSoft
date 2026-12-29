@@ -13,6 +13,7 @@ import { body } from '../middlewares/validate.js';
 import { submitContact } from '../services/contact.service.js';
 import { publicEndpoints } from '../services/public.service.js';
 import { resources } from '../services/resources.js';
+import { recordVisit, visitStats } from '../services/visit.service.js';
 import { notFound } from '../utils/errors.js';
 import { ok, send } from '../utils/http.js';
 import * as access from '../validators/access.js';
@@ -20,7 +21,7 @@ import * as content from '../validators/content.js';
 
 const validId: RequestHandler = (req, _res, next) => { if (!/^[a-f\d]{24}$/i.test(String(req.params.id))) throw notFound(); next(); };
 
-/* Public: read-only content plus the contact form. */
+/* Public: read-only content, the contact form and the visit counter. */
 const pub = Router();
 for (const [path, handler] of Object.entries(publicEndpoints)) {
   pub.get(path, async (req, res) => {
@@ -30,6 +31,7 @@ for (const [path, handler] of Object.entries(publicEndpoints)) {
   });
 }
 pub.post('/contact', contactLimiter, body(access.contactSchema), send(async (req) => { await submitContact(req.body); return null; }, 201));
+pub.post('/visits', send(async (req) => { await recordVisit(req.ip ?? '', req.get('user-agent') ?? ''); return visitStats(); }));
 
 const authRouter = Router();
 authRouter.post('/login', loginLimiter, body(access.loginSchema), auth.login);

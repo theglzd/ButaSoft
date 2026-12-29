@@ -284,6 +284,14 @@
     "goHome": "Back to the home page"
   },
   "footer": {
+    "visits": {
+      "title": "Visits",
+      "online": "Online now",
+      "today": "Today",
+      "week": "Last 7 days",
+      "month": "Last 30 days",
+      "year": "Last 12 months"
+    },
     "tagline": "Complex software, knot by knot.",
     "company": "Company",
     "services": "Services",

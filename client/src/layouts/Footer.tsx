@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useBootstrap, useSite } from '@/app/site';
 import { Logo } from '@/components/Mark';
+import { VisitStats } from '@/features/VisitStats';
 import { NavLinks } from './Header';
 import { LanguageLinks } from './LanguageMenu';
 
@@ -26,6 +27,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
+      <VisitStats />
       <div className="wrap footer-end"><p>© {new Date().getUTCFullYear()} {s.legalName || s.companyName}. {t('footer.rights')}</p><LanguageLinks /></div>
     </footer>
   );
