@@ -1,5 +1,5 @@
 import type { RequestHandler } from 'express';
-import { can, type Permission } from '../config/permissions.js';
+import { can, SUPER_ADMIN, type Permission } from '../config/permissions.js';
 import { Role, User } from '../models/index.js';
 import { verifyAccessToken } from '../services/token.service.js';
 import { forbidden, unauthorized } from '../utils/errors.js';
@@ -16,6 +16,12 @@ export const authenticate: RequestHandler = async (req, _res, next) => {
   if (!user || !user.active || user.tokenVersion !== claims.v) throw unauthorized('session_ended', 'Session is no longer valid');
   const role = await Role.findOne({ key: user.role }).lean();
   req.actor = { id: String(user._id), email: user.email, name: user.name, role: user.role, permissions: role?.permissions ?? [] };
+  next();
+};
+
+/** For what must not be handed to other roles, whatever permissions they are given. */
+export const superAdminOnly: RequestHandler = (req, _res, next) => {
+  if (req.actor?.role !== SUPER_ADMIN) throw forbidden();
   next();
 };
 

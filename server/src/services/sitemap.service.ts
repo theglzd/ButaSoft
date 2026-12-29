@@ -4,18 +4,23 @@ import { Post, Project, Service } from '../models/index.js';
 
 interface Entry { paths: Partial<Record<Lang, string>>; lastmod?: Date }
 
-export async function sitemapXml() {
+async function entries(): Promise<Entry[]> {
   const live = { status: 'published' };
   const pick = 'slug locales updatedAt';
   const [services, projects, posts] = await Promise.all([
     Service.find(live).select(pick).lean(), Project.find(live).select(pick).lean(), Post.find({ ...live, publishedAt: { $lte: new Date() } }).select(pick).lean(),
   ]);
   const detail = (page: PageKey) => (d: any): Entry => ({ lastmod: d.updatedAt, paths: Object.fromEntries((d.locales as Lang[]).map((l) => [l, buildPath(page, l, d.slug[l])])) });
-  const entries: Entry[] = [
+  return [
     ...PAGE_KEYS.map((p) => ({ paths: Object.fromEntries(LANGS.map((l) => [l, buildPath(p, l)])) })),
     ...services.map(detail('services')), ...projects.map(detail('projects')), ...posts.map(detail('insights')),
   ];
-  const urls = entries.flatMap(({ paths, lastmod }) => {
+}
+/** Every address a visitor can open. */
+export const publicPaths = async () => (await entries()).flatMap(({ paths }) => Object.values(paths));
+
+export async function sitemapXml() {
+  const urls = (await entries()).flatMap(({ paths, lastmod }) => {
     const alts = Object.entries(paths).map(([l, p]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${env.SITE_URL}${p}"/>`);
     if (paths[DEFAULT_LANG]) alts.push(`<xhtml:link rel="alternate" hreflang="x-default" href="${env.SITE_URL}${paths[DEFAULT_LANG]}"/>`);
     return Object.values(paths).map((p) => `<url><loc>${env.SITE_URL}${p}</loc>${lastmod ? `<lastmod>${lastmod.toISOString()}</lastmod>` : ''}${alts.join('')}</url>`);

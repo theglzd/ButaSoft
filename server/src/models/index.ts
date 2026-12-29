@@ -173,3 +173,16 @@ export const Visitor = model('Visitor', visitorSchema);
 
 const visitDaySchema = new Schema({ _id: { type: String, required: true }, count: { type: Number, default: 0 }, salt: String }, { versionKey: false });
 export const VisitDay = model('VisitDay', visitDaySchema);
+
+/** Visits per day by country, device, source and page. No addresses. */
+const visitTotalSchema = new Schema({ _id: { type: String, required: true }, day: { type: String, required: true }, kind: { type: String, required: true }, key: { type: String, default: '' }, count: { type: Number, default: 0 } }, { versionKey: false });
+visitTotalSchema.index({ kind: 1, day: 1 });
+export const VisitTotal = model('VisitTotal', visitTotalSchema);
+
+/** The only place visitor addresses are stored. MongoDB deletes each record after 14 days, as the privacy policy promises. */
+const pageViewSchema = new Schema({
+  at: { type: Date, required: true }, ip: { type: String, required: true }, path: { type: String, required: true },
+  country: { type: String, default: '' }, device: { type: String, default: '' }, browser: { type: String, default: '' }, system: { type: String, default: '' }, source: { type: String, default: '' },
+}, { versionKey: false });
+pageViewSchema.index({ at: 1 }, { expireAfterSeconds: 14 * 86_400 });
+export const PageView = model('PageView', pageViewSchema);

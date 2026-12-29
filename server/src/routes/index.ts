@@ -6,7 +6,7 @@ import { env } from '../config/env.js';
 import * as admin from '../controllers/admin.controller.js';
 import * as auth from '../controllers/auth.controller.js';
 import { crudController } from '../controllers/crud.controller.js';
-import { authenticate, requires } from '../middlewares/auth.js';
+import { authenticate, requires, superAdminOnly } from '../middlewares/auth.js';
 import { apiNotFound } from '../middlewares/errors.js';
 import { apiLimiter, contactLimiter, loginLimiter, refreshLimiter, uploadLimiter } from '../middlewares/rateLimit.js';
 import { body } from '../middlewares/validate.js';
@@ -31,7 +31,7 @@ for (const [path, handler] of Object.entries(publicEndpoints)) {
   });
 }
 pub.post('/contact', contactLimiter, body(access.contactSchema), send(async (req) => { await submitContact(req.body); return null; }, 201));
-pub.post('/visits', send(async (req) => { await recordVisit(req.ip ?? '', req.get('user-agent') ?? ''); return visitStats(); }));
+pub.post('/visits', send(async (req) => { await recordVisit(req.ip ?? '', req.get('user-agent') ?? '', req.body); return visitStats(); }));
 
 const authRouter = Router();
 authRouter.post('/login', loginLimiter, body(access.loginSchema), auth.login);
@@ -42,6 +42,8 @@ authRouter.post('/password', authenticate, loginLimiter, body(access.changePassw
 const adm = Router();
 adm.use(authenticate, (_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
 adm.get('/dashboard', admin.dashboard);
+adm.get('/visits', admin.visits.report);
+adm.get('/visits/log', superAdminOnly, admin.visits.log);
 
 for (const [name, def] of Object.entries(resources)) {
   const c = crudController(def);

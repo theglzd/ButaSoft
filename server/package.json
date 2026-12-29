@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@butasoft/shared": "^1.0.0",
+    "@ip-location-db/geo-whois-asn-country-mmdb": "^2.3.2026061719",
     "@node-rs/argon2": "^2.2.2",
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
@@ -25,6 +26,7 @@
     "file-type": "^22.4.0",
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
+    "mmdb-lib": "^3.0.5",
     "mongoose": "^9.13.6",
     "multer": "^2.5.0",
     "nodemailer": "^11.2.0",
