@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ExternalLink, FileText, FolderKanban, Images, LayoutDashboard, Layers, Languages, LogOut, Mail, Menu, Navigation, PanelsTopLeft, Quote, Settings, ShieldCheck, Tag, UserRound, Users as UsersIcon, X } from 'lucide-react';
+import { ChartColumn, ExternalLink, FileText, FolderKanban, Images, LayoutDashboard, Layers, Languages, LogOut, Mail, Menu, Navigation, PanelsTopLeft, Quote, Settings, ShieldCheck, Tag, UserRound, Users as UsersIcon, X } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { Logo } from '@/components/Mark';
 import { TileBoard } from '@/components/TileBoard';
@@ -8,7 +8,7 @@ import type { StringKey } from './strings';
 import { State } from './ui/bits';
 
 const NAV: { group?: StringKey; items: [string, StringKey, typeof Mail, string][] }[] = [
-  { items: [['', 'dashboard', LayoutDashboard, ''], ['messages', 'messages', Mail, 'messages:read']] },
+  { items: [['', 'dashboard', LayoutDashboard, ''], ['visits', 'visits', ChartColumn, ''], ['messages', 'messages', Mail, 'messages:read']] },
   { group: 'gContent', items: [['projects', 'projects', FolderKanban, 'projects:read'], ['services', 'services', Layers, 'services:read'], ['posts', 'posts', FileText, 'posts:read'], ['project-categories', 'project-categories', Tag, 'categories:read'], ['post-categories', 'post-categories', Tag, 'categories:read'], ['testimonials', 'testimonials', Quote, 'testimonials:read'], ['team', 'team', UserRound, 'team:read'], ['media', 'media', Images, 'media:read']] },
   { group: 'gSite', items: [['pages', 'pages', PanelsTopLeft, 'pages:read'], ['translations', 'translations', Languages, 'translations:read'], ['navigation', 'navigation', Navigation, 'navigation:read'], ['settings', 'settings', Settings, 'settings:read']] },
   { group: 'gAccess', items: [['users', 'users', UsersIcon, 'users:read'], ['roles', 'roles', ShieldCheck, 'roles:read']] },

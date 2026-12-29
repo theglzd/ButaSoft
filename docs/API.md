@@ -22,7 +22,7 @@ Digər açıq ünvanlar:
 | Ünvan | Məqsəd |
 | --- | --- |
 | `POST /public/contact` | Əlaqə formu. Saatda 6 sorğu |
-| `POST /public/visits` | Ziyarəti qeyd edir, saytda olanların və son 1, 7, 30, 365 günün sayını qaytarır. Ziyarətçi gündə bir dəfə sayılır |
+| `POST /public/visits` | İstəyə bağlı `path` və `referrer`. Ziyarəti qeyd edir, saytda olanların və son 1, 7, 30, 365 günün sayını qaytarır. Ziyarətçi gündə bir dəfə sayılır |
 | `GET /health` | Server və bazanın vəziyyəti |
 
 ## Giriş
@@ -49,6 +49,8 @@ Hamısı `/admin` altındadır, giriş və müvafiq icazə tələb edir.
 | `DELETE /admin/{bölmə}/:id` | `{bölmə}:delete` |
 
 Hər iki kateqoriya bölməsinin icazəsi `categories` adlanır. Dərc etmək və dərc olunmuş məzmunu dəyişmək üçün əlavə olaraq `content:publish` lazımdır.
+
+`GET /admin/visits?days=7|30|84` ziyarət statistikasını bütün panel istifadəçilərinə, `GET /admin/visits/log` isə IP ünvanlı jurnalı yalnız Super Admin-ə qaytarır. Jurnaldakı qeydlər 14 gündən sonra silinir.
 
 Digər bölmələr: `dashboard`, `media`, `messages`, `settings`, `pages`, `translations`, `users`, `roles`.
 

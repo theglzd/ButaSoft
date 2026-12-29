@@ -120,6 +120,8 @@ fieldset[disabled] { opacity: .7; }
 .todo a::before { content: ''; position: absolute; left: .1rem; top: 1.1rem; width: .55rem; height: .55rem; rotate: 45deg; border: 1.5px solid var(--saffron); }
 .done { display: flex; gap: .6rem; align-items: center; }
 
+.visit-figures { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); margin-bottom: 1.25rem; } .visit-log { margin-top: 3rem; } .visit-log .table td:first-child { min-width: 10rem; } .bars span { min-width: 0; overflow-wrap: anywhere; }
+
 .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1rem; }
 .media-grid button { display: grid; gap: .4rem; width: 100%; text-align: left; }
 .media-grid :is(img, video) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); border-radius: 0 1rem 1rem 1rem; }

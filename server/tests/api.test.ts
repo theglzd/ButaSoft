@@ -15,6 +15,7 @@ const { connectDb } = await import('../src/config/db.js');
 const M = await import('../src/models/index.js');
 const { seed } = await import('../src/seed/run.js');
 const { hashPassword } = await import('../src/services/auth.service.js');
+const { recordVisit } = await import('../src/services/visit.service.js');
 
 const app = createApp({ site: false });
 const http = request(app);
@@ -118,7 +119,29 @@ describe('visit counter', () => {
     assert.deepEqual(await visit('Browser A'), { online: 1, today: 2, week: 12, month: 1112, year: 111_112 });
   });
   it('stores no address or browser details', async () => {
-    assert.doesNotMatch(JSON.stringify(await M.Visitor.find().lean()), /127\.0\.0\.1|Browser/);
+    assert.doesNotMatch(JSON.stringify([await M.Visitor.find().lean(), await M.VisitTotal.find().lean()]), /127\.0\.0\.1|Browser/);
+  });
+  it('reports countries, devices, sources and real pages only', async () => {
+    const phone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1';
+    await recordVisit('::ffff:8.8.8.8', phone, { path: '/az', referrer: 'https://www.google.az/search?q=secret' });
+    await recordVisit('8.8.8.8', phone, { path: '/en', referrer: 'https://www.google.az/' });
+    await recordVisit('8.8.8.8', phone, { path: '/not-a-page' });
+    await recordVisit('8.8.8.8', phone, { path: { $ne: '' }, referrer: 'javascript:alert(1)' });
+    const r = (await http.get(v1('/admin/visits?days=7')).set(as('editor')).expect(200)).body.data;
+    const count = (list: { key: string; count: number }[], key: string) => list.find((x) => x.key === key)?.count;
+    assert.deepEqual([count(r.countries, 'US'), count(r.devices, 'mobile'), count(r.sources, 'google.com'), count(r.pages, '/az'), count(r.pages, '/en'), count(r.pages, '/not-a-page')], [1, 1, 1, 1, 1, undefined]);
+    assert.equal(r.daily.length, 7);
+    assert.equal(r.daily.at(-1).count, r.totals.today);
+    assert.doesNotMatch(JSON.stringify(r), /8\.8\.8\.8|secret/);
+  });
+  it('shows the visit log to a super admin only and deletes it after 14 days', async () => {
+    await http.get(v1('/admin/visits/log')).expect(401);
+    for (const who of ['admin', 'editor']) await http.get(v1('/admin/visits/log')).set(as(who)).expect(403);
+    const r = (await http.get(v1('/admin/visits/log?q=8.8.8')).set(as('super_admin')).expect(200)).body;
+    assert.equal(r.meta.total, 2);
+    const { _id, at, ...row } = r.data[0];
+    assert.deepEqual(row, { ip: '8.8.8.8', path: '/en', country: 'US', device: 'mobile', browser: 'Safari', system: 'iOS', source: 'google.com' });
+    assert.equal((await M.PageView.collection.indexes()).find((i: any) => i.key.at)?.expireAfterSeconds, 14 * 86_400);
   });
 });
 

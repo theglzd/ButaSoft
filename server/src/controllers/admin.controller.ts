@@ -1,12 +1,13 @@
 import type { RequestHandler } from 'express';
 import type { PageKey } from '@butasoft/shared';
 import { PERMISSIONS } from '../config/permissions.js';
-import { ContactMessage, Media, Role, User } from '../models/index.js';
+import { ContactMessage, Media, PageView, Role, User } from '../models/index.js';
 import { list } from '../services/crud.service.js';
 import { deleteMedia, storeUpload } from '../services/media.service.js';
 import { dashboard as buildDashboard, RANGES } from '../services/dashboard.service.js';
 import * as site from '../services/site.service.js';
 import * as users from '../services/user.service.js';
+import { visitReport } from '../services/visit.service.js';
 import { contentChanged } from '../utils/events.js';
 import { invalid, notFound } from '../utils/errors.js';
 import { ok, param, send } from '../utils/http.js';
@@ -17,7 +18,13 @@ const listOf = (def: ListDef): RequestHandler => async (req, res) => {
   ok(res, items, meta);
 };
 
-export const dashboard = send((req) => buildDashboard(req.actor!.permissions, RANGES.find((d) => String(d) === req.query.days) ?? 30));
+const range = (days: unknown) => RANGES.find((d) => String(d) === days) ?? 30;
+export const dashboard = send((req) => buildDashboard(req.actor!.permissions, range(req.query.days)));
+
+export const visits = {
+  report: send((req) => visitReport(range(req.query.days))),
+  log: listOf({ model: PageView, search: ['ip', 'path'], sort: ['at'], defaultSort: { at: -1 }, filters: { country: 'string', device: 'string' } }),
+};
 
 export const media = {
   list: listOf({ model: Media, search: ['name', 'alt.az', 'alt.en'], sort: ['createdAt', 'name', 'size'], defaultSort: { createdAt: -1 }, filters: { kind: 'string' } }),

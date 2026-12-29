@@ -6,6 +6,7 @@ import { ApiError } from '@/services/api';
 import { AdminProvider, useAdmin } from './context';
 import { Dashboard } from './pages/Dashboard';
 import { Account, MediaLibrary, MessageDetail, Messages, Pages, Roles, SiteSettings, Translations, Users } from './pages/screens';
+import { Visits } from './pages/Visits';
 import { ResourceForm } from './pages/ResourceForm';
 import { ResourceList } from './pages/ResourceList';
 import { adminResources } from './resources';
@@ -22,7 +23,7 @@ export function start() {
   const router = createBrowserRouter([{
     path: '/admin', Component: Shell, errorElement: <Crash />,
     children: [
-      { index: true, Component: Dashboard }, { path: 'messages', Component: Messages }, { path: 'messages/:id', Component: MessageDetail }, { path: 'media', Component: MediaLibrary },
+      { index: true, Component: Dashboard }, { path: 'visits', Component: Visits }, { path: 'messages', Component: Messages }, { path: 'messages/:id', Component: MessageDetail }, { path: 'media', Component: MediaLibrary },
       { path: 'pages', Component: Pages }, { path: 'translations', Component: Translations }, { path: 'settings', Component: SiteSettings }, { path: 'users', Component: Users }, { path: 'roles', Component: Roles }, { path: 'account', Component: Account },
       // Keys make each resource, and each document, start with fresh state.
       ...Object.keys(adminResources).flatMap((name) => [{ path: name, element: <ResourceList key={name} name={name} /> }, { path: `${name}/:id`, element: <ResourceForm key={name} name={name} /> }]),
