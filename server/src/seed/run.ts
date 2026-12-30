@@ -6,7 +6,7 @@ import { ensureRoles } from './baseline.js';
 import { navigation, pages, privacyBody } from './pages.js';
 import { postCategories, posts } from './posts.js';
 import { projectCategories, projects } from './projects.js';
-import { services } from './services.js';
+import { serviceTitles, services } from './services.js';
 
 const pick = <T, R>(copy: Record<Lang, T>, fn: (c: T) => R) => Object.fromEntries(LANGS.map((l) => [l, fn(copy[l])])) as Record<Lang, R>;
 
@@ -34,7 +34,7 @@ export async function seed(log: (line: string) => void = () => {}) {
   if (await empty(M.Service, 'services'))
     for (const [order, s] of services.entries())
       await insert('services', {
-        title: pick(s.copy, (c) => c[0]), summary: pick(s.copy, (c) => c[1]), intro: pick(s.copy, (c) => c[2]), value: pick(s.copy, (c) => c[3]),
+        title: pick(s.copy, (c) => c[0]), seoTitle: serviceTitles[order], summary: pick(s.copy, (c) => c[1]), intro: pick(s.copy, (c) => c[2]), value: pick(s.copy, (c) => c[3]),
         capabilities: pick(s.copy, (c) => c[4]), useCases: pick(s.copy, (c) => c[5]), technologies: s.tech, featured: !!s.featured, status: 'published', order,
       });
 

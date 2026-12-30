@@ -30,7 +30,7 @@ export function Head({ title, description = '', page, slug, alternates, image, t
   const og = image ?? settings.ogImage;
   const ogImage = siteUrl + (og ? (og.variants.find((v) => v.width >= 1200)?.url ?? og.url) : '/og-default.png');
   const alts: [Lang, string][] = !page ? [] : alternates ? alternates.map((a) => [a.lang, siteUrl + buildPath(page, a.lang, a.slug)]) : LANGS.map((l) => [l, siteUrl + buildPath(page, l)]);
-  const org = { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name, url: siteUrl, logo: `${siteUrl}/icon-512.png`, ...(settings.legalName && { legalName: settings.legalName }), ...(settings.email && { email: settings.email }), ...(settings.phone && { telephone: settings.phone }), ...(settings.social.length && { sameAs: settings.social.map((s) => s.url) }) };
+  const org = { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name, url: `${siteUrl}/`, logo: `${siteUrl}/icon-512.png`, ...(settings.legalName && { legalName: settings.legalName }), ...(settings.email && { email: settings.email }), ...(settings.phone && { telephone: settings.phone }), ...(settings.social.length && { sameAs: settings.social.map((s) => s.url) }) };
 
   const meta = (key: 'name' | 'property', k: string, content: string): Tag => ({ tag: 'meta', attrs: { [key]: k, content } });
   const tags: Tag[] = [
@@ -49,7 +49,7 @@ export function Head({ title, description = '', page, slug, alternates, image, t
     ...(noindex ? [] : [{
       tag: 'script', attrs: { type: 'application/ld+json' },
       text: JSON.stringify({ '@context': 'https://schema.org', '@graph': [
-        org, { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: siteUrl, name, inLanguage: LANGS, publisher: { '@id': `${siteUrl}/#organization` } },
+        org, { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name, alternateName: new URL(siteUrl).hostname, inLanguage: LANGS, publisher: { '@id': `${siteUrl}/#organization` } },
         ...(crumbs ? [{ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: siteUrl + (c.path ?? buildPath(page!, lang, slug)) })) }] : []),
         ...schema,
       ] }),
