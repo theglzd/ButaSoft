@@ -47,11 +47,11 @@
 @media (max-width: 420px) { .keep ul { gap: 1rem; } .loom-hero .btn { width: 100%; justify-content: center; } .loom-hero .actions { width: 100%; } }
 
 /* ---------- Services: one ruled sheet ---------- */
-.sheet { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
+.sheet { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--ground); border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
 .sheet-board { grid-column: span 2; position: relative; overflow: hidden; min-height: 16rem; background: #1B2150; --fg: #EFE9DD; --line: #3D4FD8; }
 .sheet-board .tileboard { position: absolute; inset: 0 0 auto; }
 .sheet:has(> :nth-child(9)) .sheet-board { grid-row: span 2; }
-.sheet-cell { position: relative; display: grid; align-content: start; gap: .55rem; padding: clamp(1.25rem, 2vw, 1.75rem); background: var(--ground); transition: background var(--d2); }
+.sheet-cell { position: relative; display: grid; align-content: start; gap: .55rem; padding: clamp(1.25rem, 2vw, 1.75rem); background: var(--ground); box-shadow: 0 0 0 1px var(--line); transition: background var(--d2); }
 .sheet-cell .glyph { margin-bottom: clamp(1rem, 2.4vw, 2.25rem); }
 .sheet-cell p { font-size: var(--t-small); line-height: 1.5; color: var(--mute); }
 .sheet-cell .sheet-tech { align-self: end; padding-top: .6rem; color: var(--fg); }

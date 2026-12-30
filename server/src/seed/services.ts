@@ -6,6 +6,31 @@ interface ServiceSeed { tech: string[]; featured?: boolean; copy: Record<Lang, C
 
 export const services: ServiceSeed[] = [
   {
+    featured: true, tech: ['TypeScript', 'React', 'Node.js', 'MongoDB'],
+    copy: {
+      az: ['Veb sayt hazırlanması', 'Korporativ sayt, landing səhifə, kataloq və bloq: sürətli, mobil cihazlara uyğun və axtarış üçün düzgün qurulmuş saytlar.',
+        'Sayt hazırlanması dizayndan yox, sualdan başlayır: ziyarətçi buraya niyə gəlir və nə etməlidir? Əvvəlcə səhifələrin planını və mətnlərin sırasını razılaşdırırıq, sonra dizaynı çəkir və proqramlaşdırmaya keçirik. Mətnləri, şəkilləri və xidmətləri idarə paneli ilə özünüz dəyişirsiniz.',
+        'Ziyarətçi axtardığını tez tapır və sizinlə əlaqə saxlayır. Sayt telefonda da kompüterdəki qədər rahat işləyir, axtarış sistemləri isə hər səhifənin nə haqqında olduğunu başa düşür. Kod və domen sizdə qalır.',
+        ['Səhifə strukturu və fərdi dizayn', 'Mobil cihazlara uyğun proqramlaşdırma', 'Məzmun üçün idarə paneli', 'Bir neçə dildə sayt', 'Texniki SEO: başlıqlar, sitemap, sürət', 'Domen, hostinq və HTTPS qurulması'],
+        ['Şirkətin korporativ saytı', 'Bir məhsul və ya kampaniya üçün landing səhifə', 'Məhsul və xidmət kataloqu', 'Köhnə saytın yenilənməsi']],
+      en: ['Website development', 'Company websites, landing pages, catalogues and blogs that are fast, work well on phones and are built properly for search.',
+        'Building a website starts with a question, not a design: why does a visitor come here, and what should they do next? We first agree on the page plan and the order of the content, then design it and write the code. You change texts, images and services yourself in an admin panel.',
+        'Visitors find what they need quickly and get in touch. The site is as comfortable on a phone as on a computer, and search engines understand what each page is about. The code and the domain stay with you.',
+        ['Page structure and custom design', 'Responsive front-end development', 'Admin panel for your content', 'Multilingual websites', 'Technical SEO: titles, sitemap, speed', 'Domain, hosting and HTTPS setup'],
+        ['A company website', 'A landing page for one product or campaign', 'A product or service catalogue', 'Rebuilding an outdated website']],
+      ru: ['Разработка сайтов', 'Корпоративные сайты, лендинги, каталоги и блоги: быстрые, удобные на телефоне и правильно устроенные для поиска.',
+        'Создание сайта начинается не с дизайна, а с вопроса: зачем сюда приходит посетитель и что он должен сделать? Сначала мы согласуем план страниц и порядок содержания, затем рисуем дизайн и переходим к программированию. Тексты, изображения и услуги вы меняете сами в панели управления.',
+        'Посетитель быстро находит нужное и связывается с вами. На телефоне сайт так же удобен, как на компьютере, а поисковые системы понимают, о чём каждая страница. Код и домен остаются у вас.',
+        ['Структура страниц и индивидуальный дизайн', 'Адаптивная вёрстка и программирование', 'Панель управления содержанием', 'Сайты на нескольких языках', 'Техническое SEO: заголовки, sitemap, скорость', 'Настройка домена, хостинга и HTTPS'],
+        ['Корпоративный сайт компании', 'Лендинг для продукта или кампании', 'Каталог товаров и услуг', 'Обновление устаревшего сайта']],
+      tr: ['Web sitesi geliştirme', 'Kurumsal site, landing sayfası, katalog ve blog: hızlı, mobil uyumlu ve arama için doğru kurulmuş web siteleri.',
+        'Web sitesi yapımı tasarımla değil, bir soruyla başlar: ziyaretçi buraya neden geliyor ve ne yapmalı? Önce sayfa planında ve içeriğin sırasında anlaşırız, sonra tasarımı çizer ve kodlamaya geçeriz. Metinleri, görselleri ve hizmetleri yönetim panelinden kendiniz değiştirirsiniz.',
+        'Ziyaretçi aradığını çabuk bulur ve sizinle iletişime geçer. Site telefonda da bilgisayardaki kadar rahattır, arama motorları her sayfanın ne hakkında olduğunu anlar. Kod ve alan adı sizde kalır.',
+        ['Sayfa yapısı ve özel tasarım', 'Mobil uyumlu kodlama', 'İçerik için yönetim paneli', 'Çok dilli web siteleri', 'Teknik SEO: başlıklar, sitemap, hız', 'Alan adı, hosting ve HTTPS kurulumu'],
+        ['Şirketin kurumsal web sitesi', 'Bir ürün veya kampanya için landing sayfası', 'Ürün ve hizmet kataloğu', 'Eski sitenin yenilenmesi']],
+    },
+  },
+  {
     featured: true, tech: ['TypeScript', 'Node.js', 'React', 'MongoDB', 'PostgreSQL'],
     copy: {
       az: ['Fərdi proqram təminatı', 'Hazır məhsulun cavab vermədiyi iş prosesləri üçün sıfırdan qurulan sistemlər.',
@@ -309,8 +334,9 @@ export const services: ServiceSeed[] = [
 
 /** Titles for search results, in the order of the services above. They use the words people search for. */
 export const serviceTitles: Record<Lang, string>[] = [
+  { az: 'Veb sayt hazırlanması: korporativ sayt və landing', en: 'Website development: company sites and landing pages', ru: 'Разработка сайтов: корпоративные сайты и лендинги', tr: 'Web sitesi yapımı: kurumsal site ve landing sayfası' },
   { az: 'Fərdi proqram təminatının hazırlanması', en: 'Custom software development', ru: 'Разработка ПО на заказ', tr: 'Özel yazılım geliştirme' },
-  { az: 'Veb sayt və veb tətbiqlərin hazırlanması', en: 'Website and web application development', ru: 'Разработка сайтов и веб-приложений', tr: 'Web sitesi ve web uygulaması geliştirme' },
+  { az: 'Veb tətbiqlərin hazırlanması: kabinet, panel, portal', en: 'Web application development: portals and dashboards', ru: 'Разработка веб-приложений: кабинеты и порталы', tr: 'Web uygulaması geliştirme: portal ve panel' },
   { az: 'Mobil tətbiqlərin hazırlanması: iOS və Android', en: 'Mobile app development for iOS and Android', ru: 'Разработка мобильных приложений для iOS и Android', tr: 'iOS ve Android mobil uygulama geliştirme' },
   { az: 'Korporativ proqram təminatının hazırlanması', en: 'Enterprise software development', ru: 'Разработка корпоративных систем', tr: 'Kurumsal yazılım geliştirme' },
   { az: 'SaaS məhsullarının hazırlanması', en: 'SaaS product development', ru: 'Разработка SaaS-продуктов', tr: 'SaaS ürün geliştirme' },
