@@ -9,16 +9,16 @@ const privacy: Record<Lang, string> = {
 
 export const pages: Record<PageKey, Record<Lang, [title: string, description: string]>> = {
   home: {
-    az: ['ButaSoft: mürəkkəb proqram təminatının hazırlanması', 'ButaSoft veb, mobil və korporativ proqram təminatı hazırlayır. Kiçik, yoxlanıla bilən hissələrdən qurulan etibarlı sistemlər.'],
-    en: ['ButaSoft: complex software, built knot by knot', 'ButaSoft builds web, mobile and enterprise software: dependable systems made from small parts that can be checked.'],
-    ru: ['ButaSoft: разработка сложного программного обеспечения', 'ButaSoft создаёт веб-, мобильные и корпоративные системы: надёжное ПО из небольших проверяемых частей.'],
-    tr: ['ButaSoft: karmaşık yazılımlar, ilmek ilmek', 'ButaSoft web, mobil ve kurumsal yazılım geliştirir: küçük ve kontrol edilebilir parçalardan kurulan güvenilir sistemler.'],
+    az: ['ButaSoft: veb sayt, mobil tətbiq və proqram təminatı hazırlanması', 'ButaSoft Azərbaycanda veb sayt, mobil tətbiq və korporativ proqram təminatı hazırlayır. Layihənizi yazın, müraciətinizi mühəndis oxusun.'],
+    en: ['ButaSoft: web, mobile and custom software development', 'ButaSoft is a software company in Azerbaijan building websites, mobile apps and enterprise systems. Describe your project and an engineer will read it.'],
+    ru: ['ButaSoft: разработка сайтов, приложений и ПО на заказ', 'ButaSoft разрабатывает в Азербайджане сайты, мобильные приложения и корпоративные системы. Опишите проект, и ваше обращение прочитает инженер.'],
+    tr: ['ButaSoft: web sitesi, mobil uygulama ve özel yazılım geliştirme', 'ButaSoft, Azerbaycan’da web sitesi, mobil uygulama ve kurumsal yazılım geliştirir. Projenizi anlatın, mesajınızı bir mühendis okusun.'],
   },
   services: {
-    az: ['Xidmətlər', 'Fərdi proqram təminatı, veb və mobil tətbiqlər, SaaS, dizayn, inteqrasiya, bulud və texniki konsaltinq.'],
-    en: ['Services', 'Custom software, web and mobile applications, SaaS, design, integration, cloud and technical consulting.'],
-    ru: ['Услуги', 'Разработка на заказ, веб- и мобильные приложения, SaaS, дизайн, интеграции, облако и технический консалтинг.'],
-    tr: ['Hizmetler', 'Özel yazılım, web ve mobil uygulamalar, SaaS, tasarım, entegrasyon, bulut ve teknik danışmanlık.'],
+    az: ['Proqram təminatı və sayt xidmətləri', 'Fərdi proqram təminatı, veb və mobil tətbiqlər, SaaS, dizayn, inteqrasiya, bulud və texniki konsaltinq.'],
+    en: ['Software development services', 'Custom software, web and mobile applications, SaaS, design, integration, cloud and technical consulting.'],
+    ru: ['Услуги по разработке ПО и сайтов', 'Разработка на заказ, веб- и мобильные приложения, SaaS, дизайн, интеграции, облако и технический консалтинг.'],
+    tr: ['Yazılım ve web geliştirme hizmetleri', 'Özel yazılım, web ve mobil uygulamalar, SaaS, tasarım, entegrasyon, bulut ve teknik danışmanlık.'],
   },
   projects: {
     az: ['Layihələr', 'Problemi necə təhlil etdiyimizi və həlli necə qurduğumuzu göstərən işlər.'],

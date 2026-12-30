@@ -306,3 +306,19 @@ export const services: ServiceSeed[] = [
     },
   },
 ];
+
+/** Titles for search results, in the order of the services above. They use the words people search for. */
+export const serviceTitles: Record<Lang, string>[] = [
+  { az: 'Fərdi proqram təminatının hazırlanması', en: 'Custom software development', ru: 'Разработка ПО на заказ', tr: 'Özel yazılım geliştirme' },
+  { az: 'Veb sayt və veb tətbiqlərin hazırlanması', en: 'Website and web application development', ru: 'Разработка сайтов и веб-приложений', tr: 'Web sitesi ve web uygulaması geliştirme' },
+  { az: 'Mobil tətbiqlərin hazırlanması: iOS və Android', en: 'Mobile app development for iOS and Android', ru: 'Разработка мобильных приложений для iOS и Android', tr: 'iOS ve Android mobil uygulama geliştirme' },
+  { az: 'Korporativ proqram təminatının hazırlanması', en: 'Enterprise software development', ru: 'Разработка корпоративных систем', tr: 'Kurumsal yazılım geliştirme' },
+  { az: 'SaaS məhsullarının hazırlanması', en: 'SaaS product development', ru: 'Разработка SaaS-продуктов', tr: 'SaaS ürün geliştirme' },
+  { az: 'UI/UX dizayn: sayt və mobil tətbiq dizaynı', en: 'UI/UX design for websites and apps', ru: 'UI/UX-дизайн сайтов и приложений', tr: 'Web ve mobil için UI/UX tasarımı' },
+  { az: 'API hazırlanması və sistemlərin inteqrasiyası', en: 'API development and system integration', ru: 'Разработка API и интеграция систем', tr: 'API geliştirme ve sistem entegrasyonu' },
+  { az: 'Onlayn mağaza və e-ticarət saytının hazırlanması', en: 'Online store and e-commerce development', ru: 'Разработка интернет-магазинов', tr: 'Online mağaza ve e-ticaret sitesi geliştirme' },
+  { az: 'Biznes üçün süni intellekt həlləri', en: 'AI solutions for business', ru: 'Решения на основе ИИ для бизнеса', tr: 'İşletmeler için yapay zekâ çözümleri' },
+  { az: 'Bulud və DevOps xidmətləri', en: 'Cloud and DevOps services', ru: 'Облачные и DevOps-услуги', tr: 'Bulut ve DevOps hizmetleri' },
+  { az: 'Köhnə proqram təminatının yenilənməsi', en: 'Legacy software modernisation', ru: 'Модернизация устаревшего ПО', tr: 'Eski yazılımların modernizasyonu' },
+  { az: 'İT və proqram təminatı üzrə konsaltinq', en: 'Software and technical consulting', ru: 'IT-консалтинг и технический аудит', tr: 'Yazılım ve teknik danışmanlık' },
+];
