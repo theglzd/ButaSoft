@@ -44,8 +44,8 @@ describe('public content', () => {
   it('serves each language on its own, with no field mixing', async () => {
     const az = (await http.get(v1('/public/services?lang=az')).expect(200)).body.data;
     const ru = (await http.get(v1('/public/services?lang=ru')).expect(200)).body.data;
-    assert.equal(az.length, 12);
-    assert.equal(ru.length, 12);
+    assert.equal(az.length, 13);
+    assert.equal(ru.length, 13);
     assert.match(ru[0].title, /[а-я]/i);
     assert.doesNotMatch(az[0].title, /[а-я]/i);
   });

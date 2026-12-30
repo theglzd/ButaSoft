@@ -118,4 +118,49 @@ export const posts: { category: string; featured?: boolean; copy: Record<Lang, {
       },
     },
   },
+  {
+    category: 'product',
+    copy: {
+      az: {
+        title: 'Veb sayt necə hazırlanır və qiyməti nədən asılıdır?',
+        excerpt: 'Sayt hazırlanmasının mərhələləri, müddətə və qiymətə təsir edən amillər, sifarişdən əvvəl veriləcək suallar.',
+        body: `<p>“Sayt neçəyədir?” sualına dəqiq cavab vermək üçün əvvəlcə saytın nə etməli olduğunu bilmək lazımdır. Beş səhifəlik tanıtım saytı ilə sifariş qəbul edən kataloq xaricdən oxşaya bilər, amma onların işi fərqlidir.</p>
+<h2>Sayt hansı mərhələlərlə hazırlanır</h2><ol><li><strong>Məqsəd.</strong> Ziyarətçi saytda nə etməlidir: zəng, müraciət, yoxsa sifariş?</li><li><strong>Struktur.</strong> Hansı səhifələr lazımdır və hər birində nə yazılacaq.</li><li><strong>Dizayn.</strong> Əvvəl telefon, sonra kompüter ekranı üçün.</li><li><strong>Proqramlaşdırma.</strong> Səhifələr, idarə paneli, formalar.</li><li><strong>Yoxlama və yayım.</strong> Sürət, mobil görünüş, domen, HTTPS, axtarış sistemlərinə əlavə.</li></ol>
+<h2>Qiymətə nə təsir edir</h2><ul><li>Unikal səhifə növlərinin sayı. Eyni şablonla qurulan 50 məhsul səhifəsi 5 fərqli səhifədən ucuz ola bilər.</li><li>Fərdi dizayn, yoxsa hazır şablon.</li><li>Dillərin sayı və mətnləri kimin yazması.</li><li>Ödəniş, anbar və ya CRM ilə inteqrasiya.</li><li>Yayımdan sonrakı dəstək.</li></ul>
+<h2>Müddət niyə uzanır</h2><p>Gecikmənin tez-tez rast gəlinən səbəbi kod yox, məzmundur: mətnlər, şəkillər və təsdiqlər. Onları əvvəlcədən hazırlasanız, iş xeyli sürətlənər.</p>
+<h2>Sifarişdən əvvəl soruşun</h2><ul><li>Kod və domen kimin adına olacaq?</li><li>Mətnləri özüm dəyişə biləcəyəm?</li><li>Hər səhifənin öz başlığı və təsviri olacaq?</li><li>Yayımdan sonra səhvləri kim düzəldəcək?</li></ul>
+<p>Bu suallara yazılı cavab almaq təklifləri düzgün müqayisə etməyə kömək edir. Bizim yanaşmamız haqqında <a href="/az/xidmetler/veb-sayt-hazirlanmasi">veb sayt hazırlanması</a> səhifəsində oxuya bilərsiniz.</p>`,
+      },
+      en: {
+        title: 'How is a website built, and what decides the price?',
+        excerpt: 'The stages of website development, what affects time and cost, and the questions to ask before you order.',
+        body: `<p>Nobody can answer “how much is a website?” before knowing what the site has to do. A five-page company site and a catalogue that takes orders may look alike from the outside, but the work behind them is different.</p>
+<h2>The stages</h2><ol><li><strong>Goal.</strong> What should a visitor do: call, write or order?</li><li><strong>Structure.</strong> Which pages are needed and what each one says.</li><li><strong>Design.</strong> For the phone first, then for larger screens.</li><li><strong>Development.</strong> Pages, admin panel, forms.</li><li><strong>Checks and launch.</strong> Speed, mobile layout, domain, HTTPS and search engines.</li></ol>
+<h2>What affects the price</h2><ul><li>The number of different page types. Fifty product pages built on one template can cost less than five unique pages.</li><li>Custom design or a ready-made template.</li><li>How many languages there are, and who writes the texts.</li><li>Integration with payments, stock or a CRM.</li><li>Support after launch.</li></ul>
+<h2>Why projects take longer</h2><p>A common cause of delay is not code but content: texts, images and approvals. Preparing them early speeds up the work considerably.</p>
+<h2>Ask before you order</h2><ul><li>Who will own the code and the domain?</li><li>Can I change the texts myself?</li><li>Will every page have its own title and description?</li><li>Who fixes errors after launch?</li></ul>
+<p>Written answers make offers easier to compare. You can read about our approach on the <a href="/en/services/website-development">website development</a> page.</p>`,
+      },
+      ru: {
+        title: 'Как создаётся сайт и от чего зависит цена?',
+        excerpt: 'Этапы разработки сайта, что влияет на сроки и стоимость и какие вопросы задать до заказа.',
+        body: `<p>На вопрос «сколько стоит сайт?» нельзя ответить точно, пока неизвестно, что он должен делать. Сайт компании на пять страниц и каталог с приёмом заказов внешне могут быть похожи, но работа за ними стоит разная.</p>
+<h2>Этапы разработки</h2><ol><li><strong>Цель.</strong> Что должен сделать посетитель: позвонить, написать или заказать?</li><li><strong>Структура.</strong> Какие страницы нужны и что будет на каждой.</li><li><strong>Дизайн.</strong> Сначала для телефона, затем для больших экранов.</li><li><strong>Программирование.</strong> Страницы, панель управления, формы.</li><li><strong>Проверка и запуск.</strong> Скорость, мобильная версия, домен, HTTPS, поисковые системы.</li></ol>
+<h2>Что влияет на цену</h2><ul><li>Количество разных типов страниц. Пятьдесят карточек товара по одному шаблону могут стоить меньше, чем пять уникальных страниц.</li><li>Индивидуальный дизайн или готовый шаблон.</li><li>Число языков и то, кто пишет тексты.</li><li>Интеграция с оплатой, складом или CRM.</li><li>Поддержка после запуска.</li></ul>
+<h2>Почему сроки растягиваются</h2><p>Частая причина задержек не код, а содержание: тексты, изображения и согласования. Если подготовить их заранее, работа пойдёт заметно быстрее.</p>
+<h2>Что спросить до заказа</h2><ul><li>Кому будут принадлежать код и домен?</li><li>Смогу ли я сам менять тексты?</li><li>Будут ли у каждой страницы свои заголовок и описание?</li><li>Кто исправляет ошибки после запуска?</li></ul>
+<p>Письменные ответы помогают честно сравнить предложения. О нашем подходе можно прочитать на странице <a href="/ru/services/razrabotka-saytov">«Разработка сайтов»</a>.</p>`,
+      },
+      tr: {
+        title: 'Web sitesi nasıl yapılır, fiyatı neye bağlıdır?',
+        excerpt: 'Web sitesi yapımının aşamaları, süreyi ve fiyatı etkileyen etkenler ve sipariş öncesi sorulacak sorular.',
+        body: `<p>Sitenin ne yapacağı bilinmeden “web sitesi ne kadar?” sorusuna kesin yanıt verilemez. Beş sayfalık bir tanıtım sitesi ile sipariş alan bir katalog dışarıdan benzeyebilir, ama arkalarındaki iş farklıdır.</p>
+<h2>Aşamalar</h2><ol><li><strong>Amaç.</strong> Ziyaretçi ne yapmalı: aramak mı, yazmak mı, sipariş vermek mi?</li><li><strong>Yapı.</strong> Hangi sayfalar gerekli ve her birinde ne yazacak.</li><li><strong>Tasarım.</strong> Önce telefon, sonra büyük ekranlar için.</li><li><strong>Geliştirme.</strong> Sayfalar, yönetim paneli, formlar.</li><li><strong>Kontrol ve yayın.</strong> Hız, mobil görünüm, alan adı, HTTPS ve arama motorları.</li></ol>
+<h2>Fiyatı ne etkiler</h2><ul><li>Farklı sayfa türlerinin sayısı. Tek şablonla kurulan 50 ürün sayfası, 5 özgün sayfadan ucuz olabilir.</li><li>Özel tasarım ya da hazır şablon.</li><li>Dil sayısı ve metinleri kimin yazacağı.</li><li>Ödeme, stok veya CRM entegrasyonu.</li><li>Yayından sonraki destek.</li></ul>
+<h2>Süre neden uzar</h2><p>Gecikmenin sık görülen nedeni kod değil, içeriktir: metinler, görseller ve onaylar. Bunları önceden hazırlamak işi belirgin biçimde hızlandırır.</p>
+<h2>Siparişten önce sorun</h2><ul><li>Kod ve alan adı kime ait olacak?</li><li>Metinleri kendim değiştirebilecek miyim?</li><li>Her sayfanın kendi başlığı ve açıklaması olacak mı?</li><li>Yayından sonra hataları kim düzeltecek?</li></ul>
+<p>Yazılı yanıtlar teklifleri karşılaştırmayı kolaylaştırır. Yaklaşımımızı <a href="/tr/hizmetler/web-sitesi-gelistirme">web sitesi geliştirme</a> sayfasında okuyabilirsiniz.</p>`,
+      },
+    },
+  },
 ];
